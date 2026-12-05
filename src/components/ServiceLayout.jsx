@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
 
-export default function ServiceLayout({ title, description, heading, intro, sections, faqs }) {
+export default function ServiceLayout({ title, description, heading, intro = [], sections = [], faqs }) {
   useEffect(() => {
     document.title = title;
     const meta = document.querySelector('meta[name="description"]');

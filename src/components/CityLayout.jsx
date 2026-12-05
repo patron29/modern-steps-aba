@@ -11,7 +11,7 @@ const serviceLinks = [
   { name: 'Caregiver Training & Support', href: '/services/caregiver-training' },
 ];
 
-export default function CityLayout({ title, description, heading, intro, areas, sections, faqs, nearby }) {
+export default function CityLayout({ title, description, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
   useEffect(() => {
     document.title = title;
     const meta = document.querySelector('meta[name="description"]');

@@ -12,6 +12,9 @@ export default function Hero() {
         <img
           src="/images/hero-image.avif"
           alt="Teddy bears embracing - compassionate care"
+          fetchPriority="high"
+          width="1452"
+          height="364"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary-light/60" />

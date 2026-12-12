@@ -1,0 +1,60 @@
+# Modern Steps ABA — .skills system config.
+# Every value below traces to a real repo file.
+
+project: modern-steps-aba
+version: 0.1.0
+root_index: SKILLS.md
+config: .skills/config.yaml
+
+sources:
+  - SKILLS.md
+  - CLAUDE.md
+  - package.json
+  - vite.config.js # Vitest config lives here (test: globals, jsdom, setupFiles)
+  - eslint.config.js
+  - vercel.json
+  - index.html
+
+paths:
+  rules:
+    - .skills/rules/coding-standards.md
+    - .skills/rules/testing-guidelines.md
+    - .skills/rules/security-rules.md
+  agents:
+    - .skills/agents/code-reviewer.md
+    - .skills/agents/test-generator.md
+    - .skills/agents/refactor-specialist.md
+    - .skills/agents/security-auditor.md
+  prompts:
+    - .skills/prompts/adr-generator.prompt.md
+    - .skills/prompts/bug-analysis.prompt.md
+    - .skills/prompts/skills/modern-steps-aba.md
+  docs:
+    - SKILLS.md
+    - CLAUDE.md
+    - README.md # stock Vite template; not project docs, ignore its content
+
+gates:
+  # All must pass before submitting (per CLAUDE.md workflow).
+  - command: npm run test
+    note: Vitest single run; 16 test files (pass count TODO(owner) — record after first run)
+  - command: npm run build
+    note: production build must compile cleanly (outputs to dist/)
+  - command: npm run lint
+    note: errors fail, warnings do not
+
+schedules: [] # no cron/CI schedules in this repo (no .github/workflows, no vercel.json crons)
+
+protected:
+  - path: src/components/VirginiaMap.jsx
+    rule: Do not touch the SVG county/city coordinates unasked. They were
+      hand-fitted for all 95 VA counties + 38 cities and reverted once
+      already (see git log).
+  - path: vercel.json
+    rule: Do not weaken the SPA rewrite (client-side routing breaks without
+      it) or the security headers (nosniff, X-Frame-Options DENY, HSTS with
+      preload, strict referrer policy).
+  - path: index.html
+    rule: Do not weaken the SEO head (canonical, Open Graph, Twitter Card,
+      fonts, theme-color). Contact/domain strings here mirror Contact.jsx —
+      update both together.

@@ -132,12 +132,16 @@ const head = {
     description:
       'In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
   },
-
+  '/aba-therapy-maryland': {
+    title: 'ABA Therapy in Maryland — Coming Soon | Modern Steps ABA',
+    description:
+      'Modern Steps ABA does not yet provide ABA therapy in Maryland. Enrollment is in progress — join the Maryland interest list to be notified when enrollment opens. Call (571) 866-0640 or email mchoudhary@modernstepsaba.com.',
+  },
 };
+
 const siteUrl = 'https://modernstepsaba.com';
 const routes = Object.keys(head);
 const template = readFileSync('dist/index.html', 'utf-8');
-
 
 // Route coverage guard: the routes rendered here must be exactly the routes
 // declared in src/App.jsx, so the two lists can never drift apart silently.
@@ -145,6 +149,7 @@ const template = readFileSync('dist/index.html', 'utf-8');
 if (!FAQS.length) {
   throw new Error('No FAQs found in src/data/faqs.js');
 }
+
 const appRoutes = new Set(
   [...readFileSync('src/App.jsx', 'utf-8').matchAll(/<Route\s+path="([^"]+)"/g)]
     .map((match) => match[1])
@@ -171,6 +176,7 @@ for (const route of routes) {
   if (html === template) {
     throw new Error(`Prerender failed to inject content for ${route}`);
   }
+
   const { title, description } = head[route];
   const canonical =
     route === '/' ? siteUrl : `${siteUrl}${route}`;
@@ -206,6 +212,7 @@ for (const route of routes) {
     /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
     `<meta name="twitter:description" content="${description}" />`
   );
+
   // The FAQPage schema is generated from src/data/faqs.js and belongs to
   // the homepage only. The template no longer contains it: append it for
   // the homepage, and fail the build if it ever shows up on another route.
@@ -237,6 +244,7 @@ for (const route of routes) {
   if (!structuredDataFound) {
     throw new Error(`Prerender failed to find structured data for ${route}`);
   }
+
   const outPath =
     route === '/'
       ? 'dist/index.html'

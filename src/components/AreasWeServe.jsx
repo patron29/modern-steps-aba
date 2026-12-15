@@ -58,6 +58,15 @@ export default function AreasWeServe() {
             </motion.div>
           ))}
         </div>
+        <div className="mt-8 text-center max-w-4xl mx-auto">
+          <Link
+            to="/aba-therapy-maryland"
+            className="inline-flex items-center gap-2 bg-[#f5f0e8] hover:bg-[#ece3d4] rounded-xl px-6 py-4 font-semibold text-gray-800 transition-colors"
+          >
+            <FaMapMarkerAlt className="text-[#5a7a6e] shrink-0" aria-hidden="true" />
+            Maryland — Coming soon: enrollment in progress. Join the Maryland interest list
+          </Link>
+        </div>
       </div>
     </section>
   );

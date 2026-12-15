@@ -35,6 +35,7 @@ const areas = [
   { name: 'Chesterfield', href: '/aba-therapy-chesterfield-va' },
   { name: 'Midlothian', href: '/aba-therapy-midlothian-va' },
   { name: 'Henrico', href: '/aba-therapy-henrico-va' },
+  { name: 'Maryland (Coming soon)', href: '/aba-therapy-maryland' },
 ];
 
 const resources = [

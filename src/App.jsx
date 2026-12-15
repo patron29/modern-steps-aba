@@ -27,6 +27,7 @@ import Chesterfield from './pages/cities/Chesterfield';
 import Midlothian from './pages/cities/Midlothian';
 import Henrico from './pages/cities/Henrico';
 import NorthernVirginia from './pages/cities/NorthernVirginia';
+import Maryland from './pages/Maryland';
 
 function NotFound() {
   return (
@@ -78,6 +79,7 @@ export function AppRoutes() {
             <Route path="/aba-therapy-midlothian-va" element={<Midlothian />} />
             <Route path="/aba-therapy-henrico-va" element={<Henrico />} />
             <Route path="/aba-therapy-northern-virginia" element={<NorthernVirginia />} />
+            <Route path="/aba-therapy-maryland" element={<Maryland />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

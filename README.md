@@ -24,7 +24,7 @@ npm run dev   # start the dev server
 | `npm run dev` | Vite dev server |
 | `npm run build` | Production build, SSR build, then prerender (`scripts/prerender.mjs`) |
 | `npm run preview` | Serve the production build locally |
-| `npm test` | Vitest test suite (16 files, 92 tests) |
+| `npm test` | Vitest test suite (18 files, 126 tests) |
 | `npm run lint` | ESLint |
 
 CI (`.github/workflows/ci.yml`) runs `npm ci` → lint → test → build on every PR and push to `main`.

@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function Midlothian() {
   return (
     <CityLayout
-      title="ABA Therapy in Midlothian, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Midlothian, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-midlothian-va"
       heading="ABA Therapy in Midlothian, VA"
       intro={[
         'Midlothian families, from the Village of Midlothian and Salisbury to Walton Park and Queensmill, choose in-home ABA because it meets children where they are most comfortable: at home. Modern Steps ABA serves Midlothian with BCBA-led programs, trained behavior technicians, and no waitlist. Sessions run throughout the day, with the latest start typically 5pm, so therapy can fit around school and family life.',

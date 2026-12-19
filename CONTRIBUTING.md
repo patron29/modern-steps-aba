@@ -43,16 +43,15 @@ on every PR and push to `main`. A PR that fails CI will not be merged.
 
 Also verify, by hand, when your change touches any of these:
 
-- **A route was added or removed:** `src/App.jsx` and the `head` map in
-  `scripts/prerender.mjs` must list exactly the same routes — the build
+- **A route was added or removed:** `src/App.jsx` and
+  `src/data/pageHead.js` must list exactly the same routes — the build
   throws if they drift. Confirm the new page renders in `npm run build`
   output and appears in `dist/sitemap.xml`.
 - **A public business fact changed** (phone, email, hours, booking link,
   socials): change it in `src/config/site.js` only, and grep `src/` to
   confirm no hardcoded copy remains.
-- **SEO metadata changed:** the `head` map in `scripts/prerender.mjs`
-  is the authoritative title/description; keep it in sync with any
-  `document.title` the page sets.
+- **SEO metadata changed:** edit `src/data/pageHead.js` only; the build and
+  the browser both read it.
 - **A new page or section was added:** check it on a narrow (mobile)
   viewport and with the navbar on a subpage — the navbar is solid white
   off the homepage (see the solid-state rule in `AGENTS.md`).

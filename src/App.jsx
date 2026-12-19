@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -91,6 +92,11 @@ export function AppRoutes() {
 }
 
 function App() {
+  // Turns off the "show everything" rule in index.css.
+  useEffect(() => {
+    document.documentElement.classList.add('hydrated');
+  }, []);
+
   return (
     <Router>
       <AppRoutes />

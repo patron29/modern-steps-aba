@@ -20,7 +20,7 @@ export default function MobileContactButton() {
     <motion.a
       href="/#contact"
       onClick={handleClick}
-      initial={{ scale: 0, opacity: 0 }}
+      initial={false}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1.5, type: 'spring', stiffness: 200 }}
       className="fixed bottom-6 right-6 z-40 md:hidden w-14 h-14 rounded-full gradient-primary shadow-lg flex items-center justify-center active:scale-95 transition-transform"

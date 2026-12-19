@@ -75,11 +75,9 @@ There is no server-side data flow and no API. All content is static:
    `ServiceLayout`, which render the shared page shape. The layouts
    default missing array props to `[]`, so a missing prop renders an
    empty section rather than crashing on `.map`.
-5. **Page metadata** is set in two places that must stay in sync: the
-   `head` map in `scripts/prerender.mjs` (authoritative — this is what
-   search engines see in the prerendered HTML) and `useEffect`
-   `document.title` calls in some pages (what the browser tab shows after
-   client-side navigation).
+5. **Page metadata** lives in `src/data/pageHead.js`. The prerender step writes
+   it into each page's HTML, and the `usePageHead` hook sets it again
+   after client-side navigation.
 
 ## Rendering and prerendering
 

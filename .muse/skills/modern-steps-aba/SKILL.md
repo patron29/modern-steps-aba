@@ -29,7 +29,7 @@ npm install        # install (npm ci in CI)
 npm run dev        # dev server (default http://localhost:5173)
 npm run build      # vite build + SSR build + node scripts/prerender.mjs
 npm run preview    # serve the built dist/
-npm test           # vitest run — 16 files, 92 tests
+npm test           # vitest run — 18 files, 126 tests
 npm run test:watch # vitest watch mode
 npm run lint       # eslint .
 ```
@@ -71,9 +71,8 @@ All three checks must pass before finishing a task.
 - City/service pages are data-driven: props into `CityLayout` /
   `ServiceLayout`, which default missing array props (`intro`,
   `sections`, `areas`) to `[]`. Keep those defaults.
-- Page metadata lives in the `head` map in `scripts/prerender.mjs`
-  (authoritative) and in `useEffect` `document.title` calls on some
-  pages. Keep them in sync.
+- Page metadata lives only in `src/data/pageHead.js`; pages read it through
+  `usePageHead(path)`.
 - **Navbar solid-state rule** (`src/components/Navbar.jsx`):
   `const isSolid = scrolled || location.pathname !== '/'` — transparent
   only on the homepage at scroll 0, solid white everywhere else. Do not
@@ -85,17 +84,15 @@ All three checks must pass before finishing a task.
 
 - **Add a city or service page:** create the page in
   `src/pages/cities/` or `src/pages/services/`, add its `<Route>` in
-  `src/App.jsx`, add its title + description to the `head` map in
-  `scripts/prerender.mjs`, add a test, then run lint + test + build.
+  `src/App.jsx`, add its title + description to
+  `src/data/pageHead.js`, add a test, then run lint + test + build.
   The build throws `Route drift` if the two route lists disagree.
 - **Change a business fact** (phone, email, hours, booking link,
   socials): edit `src/config/site.js` only, then grep `src/` to confirm
   no hardcoded copy remains.
 - **Change copy:** edit the component or page directly. Do not add
   unverified claims (ratings, waitlists, coverage, credentials).
-- **Change SEO metadata:** edit the `head` map in
-  `scripts/prerender.mjs` and the matching page's `document.title` if
-  it sets one.
+- **Change SEO metadata:** edit `src/data/pageHead.js`.
 - **Add a test:** put it in the `__tests__/` folder next to what it
   tests and run `npm test`.
 

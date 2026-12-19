@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 
 const serviceLinks = [
   { name: 'In-Home ABA Therapy', href: '/services/in-home-aba-therapy' },
@@ -11,13 +12,11 @@ const serviceLinks = [
   { name: 'Caregiver Training & Support', href: '/services/caregiver-training' },
 ];
 
-export default function CityLayout({ title, description, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
+export default function CityLayout({ path, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
+  usePageHead(path);
   useEffect(() => {
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
     window.scrollTo(0, 0);
-  }, [title, description]);
+  }, [path]);
 
   return (
     <div className="pt-28 pb-16">
@@ -75,7 +74,7 @@ export default function CityLayout({ title, description, heading, intro = [], ar
         {nearby && (
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4 text-gray-800">Also Serving Nearby</h2>
-            <div className="space-x-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
               {nearby.map((n) => (
                 <Link key={n.href} to={n.href} className="font-semibold text-[#5a7a6e] hover:underline">
                   {n.name}

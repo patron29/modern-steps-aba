@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Stafford() {
   return (
     <CityLayout
-      title="ABA Therapy in Stafford, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Stafford, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-stafford-va"
       heading="ABA Therapy in Stafford, VA"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy across Stafford County, between our Woodbridge base and Fredericksburg. Therapy comes to your home, so sessions fit your family\'s schedule instead of adding another trip up and down I-95.',

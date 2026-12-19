@@ -1,0 +1,188 @@
+# .skills/config.yaml — workspace, API and model configuration, and the index
+# of everything the agent system contains.
+#
+# Checked by: python3 .skills/scripts/validate.py
+# Format: a plain subset of YAML (see .skills/README.md, "The config file").
+# Quote any value that contains ": ", starts with a symbol, or looks like a
+# date, a time or yes/no.
+
+schema_version: 2
+
+# --- The scaffold itself -----------------------------------------------------
+scaffold:
+  name: agentic-scaffold
+  version: 2.2.0
+  # template: this is the scaffold, waiting to be installed into a project.
+  # adopted:  this is a real project. No placeholder or example may remain.
+  mode: adopted
+  adopted_on: "2026-12-19"
+  adopted_from_version: "2.2.0"
+
+# --- Workspace ---------------------------------------------------------------
+workspace:
+  name: "Modern Steps ABA"
+  slug: "modern-steps-aba"
+  description: "Public website of Modern Steps ABA, an in-home ABA therapy provider in Virginia"
+  stack: "React 19, Vite 7, React Router 7, Tailwind CSS 4 and Vitest, prerendered to static HTML"
+  owner: "the repository owner"
+  default_branch: main
+  # The one file every assistant reads first.
+  entry_point: SKILLS.md
+  source_dirs: [src]
+  # Tests sit in __tests__ folders beside the code they test.
+  test_dirs: [src]
+
+# --- Assistants --------------------------------------------------------------
+# Each assistant reads its own adapter file, which sends it to the entry
+# point. Skills and agents are copied from .skills/ into the folders named
+# here, which that assistant searches: run python3 .skills/scripts/sync.py after editing one.
+# Set enabled to false for an assistant the project does not use, then delete
+# its adapter file and copied folders.
+assistants:
+  claude:
+    enabled: true
+    adapter: CLAUDE.md
+    skills_dir: .claude/skills
+    agents_dir: .claude/agents
+  gemini:
+    enabled: true
+    adapter: GEMINI.md
+  agents_md:
+    enabled: true
+    adapter: AGENTS.md
+
+# --- API ---------------------------------------------------------------------
+# NAMES of the environment variables that hold credentials. Never values.
+# Every name here must also appear in .env.example with an empty value.
+api:
+  credential_env_vars: []
+
+# --- Models ------------------------------------------------------------------
+# Which model to use for which kind of work. Leave a role empty to use the
+# assistant's own default. Pin an exact model id only when a task needs
+# repeatable behaviour, and note the date you checked the id still exists.
+models:
+  default: ""
+  # A review is worth more from a different model than the one that wrote
+  # the change.
+  review: ""
+  # Bulk, low-risk work such as searches and mechanical edits.
+  fast: ""
+
+# --- Registry ----------------------------------------------------------------
+# Everything listed here must exist, and every rule, agent, prompt and skill
+# on disk must be listed here and linked from the entry point.
+registry:
+  rules:
+    - path: .skills/rules/agent-conduct.md
+      prefix: AC
+    - path: .skills/rules/coding-standards.md
+      prefix: CS
+    - path: .skills/rules/testing-guidelines.md
+      prefix: TG
+    - path: .skills/rules/security-rules.md
+      prefix: SEC
+    - path: .skills/rules/documentation.md
+      prefix: DOC
+  agents:
+    - .skills/agents/code-reviewer.md
+    - .skills/agents/security-auditor.md
+  prompts:
+    - .skills/prompts/adr-generator.prompt.md
+    - .skills/prompts/bug-analysis.prompt.md
+    - .skills/prompts/session-handoff.prompt.md
+    - .skills/prompts/session-resume.prompt.md
+  skills:
+    - .skills/prompts/skills/skill-authoring
+    - .skills/prompts/skills/verify-change
+    - .skills/prompts/skills/dependency-upgrade
+  docs:
+    - README.md
+    - CONTRIBUTING.md
+    - CHANGELOG.md
+    - docs/ARCHITECTURE.md
+    - docs/SETUP.md
+    - docs/runbooks/deployment.md
+    - docs/adr/README.md
+    - docs/adr/template.md
+    - docs/runbooks/handoffs/README.md
+    - docs/runbooks/handoffs/template.md
+
+# --- Commands ----------------------------------------------------------------
+# The exact command lines. SKILLS.md must show each gate command exactly as
+# written here. Use "" for a command the project does not have.
+commands:
+  install: "npm ci"
+  dev: "npm run dev"
+  test: "npm test"
+  lint: "npm run lint"
+  build: "npm run build"
+  skills: python3 .skills/scripts/validate.py
+
+# Every gate must pass before a change is submitted. Each names a command above.
+gates:
+  - test
+  - lint
+  - build
+  - skills
+
+# --- Protected paths ---------------------------------------------------------
+# Files an agent must not change without the stated condition. Check this list
+# before every edit (rule AC-03).
+protected:
+  - path: docs/adr/0001-record-architecture-decisions.md
+    rule: Accepted decision records are never edited. Write a new record that supersedes it.
+  # Wording about a health service. A wrong claim misleads families.
+  - path: src/components/Testimonials.jsx
+    rule: Words and names of real people, and a public rating. Change only with
+      the owner's approval, and never invent or reword a review.
+  - path: src/components/Team.jsx
+    rule: Real people and their credentials. Change only what the owner supplied.
+  - path: src/components/TrustBar.jsx
+    rule: Claims about insurance, licensing, staff and availability. Change only
+      with wording the owner approved.
+  - path: src/data/faqs.js
+    rule: Answers about care and insurance, also published as FAQ data for search
+      engines. Change only with wording the owner approved.
+  - path: src/data/guides.js
+    rule: Guidance that parents act on. Change only with wording the owner approved.
+  - path: src/data/pageHead.js
+    rule: Title and description of every page, with service claims in them. Keep
+      the list of routes equal to src/App.jsx; ask the owner before changing a claim.
+  - path: src/pages/Maryland.jsx
+    rule: States what is not available yet. Only the owner can say that changed.
+  - path: src/pages/PrivacyPolicy.jsx
+    rule: Legal text. Change only with the owner's approval.
+  - path: src/pages/TermsOfService.jsx
+    rule: Legal text. Change only with the owner's approval.
+  - path: index.html
+    rule: Holds the business data for search engines and the analytics tag. Keep
+      phone, email and hours equal to src/config/site.js; ask the owner before
+      changing a claim or the tag.
+  - path: public/llms.txt
+    rule: Repeats contact details and claims for AI tools. Change it together with
+      the page it repeats, under the same condition.
+  # How people reach the business, and how the site is served.
+  - path: src/config/site.js
+    rule: Phone, email, booking link and hours. Change only to values the owner
+      supplied, and update the copies listed in CS-22.
+  - path: vercel.json
+    rule: Security headers only. Never weaken one, and never add a catch-all
+      rewrite (CS-25).
+  - path: src/components/VirginiaMap.jsx
+    rule: The map coordinates were fitted by hand, and an attempt to correct them
+      was reverted. Do not change them unless the task asks for it.
+
+# --- Validation --------------------------------------------------------------
+validation:
+  # Longest each kind of file may be, in lines. The entry point is read at the
+  # start of every session, so it stays short and links out.
+  max_lines:
+    entry_point: 150
+    # Holds this project's own rules as well as the shared ones.
+    rule: 120
+    agent: 120
+    prompt: 100
+    skill: 200
+  # keep-a-changelog, or none if releases are recorded another way.
+  changelog: keep-a-changelog

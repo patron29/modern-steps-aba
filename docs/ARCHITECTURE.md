@@ -42,18 +42,18 @@ Repo: `patron29/modern-steps-aba` (public), default branch `main`.
 ├── src/
 │   ├── main.jsx                Client entry: hydrate or render, ErrorBoundary wraps App
 │   ├── entry-server.jsx        SSR entry for prerendering (StaticRouter)
-│   ├── App.jsx                 Route table (26 routes + "*" catch-all 404)
+│   ├── App.jsx                 Route table (27 routes + "*" catch-all 404)
 │   ├── index.css               Tailwind import + @theme brand tokens + focus styles
-│   ├── config/site.js          Single source of truth: phone, email, Calendly, socials
-│   ├── data/                   faqs.js, guides.js
-│   ├── utils/scrollToSection.js
-│   ├── components/             17 shared components incl. Navbar, Hero, Contact,
+│   ├── config/site.js          Phone, email, Calendly, hours, socials
+│   ├── data/                   faqs.js, guides.js, pageHead.js
+│   ├── utils/                  scrollToSection.js, usePageHead.js
+│   ├── components/             18 shared components incl. Navbar, Hero, Contact,
 │   │                           Process, FAQ, ServiceLayout, CityLayout, ErrorBoundary
 │   ├── pages/                  Home, PrivacyPolicy, TermsOfService, ResourcesHub,
-│   │                           GuidePage, services/ (5), cities/ (14)
-│   ├── __tests__/              App.test.jsx
+│   │                           GuidePage, Maryland, services/ (5), cities/ (14)
+│   ├── __tests__/              App.test.jsx, pageHead.test.jsx
 │   ├── components/__tests__/   12 test files
-│   ├── pages/__tests__/        3 test files
+│   ├── pages/__tests__/        4 test files
 │   └── test/                   setup.js, helpers.jsx
 └── .github/workflows/ci.yml    npm ci → lint → test → build (Node 20)
 ```
@@ -64,8 +64,8 @@ There is no server-side data flow and no API. All content is static:
 
 1. **Business facts** live in `src/config/site.js` (`PHONE_DISPLAY`,
    `PHONE_HREF`, `EMAIL`, `CALENDLY_URL`, `HOURS_SHORT`, social URLs,
-   `SITE_URL`). Every component imports them from there; nothing is
-   hardcoded elsewhere in `src/`.
+   `SITE_URL`). Components import them from there. A few files hold copies:
+   see rule CS-22 in `.skills/rules/coding-standards.md`.
 2. **FAQs** live in `src/data/faqs.js`. They render the FAQ section and
    also generate the homepage FAQPage JSON-LD at prerender time.
 3. **Guides** live in `src/data/guides.js` and drive the Resources hub
@@ -94,7 +94,7 @@ vite build
    (gitignored; also ignored by ESLint so the generated bundle is never
    linted).
 3. `scripts/prerender.mjs` imports `render` from the SSR bundle and, for
-   each of the 26 routes, injects the rendered HTML into
+   each of the 27 routes, injects the rendered HTML into
    `dist/index.html`, rewrites the per-route `<title>`, meta description,
    canonical link, `og:url`, `og:title`, `og:description`,
    `twitter:title`, and `twitter:description`, and writes the result to
@@ -104,7 +104,7 @@ vite build
 
 - **Route-drift guard.** The script extracts the `<Route path="...">`
   entries from `src/App.jsx` and throws the build if they do not exactly
-  match its own route list. The `*` catch-all is excluded (it is not a
+  match the routes in `src/data/pageHead.js`. The `*` catch-all is excluded (it is not a
   real URL). Adding a route means updating both files.
 - **FAQPage guard.** The FAQPage JSON-LD (generated from
   `src/data/faqs.js`) is appended only to `/`. The build throws if it
@@ -125,17 +125,21 @@ a friendly fallback with a `tel:` link and a Reload button. Unmatched
 paths render the client-side `NotFound` route; Vercel serves
 `public/404.html` for paths with no static file.
 
-### Known rendering limitation
+### Known limitations
 
-`App.jsx` statically imports all 26 routes, so the whole site ships in
+`App.jsx` statically imports all 27 routes, so the whole site ships in
 one bundle — there is no `React.lazy()` code splitting yet.
+
+Reduced motion is respected (`MotionConfig` in `src/App.jsx`) and focus
+styles are in `src/index.css`. There is no skip link yet, and the pulsing dot on
+the mobile contact button ignores the reduced-motion setting.
 
 ## External services
 
 | Service | Use | Notes |
 |---|---|---|
-| Calendly | "Book a Consultation" links | External link only; URL centralised in `src/config/site.js`. Slug is `/interview` — unconfirmed as the intended public consultation event. |
-| Google Analytics 4 | Page analytics | `gtag` snippet hardcoded in `index.html`, fires unconditionally, no consent banner. ID is a public analytics ID, not a secret. |
+| Calendly | "Book a Consultation" links | External link only; URL in `src/config/site.js`. Changing it is the owner's decision. |
+| Google Analytics 4 | Page analytics | `gtag` snippet in `index.html`. The ID is public, not a secret. Changing it is the owner's decision. |
 | Google Fonts | Inter + Poppins | Loaded from Google Fonts in `index.html`. |
 | Phone / email | Contact | `tel:5718660640`, `mchoudhary@modernstepsaba.com`, via `src/config/site.js`. |
 
@@ -152,6 +156,7 @@ email, or Calendly.
   `Referrer-Policy`, `Permissions-Policy`). There is deliberately no
   catch-all rewrite — an old `{"source": "/(.*)", "destination": "/"}`
   rewrite used to soft-404 every unknown path to the homepage.
-- **Flow:** pushes to `main` deploy; PRs get preview deployments.
+- **Flow:** pushes to `main` deploy; PRs get preview deployments. Steps,
+  checks and rollback: [runbooks/deployment.md](runbooks/deployment.md).
 - **CI:** `.github/workflows/ci.yml` runs on PRs and pushes to `main`:
   `npm ci` → `npm run lint` → `npm test` → `npm run build` on Node 20.

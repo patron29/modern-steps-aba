@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Woodbridge() {
   return (
     <CityLayout
-      title="ABA Therapy in Woodbridge, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Woodbridge, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-woodbridge-va"
       heading="ABA Therapy in Woodbridge, VA"
       intro={[
         'Modern Steps ABA is based in Woodbridge, and Prince William County families are the heart of our practice. We provide in-home ABA therapy across Woodbridge and the surrounding communities - therapy comes to your home, so there is no drive on I-95 and no waiting room.',

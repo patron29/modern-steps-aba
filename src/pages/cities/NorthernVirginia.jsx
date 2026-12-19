@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function NorthernVirginia() {
   return (
     <CityLayout
-      title="In-Home ABA Therapy in Northern Virginia | Modern Steps ABA"
-      description={`In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-northern-virginia"
       heading="In-Home ABA Therapy in Northern Virginia"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. Every program is led by a Board Certified Behavior Analyst, delivered at home by trained behavior technicians, and built around your child\'s individual goals. We primarily serve ages 2-16 (serving up to 21), we accept most Medicaid and commercial insurances, and we currently have no waitlist anywhere in Northern Virginia.',

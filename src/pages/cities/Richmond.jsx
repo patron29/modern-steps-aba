@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Richmond() {
   return (
     <CityLayout
-      title="ABA Therapy in Richmond, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Richmond, VA, including Chesterfield and Henrico Counties. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-richmond-va"
       heading="ABA Therapy in Richmond, VA"
       intro={[
         'Richmond is one of Modern Steps ABA\'s main service hubs. We provide in-home ABA therapy across the Richmond metro - including Chesterfield County and Henrico County - bringing BCBA-led care directly to your home.',

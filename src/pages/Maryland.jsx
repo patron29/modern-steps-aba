@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaEnvelope } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL, EMAIL_HREF } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 
 const faqs = [
   {
@@ -37,15 +38,8 @@ const faqs = [
 ];
 
 export default function Maryland() {
+  usePageHead('/aba-therapy-maryland');
   useEffect(() => {
-    document.title = 'ABA Therapy in Maryland — Coming Soon | Modern Steps ABA';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Modern Steps ABA does not yet provide ABA therapy in Maryland. Enrollment is in progress — join the Maryland interest list to be notified when enrollment opens. Call (571) 866-0640 or email mchoudhary@modernstepsaba.com.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

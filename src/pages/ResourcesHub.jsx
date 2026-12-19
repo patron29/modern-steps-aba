@@ -2,18 +2,12 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 import { GUIDES } from '../data/guides.js';
 
 export default function ResourcesHub() {
+  usePageHead('/resources');
   useEffect(() => {
-    document.title = 'Parent Resources | Modern Steps ABA';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Plain-language guides for parents: how ABA therapy starts in Virginia, what ABA terms mean, and how to choose between in-home and center-based ABA.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

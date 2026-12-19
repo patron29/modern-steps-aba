@@ -89,3 +89,12 @@
   outline: 2px solid #5a7a6e;
   outline-offset: 2px;
 }
+
+/* Sections that fade in on scroll are prerendered at opacity 0. Until React
+   takes over (slow phone, failed script, JavaScript off) show them as they
+   are; App adds the "hydrated" class. */
+html:not(.hydrated) #root [style^="opacity:0;"],
+html:not(.hydrated) #root [style="opacity:0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}

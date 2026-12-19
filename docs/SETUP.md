@@ -56,7 +56,7 @@ Run the same three checks CI runs. All three must pass:
 
 ```bash
 npm run lint   # eslint .
-npm test       # vitest run — 16 test files, 92 tests
+npm test       # vitest run — 18 test files, 126 tests
 npm run build  # full production build, all 26 routes prerendered
 ```
 
@@ -68,8 +68,7 @@ route and `Generated dist/sitemap.xml`, your setup is good.
 - **`npm run lint` fails with errors in `dist-server/`:** you are on an
   old checkout. `eslint.config.js` ignores both `dist` and
   `dist-server`; pull the latest `main`.
-- **Build throws `Route drift`:** the routes in `src/App.jsx` and the
-  `head` map in `scripts/prerender.mjs` disagree. Add or remove the
+- **Build throws `Route drift`:** the routes in `src/App.jsx` and `src/data/pageHead.js` disagree. Add or remove the
   route in both places (see `AGENTS.md`, "How the build works").
 - **Build throws `FAQPage structured data found on non-homepage
   route`:** the FAQPage schema ended up on a route other than `/`.

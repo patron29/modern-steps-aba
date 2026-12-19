@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Manassas() {
   return (
     <CityLayout
-      title="ABA Therapy in Manassas, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Manassas, VA and western Prince William County. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-manassas-va"
       heading="ABA Therapy in Manassas, VA"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy in Manassas and western Prince William County. Instead of driving to a clinic, your child receives one-on-one therapy at home - in the environment where new skills are practiced every day.',

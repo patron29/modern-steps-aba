@@ -2,17 +2,19 @@
 
 This is the public marketing site for Modern Steps ABA (in-home ABA
 therapy in Virginia), live at https://modernstepsaba.com/. It is a
-static React + Vite site with no backend. `AGENTS.md` is the working
-guide for the codebase; this file is the process for getting a change
-merged.
+static React + Vite site with no backend. This file is the process for
+getting a change merged. The numbered rules are in
+[`.skills/rules/`](.skills/rules); assistants start at
+[SKILLS.md](SKILLS.md).
 
 ## Before you start
 
-1. Read `AGENTS.md`, especially "How the build works" and
-   "Known facts and open decisions". Several things that look like bugs
-   (no contact form, GA4 with no consent, the Calendly `/interview`
-   slug, the "Rated 5.0 on Google" claim) are open owner decisions —
-   do not "fix" them in a drive-by PR.
+1. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the section "This
+   project's conventions" in the
+   [coding standards](.skills/rules/coding-standards.md). Check `protected` in
+   [.skills/config.yaml](.skills/config.yaml): some files may only change
+   under a stated condition. Some things that look unfinished, such as the
+   missing contact form, are the owner's decision.
 2. Check the open issues / PRs so you do not duplicate work already in
    progress.
 
@@ -30,16 +32,17 @@ merged.
 
 ## Checks to run before submitting
 
-Run all three locally and make sure they pass:
+Run them all locally and make sure they pass:
 
 ```bash
-npm run lint
 npm test
+npm run lint
 npm run build
+python3 .skills/scripts/validate.py
 ```
 
-CI runs the same three steps (`npm ci` → lint → test → build, Node 20)
-on every PR and push to `main`. A PR that fails CI will not be merged.
+CI runs `npm ci`, lint, test and build on Node 20 for every PR into `main`
+and every push to `main`. The last check has its own workflow, for every PR. A PR that fails CI will not be merged.
 
 Also verify, by hand, when your change touches any of these:
 
@@ -48,13 +51,13 @@ Also verify, by hand, when your change touches any of these:
   throws if they drift. Confirm the new page renders in `npm run build`
   output and appears in `dist/sitemap.xml`.
 - **A public business fact changed** (phone, email, hours, booking link,
-  socials): change it in `src/config/site.js` only, and grep `src/` to
-  confirm no hardcoded copy remains.
+  socials): change it in `src/config/site.js` and in the copies rule
+  CS-22 lists, then search the repository for the old value.
 - **SEO metadata changed:** edit `src/data/pageHead.js` only; the build and
   the browser both read it.
 - **A new page or section was added:** check it on a narrow (mobile)
   viewport and with the navbar on a subpage — the navbar is solid white
-  off the homepage (see the solid-state rule in `AGENTS.md`).
+  off the homepage (rule CS-27).
 
 ## What not to change
 
@@ -66,19 +69,28 @@ Also verify, by hand, when your change touches any of these:
 - Do not re-add a catch-all rewrite to `vercel.json`. It used to soft-404
   every unknown path to the homepage; the headers-only config is
   intentional.
-- Do not change the GA4 snippet, the Calendly URL slug, or the Google
-  rating claim without the owner's explicit approval.
+- Do not change the analytics snippet, the booking link, or any claim about
+  ratings, insurance, licences or staff without the owner's explicit approval.
 - Do not refactor unrelated code, reformat files, or bump dependencies
   in the same PR as a functional change.
 
 ## Pull requests
 
 - Keep PRs small and focused on one change.
-- Describe what changed and why, and note which of the three checks you
-  ran.
+- Describe what changed and why, and note which of the checks you ran.
+- Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for
+  anything a visitor could notice.
 - If the PR adds a page, link the preview deployment and confirm the
   prerendered HTML for the new route looks right (title, canonical,
   description).
 - A maintainer reviews every PR. Expect questions about copy accuracy:
   this site makes public claims about a healthcare service, so wording
   matters more than usual.
+- Merging to `main` publishes the site. It needs the owner's words "push to
+  prod": see [docs/runbooks/deployment.md](docs/runbooks/deployment.md).
+
+## Reporting a security problem
+
+Do not open a public issue, and leave out any secret value.
+
+TODO(owner): which private address or form should reports go to?

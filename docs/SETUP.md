@@ -1,7 +1,7 @@
 # Setup — Modern Steps ABA
 
 How to get the site running locally. For the architecture and the
-working rules, see `docs/ARCHITECTURE.md` and `AGENTS.md`.
+working rules, see [ARCHITECTURE.md](ARCHITECTURE.md) and [SKILLS.md](../SKILLS.md).
 
 ## Prerequisites
 
@@ -52,12 +52,13 @@ Both folders are gitignored build output; never edit files inside them.
 
 ## Verify your setup
 
-Run the same three checks CI runs. All three must pass:
+Run the same three checks CI runs. All three must pass. `SKILLS.md` lists
+one more, for the assistant files:
 
 ```bash
 npm run lint   # eslint .
 npm test       # vitest run — 18 test files, 126 tests
-npm run build  # full production build, all 26 routes prerendered
+npm run build  # full production build, all 27 routes prerendered
 ```
 
 If `npm test` passes and `npm run build` prints `Prerendered` for each
@@ -69,7 +70,7 @@ route and `Generated dist/sitemap.xml`, your setup is good.
   old checkout. `eslint.config.js` ignores both `dist` and
   `dist-server`; pull the latest `main`.
 - **Build throws `Route drift`:** the routes in `src/App.jsx` and `src/data/pageHead.js` disagree. Add or remove the
-  route in both places (see `AGENTS.md`, "How the build works").
+  route in both places (rule CS-21 in `.skills/rules/coding-standards.md`).
 - **Build throws `FAQPage structured data found on non-homepage
   route`:** the FAQPage schema ended up on a route other than `/`.
   It belongs on the homepage only.

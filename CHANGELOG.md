@@ -9,6 +9,24 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ## [Unreleased]
 
+### Changed
+
+- New look for every page: larger text, one typeface, flat brand colours, and
+  the family photo from the share card at the top of the homepage. The wording
+  is the same, apart from the small labels above some headings, which are gone.
+- Phones get a bar with "Call" and "Contact us" instead of a floating button.
+- All four reviews show at once instead of one at a time.
+- The Virginia map moved from the contact section to "Areas We Serve".
+
+### Removed
+
+- Scroll animations, and the `framer-motion` package they needed.
+
+### Fixed
+
+- Headings in the footer and in the green boxes were dark green on green.
+- Two photos in the About section had each other's description.
+
 ### Added
 
 - The agent system from agentic-scaffold 2.2.0: `SKILLS.md` as the single

@@ -1,11 +1,7 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FaBook, FaClipboardList, FaHandsHelping } from 'react-icons/fa';
 
 const services = [
   {
-    icon: FaBook,
     title: 'Natural Environment Teaching (NET)',
     image: '/images/service-1.jpg',
     link: '/services/natural-environment-teaching',
@@ -16,7 +12,6 @@ const services = [
     ],
   },
   {
-    icon: FaClipboardList,
     title: 'Functional Behavior Assessment (FBA)',
     image: '/images/service-2.jpg',
     link: '/services/functional-behavior-assessment',
@@ -27,7 +22,6 @@ const services = [
     ],
   },
   {
-    icon: FaHandsHelping,
     title: 'Caregiver Support',
     image: '/images/service-3.jpg',
     link: '/services/caregiver-training',
@@ -45,87 +39,54 @@ const services = [
 ];
 
 export default function Services() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section id="services" className="py-20 bg-[#d9cec1]" ref={ref}>
-      <div className="container-custom mx-auto px-4">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
-            Our Services - Right at Home
-          </h2>
-          <p className="text-gray-700 text-base">
-            From the first session to real progress – personalized ABA therapy, delivered where it matters most.
-          </p>
-        </motion.div>
+    <section id="services" className="section-padding bg-tan">
+      <div className="container-custom">
+        <h2>Our Services - Right at Home</h2>
+        <p className="mt-4 max-w-2xl text-xl">
+          From the first session to real progress – personalized ABA therapy, delivered where it matters most.
+        </p>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
-              {/* Image */}
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                  width="400"
-                  height="192"
-                />
+        <div className="mt-12 space-y-14 md:space-y-16">
+          {services.map((service) => (
+            <article key={service.title} className="grid gap-6 md:grid-cols-[2fr_3fr] md:gap-14">
+              <img
+                src={service.image}
+                alt=""
+                className="h-72 w-full object-cover object-[50%_30%] md:h-full md:max-h-110"
+                loading="lazy"
+                width="600"
+                height="700"
+              />
+              <div className="space-y-4 self-center">
+                <h3 className="text-3xl md:text-4xl">{service.title}</h3>
+                {service.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {service.features && (
+                  <ol className="list-decimal space-y-1 pl-6">
+                    {service.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ol>
+                )}
+                <Link
+                  to={service.link}
+                  className="link inline-block py-2"
+                  aria-label={`Learn more: ${service.title}`}
+                >
+                  Learn more
+                </Link>
               </div>
-
-              {/* Content */}
-              <div className="p-6">
-                {/* Icon and Title */}
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 rounded-full bg-[#c4b5a5] flex items-center justify-center flex-shrink-0">
-                    <service.icon className="text-[#5a7a6e] text-2xl" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-800">{service.title}</h3>
-                </div>
-
-                {/* Description */}
-                <div className="text-gray-600 text-sm space-y-3">
-                  {service.description.map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                  ))}
-
-                  {/* Features list if exists */}
-                  {service.features && (
-                    <ol className="list-decimal list-inside mt-2 space-y-1">
-                      {service.features.map((feature, i) => (
-                        <li key={i}>{feature}</li>
-                      ))}
-                    </ol>
-                  )}
-                  <Link to={service.link} className="inline-block mt-4 font-semibold text-[#5a7a6e] hover:underline">
-                    Learn more
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
+            </article>
           ))}
         </div>
 
-        <div className="text-center mt-12 space-x-8">
-          <Link to="/services/in-home-aba-therapy" className="font-semibold text-[#5a7a6e] hover:underline">
+        <div className="mt-14 flex flex-col gap-3 sm:flex-row">
+          <Link to="/services/in-home-aba-therapy" className="btn-primary">
             In-Home ABA Therapy
           </Link>
-          <Link to="/services/early-intervention-aba" className="font-semibold text-[#5a7a6e] hover:underline">
+          <Link to="/services/early-intervention-aba" className="btn-primary">
             Early Intervention ABA
           </Link>
         </div>

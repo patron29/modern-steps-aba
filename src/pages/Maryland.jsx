@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaEnvelope } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL, EMAIL_HREF } from '../config/site.js';
+import PageHeader from '../components/PageHeader';
 import { usePageHead } from '../utils/usePageHead.js';
 
 const faqs = [
@@ -44,103 +45,112 @@ export default function Maryland() {
   }, []);
 
   return (
-    <div className="pt-28 pb-16">
-      <div className="container-custom mx-auto px-4 max-w-4xl">
-        <span className="inline-block bg-[#f5f0e8] text-[#5a7a6e] text-sm font-semibold px-3 py-1 rounded-full mb-4">
-          Coming soon to Maryland
-        </span>
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800">ABA Therapy in Maryland</h1>
-        <p className="text-xl font-semibold text-gray-800 mb-4">Enrollment in Progress</p>
-        <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+    <>
+      <PageHeader heading="ABA Therapy in Maryland">
+        <p className="font-bold">
+          <span>Coming soon to Maryland</span>
+        </p>
+        <p className="font-bold">Enrollment in Progress</p>
+        <p>
           Modern Steps ABA does not yet provide ABA therapy services in Maryland. We&apos;re
           working toward serving families in Maryland — enrollment is in progress, and
           we&apos;re building our Maryland interest list now so families can be first to
           know when enrollment opens.
         </p>
-        <div className="bg-[#f5f0e8] rounded-2xl p-6 mb-10">
-          <p className="text-slate-600 leading-relaxed">
-            <strong className="text-gray-800">Please note:</strong> Services are not yet
+      </PageHeader>
+      <div className="container-custom py-6">
+        <div className="mt-8 bg-tan p-6 md:p-8">
+          <p className="text-xl">
+            <strong>Please note:</strong> Services are not yet
             available in Maryland. We are completing the steps needed to serve families
             there, including Maryland licensure, before we can enroll families or begin
             services.
           </p>
         </div>
 
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">What Families Can Expect When We Launch</h2>
-          <p className="text-slate-600 mb-4 leading-relaxed">
+        <section className="row">
+          <h2>What Families Can Expect When We Launch</h2>
+          <div className="space-y-4">
+          <p>
             When we launch in Maryland, families can expect the same care model we provide
             in Virginia — in-home ABA therapy, led by a Board Certified Behavior Analyst
             (BCBA), for children primarily ages 2–16, serving clients up to 21, with
             sessions Mon-Fri 8am-6pm.
           </p>
-          <ul className="list-disc list-inside space-y-2 text-slate-600">
+          <ul className="bullets">
             <li>
-              <strong className="text-gray-800">In-home ABA therapy</strong> — therapy
+              <strong>In-home ABA therapy</strong> — therapy
               delivered in your home, where skills are used every day.
             </li>
             <li>
-              <strong className="text-gray-800">Ages 2–16, serving up to 21</strong> — early
+              <strong>Ages 2–16, serving up to 21</strong> — early
               intervention through teen and young-adult support.
             </li>
             <li>
-              <strong className="text-gray-800">BCBA-led care</strong> — individualized plans
+              <strong>BCBA-led care</strong> — individualized plans
               designed and supervised by a Board Certified Behavior Analyst.
             </li>
             <li>
-              <strong className="text-gray-800">Mon-Fri 8am-6pm</strong> — weekday sessions
+              <strong>Mon-Fri 8am-6pm</strong> — weekday sessions
               that fit family life.
             </li>
           </ul>
-        </div>
+          </div>
+        </section>
 
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">Where in Maryland?</h2>
-          <p className="text-slate-600 leading-relaxed">
+        <section className="row">
+          <h2>Where in Maryland?</h2>
+          <div className="space-y-4">
+          <p>
             We have not announced specific Maryland service areas yet. When you join the
             interest list, tell us where you are located — it helps us plan where to
             launch first.
           </p>
-        </div>
+          </div>
+        </section>
 
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">Common Questions</h2>
+        <section className="row">
+          <h2>Common Questions</h2>
+          <div className="space-y-4">
           {faqs.map((faq) => (
-            <div key={faq.question} className="mb-6">
-              <h3 className="font-semibold text-gray-800 mb-1">{faq.question}</h3>
-              <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
+            <div key={faq.question} className="pb-3">
+              <h3 className="mb-1">{faq.question}</h3>
+              <p>{faq.answer}</p>
             </div>
           ))}
-        </div>
+          </div>
+        </section>
 
-        <div className="bg-gradient-to-r from-primary to-accent rounded-2xl p-8 text-white text-center mb-10">
-          <h2 className="text-2xl font-bold mb-4">Join the Maryland Interest List</h2>
-          <p className="mb-6">
+        <div className="my-6 bg-tan p-6 md:p-12">
+          <h2>Join the Maryland Interest List</h2>
+          <p className="my-5 max-w-2xl break-words text-xl">
             There is no enrollment form for Maryland yet. Call us at {PHONE_DISPLAY} or
             email {EMAIL} and let us know you would like to be notified when enrollment
             opens.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={PHONE_HREF} className="bg-white text-primary font-semibold py-3 px-6 rounded-full hover:bg-gray-100 transition inline-flex items-center justify-center gap-2">
-              <FaPhone /> Join the Maryland interest list — Call {PHONE_DISPLAY}
+          <div className="flex flex-col items-start gap-3">
+            <a href={PHONE_HREF} className="btn-primary">
+              <FaPhone aria-hidden="true" className="shrink-0" /> Join the Maryland interest list — Call {PHONE_DISPLAY}
             </a>
-            <a href={EMAIL_HREF} className="border-2 border-white text-white font-semibold py-3 px-6 rounded-full hover:bg-white hover:text-primary transition inline-flex items-center justify-center gap-2">
-              <FaEnvelope /> Email {EMAIL}
+            <a href={EMAIL_HREF} className="btn-outline text-primary wrap-anywhere">
+              <FaEnvelope aria-hidden="true" className="shrink-0" /> Email {EMAIL}
             </a>
           </div>
         </div>
 
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">Looking for ABA Therapy in Virginia?</h2>
-          <p className="text-slate-600 leading-relaxed">
+        <section className="row">
+          <h2>Looking for ABA Therapy in Virginia?</h2>
+          <div className="space-y-4">
+          <p>
             We are enrolling now in Virginia with no waitlist. See{' '}
-            <Link to="/aba-therapy-northern-virginia" className="font-semibold text-[#5a7a6e] hover:underline">
+            <Link to="/aba-therapy-northern-virginia" className="link">
               ABA therapy in Northern Virginia
             </Link>
             .
           </p>
-        </div>
+          </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }

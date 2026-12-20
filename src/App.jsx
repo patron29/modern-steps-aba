@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import PageHeader from './components/PageHeader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileContactButton from './components/MobileContactButton';
@@ -32,71 +31,58 @@ import Maryland from './pages/Maryland';
 
 function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center pt-24 pb-16">
-      <div className="text-center px-4">
-        <h1 className="text-6xl font-bold text-primary mb-4">404</h1>
-        <h2 className="text-2xl font-semibold mb-4">Page Not Found</h2>
-        <p className="text-slate-600 mb-8 max-w-md mx-auto">
-          The page you are looking for does not exist or has been moved.
-        </p>
-        <Link to="/" className="btn-primary">
-          Go Home
-        </Link>
-      </div>
-    </div>
+    <PageHeader heading="Page Not Found">
+      <p>The page you are looking for does not exist or has been moved.</p>
+      <Link to="/" className="btn-light">
+        Go Home
+      </Link>
+    </PageHeader>
   );
 }
 
 export function AppRoutes() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/resources" element={<ResourcesHub />} />
-            <Route path="/resources/starting-aba-therapy-virginia" element={<GuidePage slug="starting-aba-therapy-virginia" />} />
-            <Route path="/resources/aba-terms-glossary" element={<GuidePage slug="aba-terms-glossary" />} />
-            <Route path="/resources/in-home-vs-center-based-aba" element={<GuidePage slug="in-home-vs-center-based-aba" />} />
-            <Route path="/services/in-home-aba-therapy" element={<InHomeABA />} />
-            <Route path="/services/early-intervention-aba" element={<EarlyIntervention />} />
-            <Route path="/services/functional-behavior-assessment" element={<FunctionalBehaviorAssessment />} />
-            <Route path="/services/natural-environment-teaching" element={<NaturalEnvironmentTeaching />} />
-            <Route path="/services/caregiver-training" element={<CaregiverTraining />} />
-            <Route path="/aba-therapy-woodbridge-va" element={<Woodbridge />} />
-            <Route path="/aba-therapy-richmond-va" element={<Richmond />} />
-            <Route path="/aba-therapy-manassas-va" element={<Manassas />} />
-            <Route path="/aba-therapy-alexandria-va" element={<Alexandria />} />
-            <Route path="/aba-therapy-fairfax-va" element={<Fairfax />} />
-            <Route path="/aba-therapy-fredericksburg-va" element={<Fredericksburg />} />
-            <Route path="/aba-therapy-stafford-va" element={<Stafford />} />
-            <Route path="/aba-therapy-arlington-va" element={<Arlington />} />
-            <Route path="/aba-therapy-springfield-va" element={<Springfield />} />
-            <Route path="/aba-therapy-dale-city-va" element={<DaleCity />} />
-            <Route path="/aba-therapy-chesterfield-va" element={<Chesterfield />} />
-            <Route path="/aba-therapy-midlothian-va" element={<Midlothian />} />
-            <Route path="/aba-therapy-henrico-va" element={<Henrico />} />
-            <Route path="/aba-therapy-northern-virginia" element={<NorthernVirginia />} />
-            <Route path="/aba-therapy-maryland" element={<Maryland />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-        <MobileContactButton />
-      </div>
-    </MotionConfig>
+    <div>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/resources" element={<ResourcesHub />} />
+          <Route path="/resources/starting-aba-therapy-virginia" element={<GuidePage slug="starting-aba-therapy-virginia" />} />
+          <Route path="/resources/aba-terms-glossary" element={<GuidePage slug="aba-terms-glossary" />} />
+          <Route path="/resources/in-home-vs-center-based-aba" element={<GuidePage slug="in-home-vs-center-based-aba" />} />
+          <Route path="/services/in-home-aba-therapy" element={<InHomeABA />} />
+          <Route path="/services/early-intervention-aba" element={<EarlyIntervention />} />
+          <Route path="/services/functional-behavior-assessment" element={<FunctionalBehaviorAssessment />} />
+          <Route path="/services/natural-environment-teaching" element={<NaturalEnvironmentTeaching />} />
+          <Route path="/services/caregiver-training" element={<CaregiverTraining />} />
+          <Route path="/aba-therapy-woodbridge-va" element={<Woodbridge />} />
+          <Route path="/aba-therapy-richmond-va" element={<Richmond />} />
+          <Route path="/aba-therapy-manassas-va" element={<Manassas />} />
+          <Route path="/aba-therapy-alexandria-va" element={<Alexandria />} />
+          <Route path="/aba-therapy-fairfax-va" element={<Fairfax />} />
+          <Route path="/aba-therapy-fredericksburg-va" element={<Fredericksburg />} />
+          <Route path="/aba-therapy-stafford-va" element={<Stafford />} />
+          <Route path="/aba-therapy-arlington-va" element={<Arlington />} />
+          <Route path="/aba-therapy-springfield-va" element={<Springfield />} />
+          <Route path="/aba-therapy-dale-city-va" element={<DaleCity />} />
+          <Route path="/aba-therapy-chesterfield-va" element={<Chesterfield />} />
+          <Route path="/aba-therapy-midlothian-va" element={<Midlothian />} />
+          <Route path="/aba-therapy-henrico-va" element={<Henrico />} />
+          <Route path="/aba-therapy-northern-virginia" element={<NorthernVirginia />} />
+          <Route path="/aba-therapy-maryland" element={<Maryland />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <MobileContactButton />
+    </div>
   );
 }
 
 function App() {
-  // Turns off the "show everything" rule in index.css.
-  useEffect(() => {
-    document.documentElement.classList.add('hydrated');
-  }, []);
-
   return (
     <Router>
       <AppRoutes />

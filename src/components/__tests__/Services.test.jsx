@@ -29,7 +29,8 @@ describe('Services', () => {
 
   it('renders service images with lazy loading', () => {
     renderWithRouter(<Services />);
-    const images = screen.getAllByRole('img');
+    const images = document.querySelectorAll('#services img');
+    expect(images).toHaveLength(3);
     images.forEach((img) => {
       expect(img).toHaveAttribute('loading', 'lazy');
     });

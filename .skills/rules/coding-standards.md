@@ -90,13 +90,10 @@ project records its own conventions.
 - **CS-25** — `vercel.json` has no catch-all rewrite. An earlier one answered
   every unknown address with the homepage. Unknown addresses get
   `public/404.html`.
-- **CS-26** — The hero, navbar and contact button are visible in the
-  prerendered HTML (`initial={false}`). Sections that fade in on scroll rely
-  on the rule at the end of `src/index.css` until `App` adds `hydrated`. New
-  sections fade in the same way: `useInView` with `once: true`.
-- **CS-27** — The navbar is transparent only at the top of the homepage
-  (`isSolid` in `src/components/Navbar.jsx`). Elsewhere its white text would
-  be unreadable, so do not simplify the condition.
+- **CS-26** — Everything is visible in the prerendered HTML. Nothing waits for
+  JavaScript or for scrolling to appear, and there is no animation library.
+- **CS-27** — The navbar is solid white on every page, because the logo is too
+  pale to read on a photo or on green.
 - **CS-28** — Use the colour tokens and shared classes in `src/index.css`;
   do not add new hex colours to components.
 - **CS-29** — `dist/` and `dist-server/` are build output. Never edit them.

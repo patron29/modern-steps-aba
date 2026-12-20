@@ -155,7 +155,7 @@ export default function VirginiaMap() {
 
   return (
     <div className="w-full">
-      <div className="relative bg-gradient-to-br from-green-50/60 via-white to-emerald-50/40 rounded-2xl border border-green-100/60 p-4 sm:p-6">
+      <div>
         <svg
           viewBox="5 28 565 260"
           xmlns="http://www.w3.org/2000/svg"
@@ -163,32 +163,10 @@ export default function VirginiaMap() {
           role="img"
           aria-label="Map of Virginia showing service coverage across all counties and independent cities"
         >
-          <defs>
-            <filter id="stateShadow" x="-4%" y="-4%" width="108%" height="108%">
-              <feDropShadow dx="1" dy="2" stdDeviation="3" floodColor="#0d4f3d" floodOpacity="0.1" />
-            </filter>
-            <filter id="pinGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <radialGradient id="stateFill" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stopColor="#e8f5e9" />
-              <stop offset="100%" stopColor="#dcedc8" />
-            </radialGradient>
-          </defs>
-
           {/* Virginia state outline */}
           <path
             d={VIRGINIA_OUTLINE}
-            fill="url(#stateFill)"
-            stroke="#0d4f3d"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-            filter="url(#stateShadow)"
-            opacity="0.9"
+            className="fill-secondary"
           />
 
           {/* Location pins */}
@@ -205,14 +183,10 @@ export default function VirginiaMap() {
                   cx={loc.x}
                   cy={loc.y}
                   r={isHovered ? 5 : 3}
-                  fill="#0d4f3d"
-                  opacity={isHovered ? 1 : 0.7}
+                  className="fill-primary"
+                  opacity={isHovered ? 1 : 0.75}
                   stroke={isHovered ? '#ffffff' : 'none'}
                   strokeWidth={isHovered ? 1.5 : 0}
-                  filter={isHovered ? 'url(#pinGlow)' : 'none'}
-                  style={{
-                    transition: 'r 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease',
-                  }}
                 />
                 <circle
                   cx={loc.x}
@@ -228,7 +202,7 @@ export default function VirginiaMap() {
                       width={loc.name.length * 6.4 + 16}
                       height={16}
                       rx="4"
-                      fill="#0d4f3d"
+                      className="fill-primary"
                       opacity="0.95"
                     />
                     <text
@@ -237,7 +211,7 @@ export default function VirginiaMap() {
                       textAnchor="middle"
                       fill="white"
                       fontSize="8"
-                      fontFamily="Inter, system-ui, sans-serif"
+                      fontFamily="inherit"
                       fontWeight="500"
                     >
                       {loc.name}
@@ -249,21 +223,8 @@ export default function VirginiaMap() {
           })}
         </svg>
 
-        {/* Legend */}
-        <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
-          <p className="text-primary font-semibold text-sm sm:text-base font-heading">
-            Serving families across all of Virginia
-          </p>
-          <div className="flex items-center gap-4 text-xs text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <span
-                className="inline-block w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: '#0d4f3d', opacity: 0.7 }}
-              />
-              Counties &amp; Cities ({allLocations.length})
-            </span>
-          </div>
-        </div>
+        <p className="mt-4 text-xl font-bold">Serving families across all of Virginia</p>
+        <p>Counties &amp; Cities ({allLocations.length})</p>
       </div>
     </div>
   );

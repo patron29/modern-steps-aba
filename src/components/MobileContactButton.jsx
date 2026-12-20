@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion';
-import { FaEnvelope } from 'react-icons/fa';
+import { FaPhone } from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { PHONE_HREF } from '../config/site.js';
 import { scrollToSection } from '../utils/scrollToSection.js';
 
+// Fixed to the bottom of the screen on phones. Footer leaves room for it.
 export default function MobileContactButton() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -17,18 +18,14 @@ export default function MobileContactButton() {
   };
 
   return (
-    <motion.a
-      href="/#contact"
-      onClick={handleClick}
-      initial={false}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 1.5, type: 'spring', stiffness: 200 }}
-      className="fixed bottom-6 right-6 z-40 md:hidden w-14 h-14 rounded-full gradient-primary shadow-lg flex items-center justify-center active:scale-95 transition-transform"
-      aria-label="Contact us"
-    >
-      <FaEnvelope className="text-white text-xl" aria-hidden="true" />
-      <span className="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full animate-ping" />
-      <span className="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full" />
-    </motion.a>
+    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-tan bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+      <a href={PHONE_HREF} className="btn-outline px-3 text-primary">
+        <FaPhone aria-hidden="true" />
+        Call
+      </a>
+      <a href="/#contact" onClick={handleClick} className="btn-primary px-3" aria-label="Contact us">
+        Contact us
+      </a>
+    </div>
   );
 }

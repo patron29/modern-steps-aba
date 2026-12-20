@@ -1,18 +1,6 @@
 import { vi } from 'vitest';
 import '@testing-library/jest-dom';
 
-// Mock IntersectionObserver for framer-motion useInView
-class IntersectionObserver {
-  constructor(callback) {
-    this.callback = callback;
-  }
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-
-window.IntersectionObserver = IntersectionObserver;
-
 // Mock scrollIntoView
 Element.prototype.scrollIntoView = vi.fn();
 

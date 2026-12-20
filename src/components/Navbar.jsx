@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
-import { FaCalendarAlt } from 'react-icons/fa';
-import { CALENDLY_URL } from '../config/site.js';
+import BookLink from './BookLink';
 import { scrollToSection } from '../utils/scrollToSection.js';
 
 const navLinks = [
@@ -18,22 +16,8 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-
-  // The navbar is transparent with white text over the homepage hero, but
-  // every other page starts on a white background, so treat non-home routes
-  // as scrolled or the nav links are invisible until the user scrolls.
-  const isSolid = scrolled || location.pathname !== '/';
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -81,117 +65,64 @@ export default function Navbar() {
   }, [location]);
 
   return (
-    <motion.nav
-      initial={false}
-      animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        backgroundColor: isSolid ? '#ffffff' : 'transparent',
-        boxShadow: isSolid ? '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)' : 'none',
-      }}
-    >
-      <div className="container-custom mx-auto">
-        <div className="flex items-center justify-between h-24 px-4 md:px-8">
-          {/* Logo */}
-          <a
-            href="/"
-            onClick={(e) => handleNavClick(e, 'home')}
-            className="flex items-center"
-          >
-            <img
-              src="/images/logo.png"
-              alt="Modern Steps ABA"
-              className="h-20 md:h-24 w-auto"
-            />
-          </a>
+    <nav className="sticky top-0 z-50 border-b border-tan bg-white">
+      <div className="container-custom flex h-18 items-center justify-between lg:h-20">
+        {/* The file has wide empty margins, so the picture is cropped to the logo. */}
+        <a href="/" onClick={(e) => handleNavClick(e, 'home')}>
+          <img
+            src="/images/logo.png"
+            alt="Modern Steps ABA"
+            width="500"
+            height="500"
+            className="h-14 w-31 object-cover lg:h-16 lg:w-35"
+          />
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={`/#${link.href}`}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`font-medium transition-colors hover:text-primary ${
-                  isSolid ? 'text-slate-600' : 'text-white'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => (
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-2"
+              key={link.name}
+              href={`/#${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="flex min-h-11 items-center px-3 font-medium underline-offset-8 hover:text-primary hover:underline"
             >
-              <FaCalendarAlt />
-              Book a Consultation
+              {link.name}
             </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 rounded-lg ${isSolid ? 'text-slate-800' : 'text-white'}`}
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-          >
-            {isOpen ? <HiX size={28} /> : <HiMenu size={28} />}
-          </button>
+          ))}
         </div>
+
+        <BookLink className="btn-primary hidden! lg:inline-flex!" />
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="-mr-2 flex size-12 items-center justify-center text-primary lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+        >
+          {isOpen ? <HiX size={30} aria-hidden="true" /> : <HiMenu size={30} aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100vh - 6rem)' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t shadow-lg overflow-y-auto"
-          >
-            <div className="container-custom mx-auto py-6 px-6">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.name}
-                  href={`/#${link.href}`}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="block py-4 text-lg text-slate-700 font-medium hover:text-primary active:text-primary transition-colors"
-                >
-                  {link.name}
-                </motion.a>
-              ))}
-              <motion.div
-                className="pt-6 mt-6 border-t border-slate-200"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setIsOpen(false)}
-                  className="btn-primary flex items-center justify-center gap-2 text-lg py-4"
-                >
-                  <FaCalendarAlt />
-                  Book a Consultation
-                </a>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+      <div
+        id="mobile-menu"
+        hidden={!isOpen}
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white pb-28 lg:hidden"
+      >
+        <div className="container-custom py-4">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={`/#${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="block py-2.5 text-[1.75rem] font-extrabold text-primary"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
   );
 }

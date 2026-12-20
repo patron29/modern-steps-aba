@@ -4,97 +4,95 @@
   /* Modern Steps ABA Brand Colors */
   --color-primary: #0d4f3d;
   --color-primary-dark: #093d2e;
-  --color-primary-light: #4b916d;
   --color-secondary: #97c693;
-  --color-secondary-dark: #7ab576;
-  --color-accent: #63918E;
-  --color-cream: #F5F5DC;
-  --color-tan: #ECDBC9;
-  --color-brown: #5E311D;
-  --color-sage: #9CADA4;
-  --color-mauve: #a08080;
-  --font-family-sans: 'Inter', system-ui, sans-serif;
-  --font-family-heading: 'Poppins', system-ui, sans-serif;
+  --color-cream: #f7f3ea;
+  --color-tan: #ecdbc9;
+  --color-ink: #26332d;
+  --color-star: #b7791f;
+  --font-sans: 'Alegreya Sans', system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply font-sans text-slate-700 bg-white antialiased;
+    @apply font-sans text-[1.1875rem] leading-normal text-ink bg-white antialiased lining-nums;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family-heading);
-    @apply text-slate-800 font-bold;
-  }
-}
-
-@layer utilities {
-  .font-heading {
-    font-family: var(--font-family-heading);
+  /* Headings take the colour of the section they are in. */
+  h1, h2, h3, h4 {
+    @apply font-extrabold leading-[1.05] text-balance;
   }
 
-  .bg-cream {
-    background-color: var(--color-cream);
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
   }
 
-  .bg-tan {
-    background-color: var(--color-tan);
+  h2 {
+    font-size: clamp(2.125rem, 4.4vw, 3.25rem);
   }
 
-  .text-brown {
-    color: var(--color-brown);
+  h3 {
+    @apply text-2xl leading-tight;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
-  }
-
-  .btn-secondary {
-    @apply bg-secondary hover:bg-secondary-dark text-primary font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
-  }
-
+  .btn-primary,
+  .btn-light,
   .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-3 px-8 rounded-full transition-all duration-300;
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 py-2.5 text-center text-lg font-bold leading-tight transition-colors;
   }
 
-  .section-padding {
-    @apply py-16 md:py-24 px-4 md:px-8;
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+  }
+
+  .btn-light {
+    @apply bg-white text-primary hover:bg-tan;
+  }
+
+  /* Takes the text colour, so it works on light and dark. */
+  .btn-outline {
+    @apply border-2 border-current hover:underline;
+  }
+
+  .link {
+    @apply font-bold text-primary underline decoration-2 underline-offset-4 hover:no-underline;
   }
 
   .container-custom {
-    @apply max-w-7xl mx-auto;
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10;
   }
 
-  .gradient-primary {
-    background: linear-gradient(135deg, #0d4f3d 0%, #4b916d 100%);
+  .section-padding {
+    @apply py-16 md:py-28;
   }
 
-  .gradient-secondary {
-    background: linear-gradient(135deg, #97c693 0%, #63918E 100%);
+  .bullets {
+    @apply list-disc space-y-2 pl-6 marker:text-primary;
   }
 
-  .gradient-hero {
-    background: linear-gradient(135deg, #0d4f3d 0%, #4b916d 50%, #63918E 100%);
+  /* A text page: heading on the left, its text on the right. */
+  .row {
+    @apply grid gap-4 border-t border-tan py-10 first:border-t-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12 md:py-14;
+  }
+
+  .row h2 {
+    @apply text-[1.875rem] leading-[1.1];
   }
 }
 
 :focus-visible {
-  outline: 2px solid #5a7a6e;
-  outline-offset: 2px;
-}
-
-/* Sections that fade in on scroll are prerendered at opacity 0. Until React
-   takes over (slow phone, failed script, JavaScript off) show them as they
-   are; App adds the "hydrated" class. */
-html:not(.hydrated) #root [style^="opacity:0;"],
-html:not(.hydrated) #root [style="opacity:0"] {
-  opacity: 1 !important;
-  transform: none !important;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }

@@ -24,7 +24,7 @@ describe('About', () => {
 
   it('renders all about images with alt text', () => {
     renderWithRouter(<About />);
-    expect(screen.getByAltText('Child playing and learning')).toBeInTheDocument();
+    expect(screen.getByAltText('Parent holding two children outdoors')).toBeInTheDocument();
     expect(screen.getByAltText('Parent and child learning together')).toBeInTheDocument();
     expect(screen.getByAltText('Child drawing and creating art')).toBeInTheDocument();
   });
@@ -42,13 +42,7 @@ describe('About', () => {
 
   it('has lazy loading on images', () => {
     renderWithRouter(<About />);
-    const img = screen.getByAltText('Child playing and learning');
+    const img = screen.getByAltText('Parent holding two children outdoors');
     expect(img).toHaveAttribute('loading', 'lazy');
-  });
-
-  it('has aria-hidden on decorative icons', () => {
-    renderWithRouter(<About />);
-    const icons = document.querySelectorAll('[aria-hidden="true"]');
-    expect(icons.length).toBeGreaterThan(0);
   });
 });

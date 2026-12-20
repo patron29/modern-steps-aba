@@ -20,7 +20,6 @@ Repo: `patron29/modern-steps-aba` (public), default branch `main`.
 | Framework | React 19.2, React Router 7.11 |
 | Build | Vite 7.2 (`@vitejs/plugin-react`, `@tailwindcss/vite`) |
 | Styling | Tailwind CSS 4.1; brand tokens in `src/index.css` (`@theme`) |
-| Animation | Framer Motion 12 |
 | Icons | react-icons 5 |
 | Tests | Vitest 4 + Testing Library (jest-dom, user-event) + jsdom |
 | Lint | ESLint 9 flat config (`eslint.config.js`) |
@@ -47,7 +46,7 @@ Repo: `patron29/modern-steps-aba` (public), default branch `main`.
 │   ├── config/site.js          Phone, email, Calendly, hours, socials
 │   ├── data/                   faqs.js, guides.js, pageHead.js
 │   ├── utils/                  scrollToSection.js, usePageHead.js
-│   ├── components/             18 shared components incl. Navbar, Hero, Contact,
+│   ├── components/             22 shared components incl. Navbar, Hero, Contact,
 │   │                           Process, FAQ, ServiceLayout, CityLayout, ErrorBoundary
 │   ├── pages/                  Home, PrivacyPolicy, TermsOfService, ResourcesHub,
 │   │                           GuidePage, Maryland, services/ (5), cities/ (14)
@@ -140,7 +139,7 @@ the mobile contact button ignores the reduced-motion setting.
 |---|---|---|
 | Calendly | "Book a Consultation" links | External link only; URL in `src/config/site.js`. Changing it is the owner's decision. |
 | Google Analytics 4 | Page analytics | `gtag` snippet in `index.html`. The ID is public, not a secret. Changing it is the owner's decision. |
-| Google Fonts | Inter + Poppins | Loaded from Google Fonts in `index.html`. |
+| Google Fonts | Alegreya Sans | Loaded from Google Fonts in `index.html`. |
 | Phone / email | Contact | `tel:5718660640`, `mchoudhary@modernstepsaba.com`, via `src/config/site.js`. |
 
 There is no backend, no form service, no CMS, no database, and no

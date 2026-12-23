@@ -38,6 +38,7 @@ async function overflow(page) {
     // deepest such elements: their children all fit, so they are the cause.
     const spills = (el) =>
       getComputedStyle(el).position !== 'fixed' &&
+      !['hidden', 'clip'].includes(getComputedStyle(el).overflowX) &&
       !clipped(el) &&
       el.getBoundingClientRect().left + el.scrollWidth > width + 1;
     const culprits = [...document.querySelectorAll('body *')]

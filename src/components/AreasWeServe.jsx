@@ -53,7 +53,7 @@ export default function AreasWeServe() {
             >
               <Link
                 to={area.href}
-                className="flex items-center gap-2 bg-[#f5f0e8] hover:bg-[#ece3d4] rounded-xl px-4 py-4 font-semibold text-gray-800 transition-colors"
+                className="flex items-center gap-2 bg-[#f5f0e8] hover:bg-[#ece3d4] rounded-xl px-3 sm:px-4 py-4 text-sm sm:text-base font-semibold text-gray-800 transition-colors min-w-0 [overflow-wrap:anywhere]"
               >
                 <FaMapMarkerAlt className="text-[#5a7a6e] shrink-0" aria-hidden="true" />
                 ABA Therapy in {area.name}, VA

@@ -38,4 +38,8 @@ describe('Hero', () => {
     expect(screen.getByText('Primarily Ages 2-16')).toBeInTheDocument();
     expect(screen.getByText('No Waitlist')).toBeInTheDocument();
   });
+  it('puts the search terms people use in the main headline', () => {
+    renderWithRouter(<Hero />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('In-Home ABA Therapy in Virginia');
+  });
 });

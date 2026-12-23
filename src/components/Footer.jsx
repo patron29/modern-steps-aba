@@ -80,8 +80,11 @@ export default function Footer() {
               className="inline-block mb-6"
             >
               <img
-                src="/images/logo.png"
+                src="/images/logo-192.png"
                 alt="Modern Steps ABA"
+                width="96"
+                height="96"
+                loading="lazy"
                 className="h-24 w-auto brightness-0 invert"
               />
             </a>

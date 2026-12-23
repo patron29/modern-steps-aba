@@ -9,7 +9,7 @@ describe('Navbar', () => {
     renderWithRouter(<Navbar />);
     const logo = screen.getByAltText('Modern Steps ABA');
     expect(logo).toBeInTheDocument();
-    expect(logo).toHaveAttribute('src', '/images/logo.png');
+    expect(logo).toHaveAttribute('src', '/images/logo-192.png');
   });
 
   it('renders navigation links', () => {

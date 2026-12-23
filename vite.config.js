@@ -2,13 +2,26 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+// Libraries change far less often than the site's own code. Shipping them
+// in their own files lets returning visitors keep them cached when a page
+// changes, and lets the browser download the pieces in parallel.
+function vendorChunks(id) {
+  if (!id.includes('node_modules')) return undefined
+  if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'react'
+  if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion'
+  return 'vendor'
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
+  build: isSsrBuild
+    ? {}
+    : { rollupOptions: { output: { manualChunks: vendorChunks } } },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
     css: false,
   },
-})
+}))

@@ -20,6 +20,8 @@ import Alexandria from './pages/cities/Alexandria';
 import Fairfax from './pages/cities/Fairfax';
 import Fredericksburg from './pages/cities/Fredericksburg';
 import Stafford from './pages/cities/Stafford';
+import Dumfries from './pages/cities/Dumfries';
+import Garrisonville from './pages/cities/Garrisonville';
 import Arlington from './pages/cities/Arlington';
 import Springfield from './pages/cities/Springfield';
 import DaleCity from './pages/cities/DaleCity';
@@ -72,6 +74,8 @@ export function AppRoutes() {
             <Route path="/aba-therapy-fairfax-va" element={<Fairfax />} />
             <Route path="/aba-therapy-fredericksburg-va" element={<Fredericksburg />} />
             <Route path="/aba-therapy-stafford-va" element={<Stafford />} />
+            <Route path="/aba-therapy-dumfries-va" element={<Dumfries />} />
+            <Route path="/aba-therapy-garrisonville-va" element={<Garrisonville />} />
             <Route path="/aba-therapy-arlington-va" element={<Arlington />} />
             <Route path="/aba-therapy-springfield-va" element={<Springfield />} />
             <Route path="/aba-therapy-dale-city-va" element={<DaleCity />} />

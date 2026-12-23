@@ -142,7 +142,7 @@ There is no server at runtime; Vercel serves the static output.
   a subpage is invisible text on a light background.
 - Tests live next to what they test: `src/__tests__/`,
   `src/components/__tests__/`, `src/pages/__tests__/`. 24 test files,
-  318 tests (Dec 2026). `src/__tests__/siteRoutes.test.jsx` renders every
+  322 tests (Dec 2026). `src/__tests__/siteRoutes.test.jsx` renders every
   route and checks that every internal link leads to a real page or homepage
   section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,
   `robots.txt`, `llms.txt` and the structured data. New behaviour gets a test in the matching folder.

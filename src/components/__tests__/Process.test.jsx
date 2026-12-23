@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import process from 'node:process';
 import { screen } from '@testing-library/react';
 import { renderWithRouter } from '../../test/helpers';
 import Process from '../Process';
@@ -35,5 +38,42 @@ describe('Process', () => {
     const cta = screen.getByText('Book a Consultation');
     expect(cta.closest('a')).toHaveAttribute('target', '_blank');
     expect(cta.closest('a')).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('shows the Medicaid and commercial insurance infographics with alt text', () => {
+    renderWithRouter(<Process />);
+    const medicaid = screen.getByAltText(/Medicaid process/i);
+    const commercial = screen.getByAltText(/Commercial Insurance process/i);
+    expect(medicaid).toHaveAttribute('src', '/images/process-medicaid.webp');
+    expect(commercial).toHaveAttribute('src', '/images/process-commercial.webp');
+    for (const img of [medicaid, commercial]) {
+      expect(img).toHaveAttribute('width', '1152');
+      expect(img).toHaveAttribute('height', '2048');
+      expect(img).toHaveAttribute('loading', 'lazy');
+      expect(img.getAttribute('srcset')).toMatch(/-576\.webp 576w/);
+    }
+  });
+
+  it('gives the infographic steps as text too', () => {
+    renderWithRouter(<Process />);
+    const lists = document.querySelectorAll('#process figcaption ol');
+    expect(lists).toHaveLength(2);
+    expect(lists[0].querySelectorAll('li')).toHaveLength(10);
+    expect(lists[1].querySelectorAll('li')).toHaveLength(11);
+    expect(lists[1].textContent).toMatch(/Pre-authorization submitted/);
+    expect(lists[0].textContent).not.toMatch(/Pre-authorization/);
+  });
+
+  it('ships every infographic file it points to, sized for a fast load', () => {
+    renderWithRouter(<Process />);
+    const files = [...document.querySelectorAll('#process img')].flatMap((img) =>
+      img.getAttribute('srcset').split(',').map((part) => part.trim().split(' ')[0]),
+    );
+    expect(files).toHaveLength(4);
+    for (const file of files) {
+      const path = join(process.cwd(), 'public', file);
+      expect(existsSync(path), file).toBe(true);
+      expect(statSync(path).size, file).toBeLessThan(200 * 1024);
+    }
   });
 });

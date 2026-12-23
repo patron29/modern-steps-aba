@@ -97,7 +97,6 @@ export function AppRoutes() {
             <Route path="/aba-therapy-dale-city-va" element={<DaleCity />} />
             <Route path="/aba-therapy-chesterfield-va" element={<Chesterfield />} />
             <Route path="/aba-therapy-midlothian-va" element={<Midlothian />} />
-            <Route path="/aba-therapy-montclair-va" element={<Montclair />} />
             <Route path="/aba-therapy-henrico-va" element={<Henrico />} />
             <Route path="/aba-therapy-northern-virginia" element={<NorthernVirginia />} />
             <Route path="/maryland-aba-therapy" element={<Maryland />} />

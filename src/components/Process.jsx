@@ -34,6 +34,40 @@ const steps = [
   },
 ];
 
+// Text of the two process infographics, so screen readers and search
+// engines get the same steps the pictures show. Keep in sync with the images.
+const sharedStart = [
+  ['Intake phone call', 'we learn what you\'d like to address and gather background information (10 minutes)'],
+  ['Send your documents', 'diagnostic reports and insurance cards'],
+  ['Insurance verified', 'within 48 hours'],
+];
+const sharedEnd = [
+  ['BCBA reaches out', 'to schedule your assessment'],
+  ['In-home assessment', 'parent interview and observation of your child (usually 2 hours)'],
+  ['Report writing', 'typically 2 weeks'],
+  ['Report sent to insurance', 'for approval (2 weeks)'],
+  ['Insurance approval', ''],
+  ['Team briefing', 'technician and BCBA briefed on your child\'s case (48 hours)'],
+  ['Services begin', 'your technician starts coming to your home'],
+];
+
+const journeys = [
+  {
+    slug: 'medicaid',
+    label: 'Medicaid',
+    steps: [...sharedStart, ...sharedEnd],
+  },
+  {
+    slug: 'commercial',
+    label: 'Commercial Insurance',
+    steps: [
+      ...sharedStart,
+      ['Pre-authorization submitted', 'for the assessment (72 hours)'],
+      ...sharedEnd,
+    ],
+  },
+];
+
 export default function Process() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -116,6 +150,47 @@ export default function Process() {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* Process Infographics */}
+        <div className="grid md:grid-cols-2 gap-8 mt-16">
+          {journeys.map((journey, index) => (
+            <motion.figure
+              key={journey.slug}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.6 + index * 0.2 }}
+              className="max-w-md w-full mx-auto"
+            >
+              <h3 className="font-bold text-xl mb-4 text-center">{journey.label}</h3>
+              <img
+                src={`/images/process-${journey.slug}.webp`}
+                srcSet={`/images/process-${journey.slug}-576.webp 576w, /images/process-${journey.slug}.webp 1152w`}
+                sizes="(min-width: 768px) 448px, calc(100vw - 2rem)"
+                width="1152"
+                height="2048"
+                alt={`${journey.label} process: your journey to starting ABA therapy, in ${journey.steps.length} steps`}
+                className="rounded-2xl shadow-lg w-full h-auto"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="mt-4">
+                <details className="bg-white rounded-xl shadow p-4 text-left">
+                  <summary className="cursor-pointer font-semibold text-primary">
+                    Read the {journey.label.toLowerCase()} steps as text
+                  </summary>
+                  <ol className="list-decimal pl-5 mt-3 space-y-2 text-slate-600 text-sm">
+                    {journey.steps.map(([title, detail]) => (
+                      <li key={title}>
+                        <span className="font-semibold text-slate-800">{title}</span>
+                        {detail ? `: ${detail}` : null}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
 
         {/* CTA */}

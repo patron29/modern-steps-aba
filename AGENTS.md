@@ -153,7 +153,9 @@ There is no server at runtime; Vercel serves the static output.
   `{"source": "/(.*)", "destination": "/"}` rewrite used to soft-404 every
   unknown path to the homepage; it was removed). Do not re-add a rewrite.
 - Every push to `main` deploys. PRs get preview deployments.
-- No deploy-time configuration beyond the headers in `vercel.json`.
+- `vercel.json` also sets `"trailingSlash": false`, so `/page/` redirects to
+  `/page` and each page has one URL (matching its canonical link).
+- No deploy-time configuration beyond that and the headers in `vercel.json`.
 
 ## Known facts and open decisions (do not "fix" these unilaterally)
 

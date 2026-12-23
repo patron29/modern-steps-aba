@@ -68,6 +68,44 @@ const journeys = [
   },
 ];
 
+// Text of the two Spanish process infographics, so screen readers and search
+// engines get the same steps the pictures show. Keep in sync with the images.
+const sharedStartEs = [
+  ['Llamada telefónica inicial', 'conocemos lo que deseas abordar y recopilamos información de antecedentes (10 minutos)'],
+  ['Envía tus documentos', 'informes de diagnóstico y tarjetas del seguro'],
+  ['Seguro verificado', 'dentro de 48 horas'],
+];
+const sharedEndEs = [
+  ['La BCBA te contacta', 'para programar tu evaluación'],
+  ['Evaluación en el hogar', 'entrevista con los padres y observación de tu hijo (generalmente 2 horas)'],
+  ['Redacción del informe', 'generalmente 2 semanas'],
+  ['Informe enviado al seguro', 'para su aprobación (2 semanas)'],
+  ['Aprobación del seguro', ''],
+  ['Reunión informativa del equipo', 'el técnico y la BCBA reciben información sobre el caso de tu hijo (48 horas)'],
+  ['Comienzan los servicios', 'tu técnico comienza a visitar tu hogar'],
+];
+
+const spanishJourneys = [
+  {
+    slug: 'medicaid-spanish',
+    label: 'Medicaid (Español)',
+    alt: 'Proceso de Medicaid: tu camino para comenzar la terapia ABA',
+    stepsLabel: 'medicaid en español',
+    steps: [...sharedStartEs, ...sharedEndEs],
+  },
+  {
+    slug: 'commercial-spanish',
+    label: 'Commercial Insurance (Español)',
+    alt: 'Proceso de seguro comercial: tu camino para comenzar la terapia ABA',
+    stepsLabel: 'commercial insurance en español',
+    steps: [
+      ...sharedStartEs,
+      ['Preautorización enviada', 'para la evaluación (72 horas)'],
+      ...sharedEndEs,
+    ],
+  },
+];
+
 export default function Process() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -178,6 +216,47 @@ export default function Process() {
                 <details className="bg-white rounded-xl shadow p-4 text-left">
                   <summary className="cursor-pointer font-semibold text-primary">
                     Read the {journey.label.toLowerCase()} steps as text
+                  </summary>
+                  <ol className="list-decimal pl-5 mt-3 space-y-2 text-slate-600 text-sm">
+                    {journey.steps.map(([title, detail]) => (
+                      <li key={title}>
+                        <span className="font-semibold text-slate-800">{title}</span>
+                        {detail ? `: ${detail}` : null}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+
+        {/* Process Infographics (Español) */}
+        <div className="grid md:grid-cols-2 gap-8 mt-8">
+          {spanishJourneys.map((journey, index) => (
+            <motion.figure
+              key={journey.slug}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.6 + index * 0.2 }}
+              className="max-w-md w-full mx-auto"
+            >
+              <h3 className="font-bold text-xl mb-4 text-center">{journey.label}</h3>
+              <img
+                src={`/images/process-${journey.slug}.webp`}
+                srcSet={`/images/process-${journey.slug}.webp 1152w`}
+                sizes="(min-width: 768px) 448px, calc(100vw - 2rem)"
+                width="1152"
+                height="2048"
+                alt={journey.alt}
+                className="rounded-2xl shadow-lg w-full h-auto"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="mt-4">
+                <details className="bg-white rounded-xl shadow p-4 text-left">
+                  <summary className="cursor-pointer font-semibold text-primary">
+                    Read the {journey.stepsLabel} steps as text
                   </summary>
                   <ol className="list-decimal pl-5 mt-3 space-y-2 text-slate-600 text-sm">
                     {journey.steps.map(([title, detail]) => (

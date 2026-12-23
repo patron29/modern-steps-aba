@@ -51,4 +51,10 @@ describe('About', () => {
     const icons = document.querySelectorAll('[aria-hidden="true"]');
     expect(icons.length).toBeGreaterThan(0);
   });
+
+  it('clips sideways overflow so the page never scrolls sideways on phones', () => {
+    renderWithRouter(<About />);
+    // its columns slide in from the sides before they are in view; without the clip they widen the page.
+    expect(document.getElementById('about')).toHaveClass('overflow-x-clip');
+  });
 });

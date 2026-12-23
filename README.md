@@ -24,14 +24,14 @@ npm run dev   # start the dev server
 | `npm run dev` | Vite dev server |
 | `npm run build` | Production build, SSR build, then prerender (`scripts/prerender.mjs`) |
 | `npm run preview` | Serve the production build locally |
-| `npm test` | Vitest test suite (18 files, 126 tests) |
+| `npm test` | Vitest test suite (24 files, 318 tests) |
 | `npm run lint` | ESLint |
 
 CI (`.github/workflows/ci.yml`) runs `npm ci` → lint → test → build on every PR and push to `main`.
 
 ## How the build works
 
-`npm run build` runs `vite build`, then a server build, then `node scripts/prerender.mjs`, which prerenders every route in `src/App.jsx` to static HTML in `dist/` and generates `dist/sitemap.xml`. The prerender script also rewrites per-route canonical links and meta tags, and throws the build if the routes in `App.jsx` drift from the prerender route list.
+`npm run build` runs `vite build`, then a server build, then `node scripts/prerender.mjs` and `node scripts/verify-dist.mjs`. The prerender step prerenders every route in `src/App.jsx` to static HTML in `dist/` and generates `dist/sitemap.xml`. The prerender script also rewrites per-route canonical links and meta tags, and throws the build if the routes in `App.jsx` drift from the prerender route list.
 
 ## Structure
 

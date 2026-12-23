@@ -45,13 +45,19 @@ no on-site form. Live at https://modernstepsaba.com/ (Vercel).
 | Tests, watch mode | `npm run test:watch` |
 | Lint | `npm run lint` |
 
-`npm run build` is three steps in one:
+`npm run build` is four steps in one:
 
 ```text
 vite build
   && vite build --ssr src/entry-server.jsx --outDir dist-server
   && node scripts/prerender.mjs
+  && node scripts/verify-dist.mjs
 ```
+
+`scripts/verify-dist.mjs` checks the HTML that ships: every page's title,
+description, canonical, og tags, a single h1, real prerendered text, parseable
+JSON-LD, a visible homepage headline and menu, and a sitemap that lists exactly
+the prerendered pages. Any problem fails the build.
 
 CI (`.github/workflows/ci.yml`, on PRs and pushes to `main`) runs
 `npm ci` → `npm run lint` → `npm test` → `npm run build`. A change must
@@ -132,8 +138,11 @@ There is no server at runtime; Vercel serves the static output.
   page it is solid white. Do not "simplify" this — a transparent navbar on
   a subpage is invisible text on a light background.
 - Tests live next to what they test: `src/__tests__/`,
-  `src/components/__tests__/`, `src/pages/__tests__/`. 18 test files,
-  126 tests (Dec 2026). New behaviour gets a test in the matching folder.
+  `src/components/__tests__/`, `src/pages/__tests__/`. 24 test files,
+  318 tests (Dec 2026). `src/__tests__/siteRoutes.test.jsx` renders every
+  route and checks that every internal link leads to a real page or homepage
+  section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,
+  `robots.txt`, `llms.txt` and the structured data. New behaviour gets a test in the matching folder.
 - Keep the site honest: do not add claims about ratings, waitlists,
   coverage, or credentials that are not verified. See "Known facts" below.
 

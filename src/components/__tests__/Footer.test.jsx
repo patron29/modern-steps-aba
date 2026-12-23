@@ -59,4 +59,10 @@ describe('Footer', () => {
     const year = new Date().getFullYear();
     expect(screen.getByText(new RegExp(`${year}`))).toBeInTheDocument();
   });
+  it('points the quick links and logo at homepage sections, so they work from every page', () => {
+    renderWithRouter(<Footer />);
+    expect(screen.getByText('About Us').closest('a')).toHaveAttribute('href', '/#about');
+    expect(screen.getByText('Contact').closest('a')).toHaveAttribute('href', '/#contact');
+    expect(screen.getByAltText('Modern Steps ABA').closest('a')).toHaveAttribute('href', '/#home');
+  });
 });

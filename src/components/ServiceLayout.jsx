@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
 
@@ -27,6 +28,19 @@ export default function ServiceLayout({ title, description, heading, intro = [],
                   <li key={b}>{b}</li>
                 ))}
               </ul>
+            )}
+            {s.links && (
+              <div className="flex flex-wrap gap-2 mt-4">
+                {s.links.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="inline-flex items-center gap-2 bg-[#f5f0e8] hover:bg-[#ece3d4] rounded-full px-4 py-2 font-semibold text-gray-800 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             )}
           </section>
         ))}

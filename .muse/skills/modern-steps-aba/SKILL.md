@@ -27,9 +27,9 @@ Testing Library + jsdom. ESLint 9 flat config. Node 20. npm,
 ```bash
 npm install        # install (npm ci in CI)
 npm run dev        # dev server (default http://localhost:5173)
-npm run build      # vite build + SSR build + node scripts/prerender.mjs
+npm run build      # vite build + SSR build + prerender + verify-dist
 npm run preview    # serve the built dist/
-npm test           # vitest run — 18 files, 126 tests
+npm test           # vitest run — 24 files, 318 tests
 npm run test:watch # vitest watch mode
 npm run lint       # eslint .
 ```

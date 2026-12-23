@@ -33,13 +33,21 @@ async function overflow(page) {
       const text = (el.textContent || '').trim().slice(0, 40);
       return `${el.tagName.toLowerCase()}${id}${cls} "${text}"`;
     };
+    // An element "spills" when its box plus anything overflowing out of it
+    // (text, pseudo-elements, children) runs past the screen. Report the
+    // deepest such elements: their children all fit, so they are the cause.
+    const spills = (el) =>
+      getComputedStyle(el).position !== 'fixed' &&
+      !clipped(el) &&
+      el.getBoundingClientRect().left + el.scrollWidth > width + 1;
     const culprits = [...document.querySelectorAll('body *')]
-      .filter((el) => getComputedStyle(el).position !== 'fixed')
-      .map((el) => ({ el, right: el.getBoundingClientRect().right }))
-      .filter(({ el, right }) => right > width + 1 && !clipped(el))
-      .sort((a, b) => b.right - a.right)
+      .filter(spills)
+      .filter((el) => ![...el.children].some(spills))
       .slice(0, 6)
-      .map(({ el, right }) => `${describe(el)} ends at ${Math.round(right)}px`);
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return `${describe(el)} box ${Math.round(r.left)}-${Math.round(r.right)}px, content to ${Math.round(r.left + el.scrollWidth)}px`;
+      });
     return { width, scrollWidth, culprits };
   });
 }

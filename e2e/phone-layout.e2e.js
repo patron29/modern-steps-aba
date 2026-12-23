@@ -14,17 +14,32 @@ async function overflow(page) {
       document.body.scrollWidth
     );
     if (scrollWidth <= width) return null;
-    // Name the widest offenders so a failure says what to fix.
+    // Name the elements that really stick out: skip anything inside a box
+    // that clips sideways overflow, and fixed elements that only stretch to
+    // match the page.
+    const clipped = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const x = getComputedStyle(p).overflowX;
+        if (x === 'hidden' || x === 'clip') return true;
+      }
+      return false;
+    };
+    const describe = (el) => {
+      const id = el.id ? `#${el.id}` : '';
+      const cls =
+        typeof el.className === 'string' && el.className
+          ? `.${el.className.trim().split(/\s+/).slice(0, 4).join('.')}`
+          : '';
+      const text = (el.textContent || '').trim().slice(0, 40);
+      return `${el.tagName.toLowerCase()}${id}${cls} "${text}"`;
+    };
     const culprits = [...document.querySelectorAll('body *')]
+      .filter((el) => getComputedStyle(el).position !== 'fixed')
       .map((el) => ({ el, right: el.getBoundingClientRect().right }))
-      .filter(({ right }) => right > width + 1)
+      .filter(({ el, right }) => right > width + 1 && !clipped(el))
       .sort((a, b) => b.right - a.right)
-      .slice(0, 5)
-      .map(({ el, right }) => {
-        const id = el.id ? `#${el.id}` : '';
-        const cls = typeof el.className === 'string' ? `.${el.className.split(' ').slice(0, 3).join('.')}` : '';
-        return `${el.tagName.toLowerCase()}${id}${cls} ends at ${Math.round(right)}px`;
-      });
+      .slice(0, 6)
+      .map(({ el, right }) => `${describe(el)} ends at ${Math.round(right)}px`);
     return { width, scrollWidth, culprits };
   });
 }

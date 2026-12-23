@@ -184,7 +184,7 @@ export default function PrivacyPolicy() {
               <div className="bg-gray-50 rounded-lg p-6">
                 <p className="text-gray-700 font-semibold">Modern Steps ABA</p>
                 <p className="text-gray-600">Phone: <a href={PHONE_HREF} className="text-primary hover:underline">{PHONE_DISPLAY}</a></p>
-                <p className="text-gray-600">Email: <a href={EMAIL_HREF} className="text-primary hover:underline">{EMAIL}</a></p>
+                <p className="text-gray-600">Email: <a href={EMAIL_HREF} className="text-primary hover:underline break-all">{EMAIL}</a></p>
                 <p className="text-gray-600">Serving families across Virginia</p>
               </div>
             </section>

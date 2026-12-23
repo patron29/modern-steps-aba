@@ -181,7 +181,7 @@ export default function Footer() {
                   className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors"
                 >
                   <FaEnvelope className="text-secondary shrink-0" aria-hidden="true" />
-                  {EMAIL}
+                  <span className="min-w-0 break-words">{EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-white/70">

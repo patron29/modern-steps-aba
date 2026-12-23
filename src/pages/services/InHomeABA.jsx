@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function InHomeABA() {
   return (
     <ServiceLayout
-      title="In-Home ABA Therapy in Virginia | Modern Steps ABA"
-      description={`In-home ABA therapy across Virginia from Modern Steps ABA. BCBA-led, evidence-based care at home, primarily ages 2-16, serving up to 21. No waitlist. Call ${PHONE_DISPLAY}.`}
+      path="/services/in-home-aba-therapy"
       heading="In-Home ABA Therapy in Virginia"
       intro={[
         'Modern Steps ABA brings evidence-based ABA therapy to your home, where your child learns and uses new skills every day. A Board Certified Behavior Analyst (BCBA) designs an individualized plan for your child, and a trained behavior technician delivers one-on-one sessions in your home.',

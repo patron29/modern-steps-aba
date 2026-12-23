@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Dumfries() {
   return (
     <CityLayout
-      title="ABA Therapy in Dumfries, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Dumfries, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-dumfries-va"
       heading="ABA Therapy in Dumfries, VA"
       intro={[
         'Dumfries is a small town with a long history where Route 1 and I-95 meet the Quantico corridor — and where families often find that the nearest help for a child with autism is a long drive away. Modern Steps ABA brings therapy to you instead: our BCBAs and RBTs come to your home in Dumfries, so your child learns in the place where everyday life actually happens.',

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 
 const serviceLinks = [
   { name: 'In-Home ABA Therapy', href: '/services/in-home-aba-therapy' },
@@ -11,13 +12,11 @@ const serviceLinks = [
   { name: 'Caregiver Training & Support', href: '/services/caregiver-training' },
 ];
 
-export default function CityLayout({ title, description, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
+export default function CityLayout({ path, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
+  usePageHead(path);
   useEffect(() => {
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
     window.scrollTo(0, 0);
-  }, [title, description]);
+  }, [path]);
 
   return (
     <div className="pt-28 pb-16">

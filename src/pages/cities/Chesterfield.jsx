@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function Chesterfield() {
   return (
     <CityLayout
-      title="ABA Therapy in Chesterfield, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Chesterfield, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-chesterfield-va"
       heading="ABA Therapy in Chesterfield, VA"
       intro={[
         'Chesterfield County families, from Chester and Bon Air to Brandermill, Woodlake, and the Hull Street corridor, can start in-home ABA therapy with no waitlist. Our BCBAs design every treatment plan individually, and our technicians deliver sessions in your home, where skills transfer naturally into daily life. Caregiver training is part of every program, so progress continues between sessions, not just during them.',

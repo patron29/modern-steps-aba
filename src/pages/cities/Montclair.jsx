@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Montclair() {
   return (
     <CityLayout
-      title="ABA Therapy in Montclair, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Montclair, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-montclair-va"
       heading="ABA Therapy in Montclair, VA"
       intro={[
         'Montclair is one of Prince William County’s largest neighborhoods — a community of winding streets, townhomes, and single-family homes tucked between Woodbridge and Dumfries, just off Route 1 and I-95. Families here have the same need as everywhere else in the county: good ABA therapy for their child, close to home. Modern Steps ABA brings it to your door: our BCBAs and RBTs come to your home in Montclair, so your child learns in the place where everyday life actually happens.',

@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function DaleCity() {
   return (
     <CityLayout
-      title="ABA Therapy in Dale City, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Dale City, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-dale-city-va"
       heading="ABA Therapy in Dale City, VA"
       intro={[
         'Dale City is one of Prince William County\'s largest communities, and it is right in our backyard. From Birchdale and Hillendale to Ashdale and Forestdale, our behavior technicians come to your home for ABA sessions built around your child\'s goals and your family\'s routines. As a Woodbridge-based provider, we know Dale City families, schools, and schedules, and we currently have no waitlist for new families here.',

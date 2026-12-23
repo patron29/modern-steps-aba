@@ -2,14 +2,13 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 
-export default function ServiceLayout({ title, description, heading, intro = [], sections = [], faqs }) {
+export default function ServiceLayout({ path, heading, intro = [], sections = [], faqs }) {
+  usePageHead(path);
   useEffect(() => {
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
     window.scrollTo(0, 0);
-  }, [title, description]);
+  }, [path]);
 
   return (
     <div className="pt-28 pb-16">

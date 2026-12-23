@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Alexandria() {
   return (
     <CityLayout
-      title="ABA Therapy in Alexandria, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Alexandria, VA and nearby Fairfax County communities. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-alexandria-va"
       heading="ABA Therapy in Alexandria, VA"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy in Alexandria and the surrounding Fairfax County communities. Therapy happens at home - no commute, no waiting room - with sessions scheduled around your family, Monday to Friday, 8am-6pm.',

@@ -2,22 +2,17 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPhone, FaCalendarAlt } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, CALENDLY_URL } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 import { GUIDES } from '../data/guides.js';
 
 export default function GuidePage({ slug }) {
   const guide = GUIDES.find((item) => item.slug === slug);
   const otherGuides = GUIDES.filter((item) => item.slug !== slug);
 
+  usePageHead(`/resources/${slug}`);
   useEffect(() => {
-    if (guide) {
-      document.title = `${guide.title} | Modern Steps ABA`;
-      const metaDescription = document.querySelector('meta[name="description"]');
-      if (metaDescription) {
-        metaDescription.setAttribute('content', guide.metaDescription);
-      }
-    }
     window.scrollTo(0, 0);
-  }, [guide]);
+  }, [slug]);
 
   if (!guide) {
     return (

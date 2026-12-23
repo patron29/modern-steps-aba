@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Garrisonville() {
   return (
     <CityLayout
-      title="ABA Therapy in Garrisonville, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Garrisonville, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-garrisonville-va"
       heading="ABA Therapy in Garrisonville, VA"
       intro={[
         'Garrisonville is a growing community in Stafford County, spread out along Route 17 and the I-95 corridor between Stafford and Fredericksburg. Families here often drive a long way for services — to a clinic, to an evaluation, to a session that ends just as the evening rush begins. Modern Steps ABA takes that drive out of the picture: our BCBAs and RBTs come to your home in Garrisonville, so therapy happens where your child lives, plays, and learns.',

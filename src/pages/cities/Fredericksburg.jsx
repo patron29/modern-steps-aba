@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Fredericksburg() {
   return (
     <CityLayout
-      title="ABA Therapy in Fredericksburg, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Fredericksburg, VA and Spotsylvania County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-fredericksburg-va"
       heading="ABA Therapy in Fredericksburg, VA"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy in Fredericksburg and Spotsylvania County. Families along the I-95 corridor between Richmond and Northern Virginia can get BCBA-led therapy at home - without a long drive to a clinic.',

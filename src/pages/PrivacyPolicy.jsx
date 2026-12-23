@@ -2,10 +2,11 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL, EMAIL_HREF } from '../config/site.js';
+import { usePageHead } from '../utils/usePageHead.js';
 
 export default function PrivacyPolicy() {
+  usePageHead('/privacy-policy');
   useEffect(() => {
-    document.title = 'Privacy Policy | Modern Steps ABA';
     window.scrollTo(0, 0);
   }, []);
 

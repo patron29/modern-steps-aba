@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function Arlington() {
   return (
     <CityLayout
-      title="ABA Therapy in Arlington, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Arlington, VA and Arlington County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-arlington-va"
       heading="ABA Therapy in Arlington, VA"
       intro={[
         'Arlington families juggle some of the busiest schedules in Virginia, between commutes into DC and full school calendars. Our in-home ABA therapy comes to you, in neighborhoods from Ballston and Clarendon to Shirlington, Pentagon City, and Aurora Highlands, so therapy fits around your family\'s day instead of competing with it. Sessions run throughout the day with the latest start typically 5pm, and caregiver training is built in, so the strategies your child learns carry into homework time, meals, and bedtime routines.',

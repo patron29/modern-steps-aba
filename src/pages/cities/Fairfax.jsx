@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site.js';
 export default function Fairfax() {
   return (
     <CityLayout
-      title="ABA Therapy in Fairfax, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Fairfax, VA and Fairfax County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-fairfax-va"
       heading="ABA Therapy in Fairfax, VA"
       intro={[
         'Modern Steps ABA provides in-home ABA therapy in Fairfax and across Fairfax County. Your child receives one-on-one therapy at home, scheduled around your family - no clinic commute, no waiting room.',

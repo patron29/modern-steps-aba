@@ -143,7 +143,7 @@ export const GUIDES = [
     slug: "in-home-vs-center-based-aba",
     title: "In-Home vs. Center-Based ABA: How to Choose",
     metaDescription:
-      "An honest comparison of in-home and center-based ABA therapy: how each works, who each one suits, and the questions that help your family decide.",
+      "An honest comparison of in-home and center-based ABA therapy: how each works, who each one suits, and how to decide which setting fits your family.",
     intro:
       "Most ABA therapy is delivered either in your home or at a center. Neither is automatically better. The right choice depends on your child, your household, and what you want therapy to accomplish. Here is an honest look at both, from an in-home provider.",
     sections: [

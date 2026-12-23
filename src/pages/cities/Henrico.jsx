@@ -4,8 +4,7 @@ import { PHONE_DISPLAY } from '../../config/site';
 export default function Henrico() {
   return (
     <CityLayout
-      title="ABA Therapy in Henrico, VA | Modern Steps ABA"
-      description={`In-home ABA therapy in Henrico, VA and Henrico County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      path="/aba-therapy-henrico-va"
       heading="ABA Therapy in Henrico, VA"
       intro={[
         'Henrico County wraps around Richmond with communities as different as Glen Allen and Short Pump, Tuckahoe and Lakeside, Highland Springs and Sandston. Wherever you are in Henrico, our in-home ABA therapy comes to your door: a BCBA-designed plan, sessions in your child\'s natural environment, and caregiver training built into every program. We accept most Medicaid and commercial insurances and verify your benefits for free before you start.',

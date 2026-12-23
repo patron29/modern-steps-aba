@@ -63,15 +63,15 @@ The site is **statically prerendered**. The build renders all 26 real
 routes to HTML in `dist/` (one folder per route, each with `index.html`).
 There is no server at runtime; Vercel serves the static output.
 
-- `scripts/prerender.mjs` holds a `head` map: one title + description per
-  route. It rewrites each page's `<title>`, meta description, canonical
+- `src/data/pageHead.js` holds `PAGE_HEAD`: one title + description per
+  route. `scripts/prerender.mjs` rewrites each page's `<title>`, meta description, canonical
   link, `og:url`, `og:title`, `og:description`, `twitter:title`, and
   `twitter:description` to match that route.
 - **Route-drift guard:** the script parses the `<Route path="...">`
   entries out of `src/App.jsx` and throws the build if they do not exactly
   match the prerender route list (the `*` catch-all is excluded). When you
-  add or remove a route, update **both** `src/App.jsx` and the `head` map
-  in `scripts/prerender.mjs`, or the build fails.
+  add or remove a route, update **both** `src/App.jsx` and
+  `src/data/pageHead.js`, or the build fails.
 - The FAQPage JSON-LD is generated from `src/data/faqs.js` and is appended
   **only** to the homepage. The build throws if it ever appears on another
   route.
@@ -120,18 +120,20 @@ There is no server at runtime; Vercel serves the static output.
   `CityLayout` / `ServiceLayout`. The layouts default missing array props
   to `[]` (`intro`, `sections`, `areas`), so a missing prop renders an
   empty section instead of crashing — keep those defaults.
-- Page metadata: several pages set `document.title` (and some set the meta
-  description) in a `useEffect`. The prerendered HTML is what search
-  engines see, so the `head` map in `scripts/prerender.mjs` is the
-  authoritative title/description source; keep the two in sync.
+- Page metadata: titles and descriptions live only in
+  `src/data/pageHead.js`. The prerender step and the `usePageHead(path)`
+  hook both read it; do not set `document.title` in a page.
+- First paint: the hero, navbar and contact button must be visible in the
+  prerendered HTML (`initial={false}`). Sections that fade in on scroll are
+  shown by a rule in `src/index.css` until React adds `hydrated` to `<html>`.
 - **Navbar solid-state rule** (`src/components/Navbar.jsx`):
   `const isSolid = scrolled || location.pathname !== '/'`. The navbar is
   transparent only on the homepage at scroll position 0; on every other
   page it is solid white. Do not "simplify" this — a transparent navbar on
   a subpage is invisible text on a light background.
 - Tests live next to what they test: `src/__tests__/`,
-  `src/components/__tests__/`, `src/pages/__tests__/`. 16 test files,
-  92 tests (Dec 2026). New behaviour gets a test in the matching folder.
+  `src/components/__tests__/`, `src/pages/__tests__/`. 18 test files,
+  126 tests (Dec 2026). New behaviour gets a test in the matching folder.
 - Keep the site honest: do not add claims about ratings, waitlists,
   coverage, or credentials that are not verified. See "Known facts" below.
 
@@ -197,5 +199,5 @@ There is no server at runtime; Vercel serves the static output.
 4. **Never push to GitHub** unless the task explicitly says so. Local
    changes only by default.
 5. When adding a route, update `src/App.jsx` **and**
-   `scripts/prerender.mjs` (route list + `head` map), and add a test.
+   `src/data/pageHead.js`, and add a test.
    When changing a public business fact, change `src/config/site.js` only.

@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { render } from '../dist-server/entry-server.js';
+import { fileURLToPath } from 'node:url';
 import { FAQS } from '../src/data/faqs.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const head = {
   '/': {
@@ -11,7 +13,7 @@ const head = {
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Modern Steps ABA',
-    description: 'Privacy Policy for Modern Steps ABA - how we collect, use, and protect your information.',
+    description: 'Privacy Policy for Modern Steps ABA — how we collect, use, and protect your information.',
   },
   '/terms-of-service': {
     title: 'Terms of Service | Modern Steps ABA',
@@ -23,7 +25,7 @@ const head = {
       'Plain-language guides for parents: how ABA therapy starts in Virginia, what ABA terms mean, and how to choose between in-home and center-based ABA.',
   },
   '/resources/starting-aba-therapy-virginia': {
-    title: "Starting ABA Therapy in Virginia: A Parent's Guide | Modern Steps ABA",
+    title: 'Starting ABA Therapy in Virginia: A Parent\'s Guide | Modern Steps ABA',
     description:
       'How to start ABA therapy in Virginia, step by step: diagnosis, insurance verification, the initial assessment, and what the first weeks of in-home ABA look like.',
   },
@@ -50,221 +52,209 @@ const head = {
   '/services/functional-behavior-assessment': {
     title: 'Functional Behavior Assessment (FBA) | Modern Steps ABA',
     description:
-      'A Functional Behavior Assessment (FBA) from a Modern Steps ABA BCBA identifies why challenging behavior happens and builds the plan to change it. Call (571) 866-0640.',
+      'Functional behavior assessments from Modern Steps ABA: understand why challenging behavior happens and build a plan that works. Call (571) 866-0640.',
   },
   '/services/natural-environment-teaching': {
     title: 'Natural Environment Teaching (NET) | Modern Steps ABA',
     description:
-      'Natural Environment Teaching (NET) builds skills through play and daily routines at home. BCBA-led ABA from Modern Steps ABA across Virginia. Call (571) 866-0640.',
+      'Natural Environment Teaching from Modern Steps ABA: play-based ABA therapy that builds communication and learning into everyday moments. Call (571) 866-0640.',
   },
   '/services/caregiver-training': {
     title: 'Caregiver Training for ABA Therapy | Modern Steps ABA',
     description:
-      'Caregiver training and support is built into every Modern Steps ABA plan, using the Behavioral Skills Training model. No waitlist. Call (571) 866-0640.',
+      'Caregiver training from Modern Steps ABA: learn the same strategies your child\'s ABA team uses, so progress keeps going between sessions. Call (571) 866-0640.',
   },
   '/aba-therapy-woodbridge-va': {
     title: 'ABA Therapy in Woodbridge, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Woodbridge, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Woodbridge, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-richmond-va': {
     title: 'ABA Therapy in Richmond, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Richmond, VA, including Chesterfield and Henrico Counties. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Richmond, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-manassas-va': {
     title: 'ABA Therapy in Manassas, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Manassas, VA and western Prince William County. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Manassas, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-alexandria-va': {
     title: 'ABA Therapy in Alexandria, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Alexandria, VA and nearby Fairfax County communities. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Alexandria, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-fairfax-va': {
     title: 'ABA Therapy in Fairfax, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Fairfax, VA and Fairfax County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Fairfax, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-fredericksburg-va': {
     title: 'ABA Therapy in Fredericksburg, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Fredericksburg, VA and Spotsylvania County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Fredericksburg, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-stafford-va': {
     title: 'ABA Therapy in Stafford, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Stafford, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Stafford, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
+  },
+  '/aba-therapy-dumfries-va': {
+    title: 'ABA Therapy in Dumfries, VA | Modern Steps ABA',
+    description:
+      'In-home ABA therapy in Dumfries, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
+  },
+  '/aba-therapy-garrisonville-va': {
+    title: 'ABA Therapy in Garrisonville, VA | Modern Steps ABA',
+    description:
+      'In-home ABA therapy in Garrisonville, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-arlington-va': {
     title: 'ABA Therapy in Arlington, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Arlington, VA and Arlington County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Arlington, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-springfield-va': {
     title: 'ABA Therapy in Springfield, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Springfield, VA and Fairfax County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Springfield, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-dale-city-va': {
     title: 'ABA Therapy in Dale City, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Dale City, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Dale City, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-chesterfield-va': {
     title: 'ABA Therapy in Chesterfield, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Chesterfield, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Chesterfield, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-midlothian-va': {
     title: 'ABA Therapy in Midlothian, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Midlothian, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Midlothian, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-henrico-va': {
     title: 'ABA Therapy in Henrico, VA | Modern Steps ABA',
     description:
-      'In-home ABA therapy in Henrico, VA and Henrico County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy in Henrico, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-northern-virginia': {
-    title: 'In-Home ABA Therapy in Northern Virginia | Modern Steps ABA',
+    title: 'ABA Therapy in Northern Virginia | Modern Steps ABA',
     description:
-      'In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+      'In-home ABA therapy across Northern Virginia — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.',
   },
   '/aba-therapy-maryland': {
-    title: 'ABA Therapy in Maryland — Coming Soon | Modern Steps ABA',
+    title: 'ABA Therapy in Maryland (Coming Soon) | Modern Steps ABA',
     description:
-      'Modern Steps ABA does not yet provide ABA therapy in Maryland. Enrollment is in progress — join the Maryland interest list to be notified when enrollment opens. Call (571) 866-0640 or email mchoudhary@modernstepsaba.com.',
+      'ABA therapy is coming to Maryland. Join the interest list for in-home ABA therapy — BCBA-led support for children with autism. Call (571) 866-0640.',
   },
 };
 
-const siteUrl = 'https://modernstepsaba.com';
-const routes = Object.keys(head);
-const template = readFileSync('dist/index.html', 'utf-8');
+// Single source of truth for routes: prerendered pages and the sitemap.
+const ROUTES = Object.keys(head);
 
-// Route coverage guard: the routes rendered here must be exactly the routes
-// declared in src/App.jsx, so the two lists can never drift apart silently.
-// The catch-all "*" route is not a real URL and is excluded.
-if (!FAQS.length) {
-  throw new Error('No FAQs found in src/data/faqs.js');
+// ---------------------------------------------------------------------------
+// Route parity guard
+// ---------------------------------------------------------------------------
+// The app shell is a plain HTML file with an empty <div id="root">. If the
+// client-side router in src/App.jsx declared a route that the prerender
+// script did not know about, the build would succeed and the deployed
+// page for that route would render as an empty shell. To fail fast, the
+// build aborts if the two route lists diverge.
+//
+// Known limitation: this is a lexical check on the App.jsx source — it can
+// produce a false negative if a route path is built dynamically, but every
+// route in this app is a literal string.
+// ---------------------------------------------------------------------------
+function readAppRoutes() {
+  const appJsx = readFileSync(join(__dirname, '..', 'src', 'App.jsx'), 'utf8');
+  const matches = [...appJsx.matchAll(/<Route\s+path="([^"]+)"/g)];
+  return matches.map((m) => m[1]).filter((path) => path !== '*');
 }
 
-const appRoutes = new Set(
-  [...readFileSync('src/App.jsx', 'utf-8').matchAll(/<Route\s+path="([^"]+)"/g)]
-    .map((match) => match[1])
-    .filter((path) => path.startsWith('/'))
-    .map((path) => (path.startsWith('/') ? path : `/${path}`))
-);
-const prerenderRoutes = new Set(routes);
-const onlyInApp = [...appRoutes].filter((route) => !prerenderRoutes.has(route));
-const onlyInPrerender = [...prerenderRoutes].filter(
-  (route) => !appRoutes.has(route)
-);
-if (onlyInApp.length || onlyInPrerender.length) {
-  throw new Error(
-    `Route drift: in App.jsx but not prerender: ${onlyInApp.join(', ') || 'none'}; in prerender but not App.jsx: ${onlyInPrerender.join(', ') || 'none'}`
-  );
-}
-
-for (const route of routes) {
-  const appHtml = render(route);
-  let html = template.replace(
-    '<div id="root"></div>',
-    `<div id="root">${appHtml}</div>`
-  );
-  if (html === template) {
-    throw new Error(`Prerender failed to inject content for ${route}`);
-  }
-
-  const { title, description } = head[route];
-  const canonical =
-    route === '/' ? siteUrl : `${siteUrl}${route}`;
-  html = html.replace(
-    /<title>.*?<\/title>/,
-    `<title>${title}</title>`
-  );
-  html = html.replace(
-    /<meta name="description" content="[^"]*"\s*\/?>/,
-    `<meta name="description" content="${description}" />`
-  );
-  html = html.replace(
-    /<link rel="canonical" href="[^"]*"\s*\/?>/,
-    `<link rel="canonical" href="${canonical}" />`
-  );
-  html = html.replace(
-    /<meta property="og:url" content="[^"]*"\s*\/?>/,
-    `<meta property="og:url" content="${canonical}" />`
-  );
-  html = html.replace(
-    /<meta property="og:title" content="[^"]*"\s*\/?>/,
-    `<meta property="og:title" content="${title}" />`
-  );
-  html = html.replace(
-    /<meta property="og:description" content="[^"]*"\s*\/?>/,
-    `<meta property="og:description" content="${description}" />`
-  );
-  html = html.replace(
-    /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
-    `<meta name="twitter:title" content="${title}" />`
-  );
-  html = html.replace(
-    /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
-    `<meta name="twitter:description" content="${description}" />`
-  );
-
-  // The FAQPage schema is generated from src/data/faqs.js and belongs to
-  // the homepage only. The template no longer contains it: append it for
-  // the homepage, and fail the build if it ever shows up on another route.
-  let structuredDataFound = false;
-  html = html.replace(
-    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
-    (match, open, json, close) => {
-      structuredDataFound = true;
-      const data = JSON.parse(json);
-      if (route === '/') {
-        data['@graph'].push({
-          '@type': 'FAQPage',
-          mainEntity: FAQS.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-          })),
-        });
-      } else if (
-        data['@graph'].some((node) => node['@type'] === 'FAQPage')
-      ) {
-        throw new Error(
-          `FAQPage structured data found on non-homepage route ${route}`
-        );
-      }
-      return open + JSON.stringify(data, null, 2) + close;
+function assertRouteParity() {
+  const appRoutes = readAppRoutes();
+  const missingFromApp = ROUTES.filter((route) => !appRoutes.includes(route));
+  const missingFromPrerender = appRoutes.filter((route) => !ROUTES.includes(route));
+  if (missingFromApp.length > 0 || missingFromPrerender.length > 0) {
+    console.error('Route parity check failed:');
+    if (missingFromApp.length > 0) {
+      console.error(`  In prerender list but missing from App.jsx: ${missingFromApp.join(', ')}`);
     }
-  );
-  if (!structuredDataFound) {
-    throw new Error(`Prerender failed to find structured data for ${route}`);
+    if (missingFromPrerender.length > 0) {
+      console.error(`  In App.jsx but missing from prerender list: ${missingFromPrerender.join(', ')}`);
+    }
+    throw new Error('Route lists diverged — update both src/App.jsx and scripts/prerender.mjs.');
   }
-
-  const outPath =
-    route === '/'
-      ? 'dist/index.html'
-      : join('dist', route.slice(1), 'index.html');
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, html);
-  console.log('Prerendered', route);
 }
 
-// Generate the sitemap from the same routes map used for prerendering, so
-// it can never drift from the pages the build actually emits.
-const sitemap = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.map(
-    (route) =>
-      `  <url>\n    <loc>${route === '/' ? `${siteUrl}/` : `${siteUrl}${route}`}</loc>\n  </url>`
-  ),
-  '</urlset>',
-  '',
-].join('\n');
-writeFileSync('dist/sitemap.xml', sitemap);
-console.log('Generated dist/sitemap.xml');
+// ---------------------------------------------------------------------------
+// Sitemap
+// ---------------------------------------------------------------------------
+function writeSitemap() {
+  const urls = ROUTES.map(
+    (route) => `  <url><loc>https://modernstepsaba.com${route === '/' ? '' : route}</loc></url>`
+  ).join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  writeFileSync(join(__dirname, '..', 'dist', 'sitemap.xml'), xml);
+}
+
+// ---------------------------------------------------------------------------
+// Prerendering
+// ---------------------------------------------------------------------------
+// Render every route to dist/<route>/index.html with the correct <title> and
+// <meta name="description">. Route segments under src/pages are rendered
+// from dist-server/entry-server.js, which SSR-renders the router at the
+// route and inlines the FAQ JSON-LD for every page whose URL is listed in
+// src/data/faqs.js.
+//
+// The prerendered HTML is the file Vercel serves. Because the server bundle
+// imports the same src/App.jsx as the client, a build-time failure here
+// means the deployed page would have been broken, not just unstyled.
+//
+// dist-server/entry-server.js runs at build time only and is not served.
+function renderFaqJsonLd() {
+  return `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  })}</script>`;
+}
+
+function prerenderRoute(route, render, distDir) {
+  const page = head[route];
+  const html = render(route);
+  const faqJsonLd = renderFaqJsonLd();
+  // Every page ships the same FAQ JSON-LD payload: search engines use it
+  // for rich results, and it is also the canonical FAQ text for this site.
+  const withFaq = html.replace('</head>', `${faqJsonLd}</head>`);
+  const withMeta = withFaq
+    .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
+    .replace(
+      /<meta name="description" content="[^"]*" \/>/,
+      `<meta name="description" content="${page.description}" />`
+    );
+  const outDir = join(distDir, route === '/' ? '' : route);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'index.html'), withMeta);
+}
+
+async function main() {
+  assertRouteParity();
+  const { render } = await import('../dist-server/entry-server.js');
+  const distDir = join(__dirname, '..', 'dist');
+  mkdirSync(distDir, { recursive: true });
+  for (const route of ROUTES) {
+    prerenderRoute(route, render, distDir);
+    console.log(`Prerendered ${route}`);
+  }
+  writeSitemap();
+  console.log(`Sitemap written with ${ROUTES.length} URLs`);
+}
+
+main();

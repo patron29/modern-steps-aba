@@ -71,3 +71,11 @@ describe('Garrisonville', () => {
     expect(document.querySelector('a[href="/services/in-home-aba-therapy"]')).not.toBeNull();
   });
 });
+
+describe('Nearby city links', () => {
+  it('wrap onto new lines on narrow screens instead of running off the page', () => {
+    renderWithRouter(<Dumfries />);
+    const link = document.querySelector('a[href="/aba-therapy-woodbridge-va"]');
+    expect(link.parentElement).toHaveClass('flex', 'flex-wrap');
+  });
+});

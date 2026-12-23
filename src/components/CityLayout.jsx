@@ -75,7 +75,7 @@ export default function CityLayout({ title, description, heading, intro = [], ar
         {nearby && (
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4 text-gray-800">Also Serving Nearby</h2>
-            <div className="space-x-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
               {nearby.map((n) => (
                 <Link key={n.href} to={n.href} className="font-semibold text-[#5a7a6e] hover:underline">
                   {n.name}

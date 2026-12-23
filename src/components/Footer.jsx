@@ -74,7 +74,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <a
-              href="#home"
+              href="/#home"
               onClick={(e) => handleSectionClick(e, 'home')}
               className="inline-block mb-6"
             >
@@ -112,7 +112,7 @@ export default function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
-                    href={`#${link.href}`}
+                    href={`/#${link.href}`}
                     onClick={(e) => handleSectionClick(e, link.href)}
                     className="text-white/70 hover:text-secondary transition-colors"
                   >

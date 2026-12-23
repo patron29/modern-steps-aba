@@ -101,6 +101,17 @@ export default function About() {
               generalization of skills across settings.
             </p>
 
+            {/* Founder Story */}
+            <p className="text-slate-600 text-lg mb-6">
+              Jasmeet has spent over 12 years in ABA — starting as a behavior technician, then as a supervisor, and now as a Board Certified Behavior Analyst. In 2024, she turned that experience into Modern Steps ABA: the company she'd always wanted to build, one that holds itself to ethical, high-quality ABA and takes real care of the people providing it.
+            </p>
+            <p className="text-slate-600 text-lg mb-6">
+              Mohmeet's background is in sports medicine, public health, and business, which showed him firsthand how the right care changes a family's daily life. Together, they started Modern Steps to bring in-home ABA therapy to families across Virginia.
+            </p>
+            <p className="text-slate-600 text-lg mb-8">
+              That's still what the company runs on: the daily impact on children's lives. Every plan, every session, every hire comes back to that.
+            </p>
+
             {/* Values Grid */}
             <div className="grid sm:grid-cols-2 gap-4">
               {values.map((value, index) => (

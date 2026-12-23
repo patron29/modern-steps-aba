@@ -30,7 +30,7 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="about" className="section-padding" ref={ref}>
+    <section id="about" className="section-padding overflow-x-clip" ref={ref}>
       <div className="container-custom mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image Grid */}

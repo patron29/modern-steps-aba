@@ -44,6 +44,7 @@ no on-site form. Live at https://modernstepsaba.com/ (Vercel).
 | Tests | `npm test` |
 | Tests, watch mode | `npm run test:watch` |
 | Lint | `npm run lint` |
+| Phone layout (after a build) | `npx playwright install chromium`, then `npm run test:phone` |
 
 `npm run build` is four steps in one:
 
@@ -60,7 +61,9 @@ JSON-LD, a visible homepage headline and menu, and a sitemap that lists exactly
 the prerendered pages. Any problem fails the build.
 
 CI (`.github/workflows/ci.yml`, on PRs and pushes to `main`) runs
-`npm ci` → `npm run lint` → `npm test` → `npm run build`. A change must
+`npm ci` → `npm run lint` → `npm test` → `npm run build`, and a second
+job, `phone-layout`, loads every page in Chromium at 360px and 390px wide
+and fails if any page scrolls sideways (`e2e/phone-layout.e2e.js`). A change must
 pass all four before it is merged.
 
 ## How the build works (read before changing routes or SEO)

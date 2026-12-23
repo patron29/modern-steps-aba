@@ -19,3 +19,18 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  phone-layout:
+    # Loads every page in a real browser at phone width and fails if any
+    # page scrolls sideways. See e2e/phone-layout.e2e.js.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:phone

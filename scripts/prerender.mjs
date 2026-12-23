@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { render } from '../dist-server/entry-server.js';
 import { FAQS } from '../src/data/faqs.js';
 import { PAGE_HEAD } from '../src/data/pageHead.js';
+import { enrichGraph } from './structured-data.mjs';
 
 const siteUrl = 'https://modernstepsaba.com';
 const routes = Object.keys(PAGE_HEAD);
@@ -86,7 +87,7 @@ for (const route of routes) {
     /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
     (match, open, json, close) => {
       structuredDataFound = true;
-      const data = JSON.parse(json);
+      const data = enrichGraph(JSON.parse(json), siteUrl, route, PAGE_HEAD);
       if (route === '/') {
         data['@graph'].push({
           '@type': 'FAQPage',

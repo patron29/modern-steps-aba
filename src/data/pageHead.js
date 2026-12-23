@@ -89,6 +89,21 @@ export const PAGE_HEAD = {
     description:
       `In-home ABA therapy in Stafford, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
+  '/aba-therapy-dumfries-va': {
+    title: 'ABA Therapy in Dumfries, VA | Modern Steps ABA',
+    description:
+      `In-home ABA therapy in Dumfries, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+  },
+  '/aba-therapy-garrisonville-va': {
+    title: 'ABA Therapy in Garrisonville, VA | Modern Steps ABA',
+    description:
+      `In-home ABA therapy in Garrisonville, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+  },
+  '/aba-therapy-montclair-va': {
+    title: 'ABA Therapy in Montclair, VA | Modern Steps ABA',
+    description:
+      `In-home ABA therapy in Montclair, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+  },
   '/aba-therapy-arlington-va': {
     title: 'ABA Therapy in Arlington, VA | Modern Steps ABA',
     description:

@@ -75,6 +75,12 @@ There is no server at runtime; Vercel serves the static output.
 - The FAQPage JSON-LD is generated from `src/data/faqs.js` and is appended
   **only** to the homepage. The build throws if it ever appears on another
   route.
+- `scripts/structured-data.mjs` adds per-route JSON-LD at prerender time:
+  a WebSite node on every page, the city pages' cities as the business's
+  `areaServed`, a BreadcrumbList on every page but the homepage, and a
+  Service node on service, Virginia city and Northern Virginia pages (not
+  Maryland, where services are not offered yet). It derives everything
+  from the routes and titles in the `head` map.
 - `dist/sitemap.xml` is generated from the same routes map, so it can never
   drift from the pages the build emits.
 - `dist/` and `dist-server/` are build output: gitignored, and `dist-server`
@@ -149,7 +155,9 @@ There is no server at runtime; Vercel serves the static output.
   `{"source": "/(.*)", "destination": "/"}` rewrite used to soft-404 every
   unknown path to the homepage; it was removed). Do not re-add a rewrite.
 - Every push to `main` deploys. PRs get preview deployments.
-- No deploy-time configuration beyond the headers in `vercel.json`.
+- `vercel.json` also sets `"trailingSlash": false`, so `/page/` redirects to
+  `/page` and each page has one URL (matching its canonical link).
+- No deploy-time configuration beyond that and the headers in `vercel.json`.
 
 ## Known facts and open decisions (do not "fix" these unilaterally)
 

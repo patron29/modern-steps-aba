@@ -1,24 +1,16 @@
-import { useEffect } from 'react';
 import CityLayout from '../../components/CityLayout';
+import { PHONE_DISPLAY } from '../../config/site.js';
 
 export default function Dumfries() {
-  useEffect(() => {
-    document.title = 'ABA Therapy in Dumfries, VA | Modern Steps ABA';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'In-home ABA therapy in Dumfries, VA — BCBA-led support for children ages 2-16 (up to 21) with autism, in your home, after school, with no waitlist. Call (571) 866-0640.');
-    }
-  }, []);
-
   return (
     <CityLayout
-      city="Dumfries"
-      title="ABA Therapy in Dumfries, VA"
-      subtitle="In-home ABA therapy for children with autism — delivered in your home, built around your family's day, with no waitlist."
+      title="ABA Therapy in Dumfries, VA | Modern Steps ABA"
+      description={`In-home ABA therapy in Dumfries, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`}
+      heading="ABA Therapy in Dumfries, VA"
       intro={[
         'Dumfries is a small town with a long history where Route 1 and I-95 meet the Quantico corridor — and where families often find that the nearest help for a child with autism is a long drive away. Modern Steps ABA brings therapy to you instead: our BCBAs and RBTs come to your home in Dumfries, so your child learns in the place where everyday life actually happens.',
         'We serve families throughout Dumfries and the surrounding Prince William County communities — from the streets near the town center to the neighborhoods along Route 1, Triangle, and the Quantico area. Sessions fit around school and work, including after-school hours, with the latest in-home session start typically 5pm.',
-        'Getting started is simple: call (571) 866-0640 or book a free consultation. There is no waitlist, and we accept most Medicaid and commercial insurances. If you live in Dumfries, or just over the line in Triangle or Quantico, you can start now — not months from now.',
+        `Getting started is simple: call ${PHONE_DISPLAY} or book a free consultation. There is no waitlist, and we accept most Medicaid and commercial insurances. If you live in Dumfries, or just over the line in Triangle or Quantico, you can start now — not months from now.`,
       ]}
       sections={[
         {
@@ -44,7 +36,7 @@ export default function Dumfries() {
         },
         {
           heading: 'Getting Started in Dumfries',
-          body: 'You do not need a referral to call us, and you do not need to wait. Because there is no waitlist, most Dumfries families can move from the first call to an assessment quickly. Call (571) 866-0640 or book a free consultation online, and we will walk you through insurance, scheduling, and what to expect at the first visit.',
+          body: `You do not need a referral to call us, and you do not need to wait. Because there is no waitlist, most Dumfries families can move from the first call to an assessment quickly. Call ${PHONE_DISPLAY} or book a free consultation online, and we will walk you through insurance, scheduling, and what to expect at the first visit.`,
           bullets: [
             'No waitlist — start the process as soon as you are ready',
             'We accept most Medicaid and commercial insurances',
@@ -65,7 +57,7 @@ export default function Dumfries() {
         },
         {
           q: 'What ages do you serve in Dumfries?',
-          a: 'We primarily serve children ages 2-16, serving up to 21. If your child is within that range and you live in or near Dumfries, call (571) 866-0640 to talk through whether in-home ABA is a good fit.',
+          a: `We primarily serve children ages 2-16, serving up to 21. If your child is within that range and you live in or near Dumfries, call ${PHONE_DISPLAY} to talk through whether in-home ABA is a good fit.`,
         },
         {
           q: 'What does an in-home ABA session look like?',
@@ -73,34 +65,33 @@ export default function Dumfries() {
         },
         {
           q: 'What time can sessions start in Dumfries?',
-          a: 'Our office hours are Monday through Friday, 8am-6pm, and the latest in-home session start is typically 5pm, so after-school sessions are available. Call (571) 866-0640 and we will find a schedule that fits your family.',
+          a: `Our office hours are Monday through Friday, 8am-6pm, and the latest in-home session start is typically 5pm, so after-school sessions are available. Call ${PHONE_DISPLAY} and we will find a schedule that fits your family.`,
         },
         {
           q: 'Do you accept insurance for ABA therapy in Dumfries?',
-          a: 'Yes — we accept most Medicaid and commercial insurances. Call (571) 866-0640 and we can help you check your coverage and explain the next steps.',
+          a: `Yes — we accept most Medicaid and commercial insurances. Call ${PHONE_DISPLAY} and we can help you check your coverage and explain the next steps.`,
         },
         {
           q: 'How do we get started with ABA therapy in Dumfries?',
-          a: 'Call (571) 866-0640 or book a free consultation. We will talk through your child\'s needs, schedule an assessment with a BCBA, and build a plan from there. There is no waitlist, so you can get moving right away.',
+          a: `Call ${PHONE_DISPLAY} or book a free consultation. We will talk through your child's needs, schedule an assessment with a BCBA, and build a plan from there. There is no waitlist, so you can get moving right away.`,
         },
       ]}
       nearby={[
-        { label: 'Woodbridge', to: '/aba-therapy-woodbridge-va' },
-        { label: 'Stafford', to: '/aba-therapy-stafford-va' },
-        { label: 'Garrisonville', to: '/aba-therapy-garrisonville-va' },
-        { label: 'Dale City', to: '/aba-therapy-dale-city-va' },
-        { label: 'Montclair', to: '/aba-therapy-montclair-va' },
-        { label: 'Manassas', to: '/aba-therapy-manassas-va' },
-        { label: 'Fredericksburg', to: '/aba-therapy-fredericksburg-va' },
-        { label: 'Springfield', to: '/aba-therapy-springfield-va' },
-        { label: 'Fairfax', to: '/aba-therapy-fairfax-va' },
-        { label: 'Alexandria', to: '/aba-therapy-alexandria-va' },
-        { label: 'Arlington', to: '/aba-therapy-arlington-va' },
-        { label: 'Northern Virginia', to: '/aba-therapy-northern-virginia' },
-        { label: 'Richmond', to: '/aba-therapy-richmond-va' },
-        { label: 'Chesterfield', to: '/aba-therapy-chesterfield-va' },
-        { label: 'Midlothian', to: '/aba-therapy-midlothian-va' },
-        { label: 'Henrico', to: '/aba-therapy-henrico-va' },
+        { name: 'Woodbridge', href: '/aba-therapy-woodbridge-va' },
+        { name: 'Stafford', href: '/aba-therapy-stafford-va' },
+        { name: 'Garrisonville', href: '/aba-therapy-garrisonville-va' },
+        { name: 'Dale City', href: '/aba-therapy-dale-city-va' },
+        { name: 'Manassas', href: '/aba-therapy-manassas-va' },
+        { name: 'Fredericksburg', href: '/aba-therapy-fredericksburg-va' },
+        { name: 'Springfield', href: '/aba-therapy-springfield-va' },
+        { name: 'Fairfax', href: '/aba-therapy-fairfax-va' },
+        { name: 'Alexandria', href: '/aba-therapy-alexandria-va' },
+        { name: 'Arlington', href: '/aba-therapy-arlington-va' },
+        { name: 'Northern Virginia', href: '/aba-therapy-northern-virginia' },
+        { name: 'Richmond', href: '/aba-therapy-richmond-va' },
+        { name: 'Chesterfield', href: '/aba-therapy-chesterfield-va' },
+        { name: 'Midlothian', href: '/aba-therapy-midlothian-va' },
+        { name: 'Henrico', href: '/aba-therapy-henrico-va' },
       ]}
     />
   );

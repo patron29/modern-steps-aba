@@ -10,6 +10,14 @@ describe('Dumfries', () => {
     expect(document.title).toBe('ABA Therapy in Dumfries, VA | Modern Steps ABA');
   });
 
+  it('shows the page heading and named nearby links', () => {
+    renderWithRouter(<Dumfries />);
+    expect(document.querySelector('h1')?.textContent).toBe('ABA Therapy in Dumfries, VA');
+    const nearby = [...document.querySelectorAll('a[href^="/aba-therapy-"]')];
+    expect(nearby.length).toBeGreaterThan(0);
+    nearby.forEach((a) => expect(a.textContent.trim()).not.toBe(''));
+  });
+
   it('names Dumfries and Prince William County in the copy', () => {
     renderWithRouter(<Dumfries />);
     expect(document.body.textContent).toContain('Dumfries');
@@ -34,6 +42,14 @@ describe('Garrisonville', () => {
   it('sets the document title', () => {
     renderWithRouter(<Garrisonville />);
     expect(document.title).toBe('ABA Therapy in Garrisonville, VA | Modern Steps ABA');
+  });
+
+  it('shows the page heading and named nearby links', () => {
+    renderWithRouter(<Garrisonville />);
+    expect(document.querySelector('h1')?.textContent).toBe('ABA Therapy in Garrisonville, VA');
+    const nearby = [...document.querySelectorAll('a[href^="/aba-therapy-"]')];
+    expect(nearby.length).toBeGreaterThan(0);
+    nearby.forEach((a) => expect(a.textContent.trim()).not.toBe(''));
   });
 
   it('names Garrisonville and Stafford County in the copy', () => {

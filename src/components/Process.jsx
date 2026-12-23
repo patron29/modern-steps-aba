@@ -118,6 +118,36 @@ export default function Process() {
           </div>
         </div>
 
+        {/* Process Infographics */}
+        <div className="grid md:grid-cols-2 gap-8 mt-16">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <h3 className="font-bold text-xl mb-4 text-center">Medicaid</h3>
+            <img
+              src="/images/process-medicaid.webp"
+              alt="Medicaid process: your journey to starting ABA therapy"
+              className="rounded-2xl shadow-lg w-full h-auto"
+              loading="lazy"
+            />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
+            <h3 className="font-bold text-xl mb-4 text-center">Commercial Insurance</h3>
+            <img
+              src="/images/process-commercial.webp"
+              alt="Commercial insurance process: your journey to starting ABA therapy"
+              className="rounded-2xl shadow-lg w-full h-auto"
+              loading="lazy"
+            />
+          </motion.div>
+        </div>
+
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}

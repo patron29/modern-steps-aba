@@ -1,0 +1,60 @@
+import { test, expect } from '@playwright/test';
+import { PAGE_HEAD } from '../src/data/pageHead.js';
+
+// Every page, at phone width, must fit the screen: no sideways scrolling and
+// no white strip down the right edge. Sections animate in as they scroll into
+// view, and some start shifted sideways, so the page is scrolled top to bottom
+// and measured at each step, not only at load.
+
+async function overflow(page) {
+  return page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    const scrollWidth = Math.max(
+      document.documentElement.scrollWidth,
+      document.body.scrollWidth
+    );
+    if (scrollWidth <= width) return null;
+    // Name the widest offenders so a failure says what to fix.
+    const culprits = [...document.querySelectorAll('body *')]
+      .map((el) => ({ el, right: el.getBoundingClientRect().right }))
+      .filter(({ right }) => right > width + 1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 5)
+      .map(({ el, right }) => {
+        const id = el.id ? `#${el.id}` : '';
+        const cls = typeof el.className === 'string' ? `.${el.className.split(' ').slice(0, 3).join('.')}` : '';
+        return `${el.tagName.toLowerCase()}${id}${cls} ends at ${Math.round(right)}px`;
+      });
+    return { width, scrollWidth, culprits };
+  });
+}
+
+for (const route of Object.keys(PAGE_HEAD)) {
+  test(`${route} fits the screen with no sideways scroll`, async ({ page }) => {
+    await page.goto(route, { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toBeVisible();
+
+    const problems = [];
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    const step = page.viewportSize().height * 0.75;
+    for (let y = 0; y <= height + step; y += step) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(150);
+      const found = await overflow(page);
+      if (found) problems.push({ at: Math.round(y), ...found });
+    }
+    // Let the last animations finish, then measure once more.
+    await page.waitForTimeout(1000);
+    const settled = await overflow(page);
+    if (settled) problems.push({ at: 'end', ...settled });
+
+    expect(problems, JSON.stringify(problems, null, 2)).toEqual([]);
+  });
+}
+
+test('the phone menu opens and fits the screen', async ({ page }) => {
+  await page.goto('/aba-therapy-woodbridge-va', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await expect(page.locator('#mobile-menu')).toBeVisible();
+  expect(await overflow(page)).toBeNull();
+});

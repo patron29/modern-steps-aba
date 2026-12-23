@@ -108,6 +108,11 @@ const head = {
     description:
       'In-home ABA therapy in Garrisonville, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
   },
+  '/aba-therapy-montclair-va': {
+    title: 'ABA Therapy in Montclair, VA | Modern Steps ABA',
+    description:
+      'In-home ABA therapy in Montclair, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call (571) 866-0640.',
+  },
   '/aba-therapy-arlington-va': {
     title: 'ABA Therapy in Arlington, VA | Modern Steps ABA',
     description:

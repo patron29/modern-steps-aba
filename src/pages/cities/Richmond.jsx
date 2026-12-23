@@ -66,6 +66,7 @@ export default function Richmond() {
         { name: 'Henrico', href: '/aba-therapy-henrico-va' },
         { name: 'Manassas', href: '/aba-therapy-manassas-va' },
         { name: 'Midlothian', href: '/aba-therapy-midlothian-va' },
+        { name: 'Montclair', href: '/aba-therapy-montclair-va' },
         { name: 'Springfield', href: '/aba-therapy-springfield-va' },
         { name: 'Stafford', href: '/aba-therapy-stafford-va' },
         { name: 'Woodbridge', href: '/aba-therapy-woodbridge-va' },

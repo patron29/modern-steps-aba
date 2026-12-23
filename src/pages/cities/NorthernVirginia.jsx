@@ -69,6 +69,7 @@ export default function NorthernVirginia() {
         { name: 'Fredericksburg', href: '/aba-therapy-fredericksburg-va' },
         { name: 'Garrisonville', href: '/aba-therapy-garrisonville-va' },
         { name: 'Manassas', href: '/aba-therapy-manassas-va' },
+        { name: 'Montclair', href: '/aba-therapy-montclair-va' },
         { name: 'Springfield', href: '/aba-therapy-springfield-va' },
         { name: 'Stafford', href: '/aba-therapy-stafford-va' },
         { name: 'Woodbridge', href: '/aba-therapy-woodbridge-va' },

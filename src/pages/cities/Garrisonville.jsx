@@ -78,6 +78,7 @@ export default function Garrisonville() {
       ]}
       nearby={[
         { name: 'Dumfries', href: '/aba-therapy-dumfries-va' },
+        { name: 'Montclair', href: '/aba-therapy-montclair-va' },
         { name: 'Stafford', href: '/aba-therapy-stafford-va' },
         { name: 'Woodbridge', href: '/aba-therapy-woodbridge-va' },
         { name: 'Fredericksburg', href: '/aba-therapy-fredericksburg-va' },

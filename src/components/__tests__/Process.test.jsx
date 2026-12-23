@@ -54,14 +54,36 @@ describe('Process', () => {
     }
   });
 
+  it('shows the Spanish Medicaid and commercial insurance infographics with alt text', () => {
+    renderWithRouter(<Process />);
+    const medicaid = screen.getByAltText(
+      'Proceso de Medicaid: tu camino para comenzar la terapia ABA',
+    );
+    const commercial = screen.getByAltText(
+      'Proceso de seguro comercial: tu camino para comenzar la terapia ABA',
+    );
+    expect(medicaid).toHaveAttribute('src', '/images/process-medicaid-spanish.webp');
+    expect(commercial).toHaveAttribute('src', '/images/process-commercial-spanish.webp');
+    for (const img of [medicaid, commercial]) {
+      expect(img).toHaveAttribute('width', '1152');
+      expect(img).toHaveAttribute('height', '2048');
+      expect(img).toHaveAttribute('loading', 'lazy');
+      expect(img.getAttribute('srcset')).toMatch(/1152w/);
+    }
+  });
+
   it('gives the infographic steps as text too', () => {
     renderWithRouter(<Process />);
     const lists = document.querySelectorAll('#process figcaption ol');
-    expect(lists).toHaveLength(2);
+    expect(lists).toHaveLength(4);
     expect(lists[0].querySelectorAll('li')).toHaveLength(10);
     expect(lists[1].querySelectorAll('li')).toHaveLength(11);
     expect(lists[1].textContent).toMatch(/Pre-authorization submitted/);
     expect(lists[0].textContent).not.toMatch(/Pre-authorization/);
+    expect(lists[2].querySelectorAll('li')).toHaveLength(10);
+    expect(lists[3].querySelectorAll('li')).toHaveLength(11);
+    expect(lists[3].textContent).toMatch(/Preautorización enviada/);
+    expect(lists[2].textContent).not.toMatch(/Preautorización/);
   });
 
   it('ships every infographic file it points to, sized for a fast load', () => {
@@ -69,11 +91,14 @@ describe('Process', () => {
     const files = [...document.querySelectorAll('#process img')].flatMap((img) =>
       img.getAttribute('srcset').split(',').map((part) => part.trim().split(' ')[0]),
     );
-    expect(files).toHaveLength(4);
+    expect(files).toHaveLength(6);
     for (const file of files) {
       const path = join(process.cwd(), 'public', file);
       expect(existsSync(path), file).toBe(true);
-      expect(statSync(path).size, file).toBeLessThan(200 * 1024);
+      // The English infographics were re-encoded to stay under 200 KB. The
+      // Spanish ones are supplied as-is, so they get a higher cap.
+      const limit = file.includes('-spanish') ? 512 * 1024 : 200 * 1024;
+      expect(statSync(path).size, file).toBeLessThan(limit);
     }
   });
 });

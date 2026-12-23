@@ -99,8 +99,10 @@ export default function Navbar() {
             className="flex items-center"
           >
             <img
-              src="/images/logo.png"
+              src="/images/logo-192.png"
               alt="Modern Steps ABA"
+              width="96"
+              height="96"
               className="h-20 md:h-24 w-auto"
             />
           </a>

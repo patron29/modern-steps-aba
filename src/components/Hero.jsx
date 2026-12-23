@@ -49,6 +49,9 @@ export default function Hero() {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
           >
+            <span className="block text-xl md:text-2xl font-semibold text-white/90 mb-3">
+              In-Home ABA Therapy in Virginia
+            </span>
             Taking Modern Steps
             <span className="block text-secondary mt-2">Toward Progress</span>
           </motion.h1>

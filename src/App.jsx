@@ -27,7 +27,6 @@ import Springfield from './pages/cities/Springfield';
 import DaleCity from './pages/cities/DaleCity';
 import Chesterfield from './pages/cities/Chesterfield';
 import Midlothian from './pages/cities/Midlothian';
-import Montclair from './pages/cities/Montclair';
 import Henrico from './pages/cities/Henrico';
 import NorthernVirginia from './pages/cities/NorthernVirginia';
 import Maryland from './pages/Maryland';
@@ -60,28 +59,13 @@ export function AppRoutes() {
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/resources" element={<ResourcesHub />} />
-            <Route
-              path="/resources/starting-aba-therapy-virginia"
-              element={<GuidePage slug="starting-aba-therapy-virginia" />}
-            />
-            <Route
-              path="/resources/aba-terms-glossary"
-              element={<GuidePage slug="aba-terms-glossary" />}
-            />
-            <Route
-              path="/resources/in-home-vs-center-based-aba"
-              element={<GuidePage slug="in-home-vs-center-based-aba" />}
-            />
+            <Route path="/resources/starting-aba-therapy-virginia" element={<GuidePage slug="starting-aba-therapy-virginia" />} />
+            <Route path="/resources/aba-terms-glossary" element={<GuidePage slug="aba-terms-glossary" />} />
+            <Route path="/resources/in-home-vs-center-based-aba" element={<GuidePage slug="in-home-vs-center-based-aba" />} />
             <Route path="/services/in-home-aba-therapy" element={<InHomeABA />} />
             <Route path="/services/early-intervention-aba" element={<EarlyIntervention />} />
-            <Route
-              path="/services/functional-behavior-assessment"
-              element={<FunctionalBehaviorAssessment />}
-            />
-            <Route
-              path="/services/natural-environment-teaching"
-              element={<NaturalEnvironmentTeaching />}
-            />
+            <Route path="/services/functional-behavior-assessment" element={<FunctionalBehaviorAssessment />} />
+            <Route path="/services/natural-environment-teaching" element={<NaturalEnvironmentTeaching />} />
             <Route path="/services/caregiver-training" element={<CaregiverTraining />} />
             <Route path="/aba-therapy-woodbridge-va" element={<Woodbridge />} />
             <Route path="/aba-therapy-richmond-va" element={<Richmond />} />
@@ -99,21 +83,23 @@ export function AppRoutes() {
             <Route path="/aba-therapy-midlothian-va" element={<Midlothian />} />
             <Route path="/aba-therapy-henrico-va" element={<Henrico />} />
             <Route path="/aba-therapy-northern-virginia" element={<NorthernVirginia />} />
-            <Route path="/maryland-aba-therapy" element={<Maryland />} />
+            <Route path="/aba-therapy-maryland" element={<Maryland />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <MobileContactButton />
         <Footer />
+        <MobileContactButton />
       </div>
     </MotionConfig>
   );
 }
 
-export default function App() {
+function App() {
   return (
     <Router>
       <AppRoutes />
     </Router>
   );
 }
+
+export default App;

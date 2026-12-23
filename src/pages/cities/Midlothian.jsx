@@ -65,6 +65,7 @@ export default function Midlothian() {
         { name: 'Garrisonville', href: '/aba-therapy-garrisonville-va' },
         { name: 'Henrico', href: '/aba-therapy-henrico-va' },
         { name: 'Manassas', href: '/aba-therapy-manassas-va' },
+        { name: 'Montclair', href: '/aba-therapy-montclair-va' },
         { name: 'Richmond', href: '/aba-therapy-richmond-va' },
         { name: 'Springfield', href: '/aba-therapy-springfield-va' },
         { name: 'Stafford', href: '/aba-therapy-stafford-va' },

@@ -78,6 +78,7 @@ export default function Dumfries() {
       ]}
       nearby={[
         { name: 'Woodbridge', href: '/aba-therapy-woodbridge-va' },
+        { name: 'Montclair', href: '/aba-therapy-montclair-va' },
         { name: 'Stafford', href: '/aba-therapy-stafford-va' },
         { name: 'Garrisonville', href: '/aba-therapy-garrisonville-va' },
         { name: 'Dale City', href: '/aba-therapy-dale-city-va' },

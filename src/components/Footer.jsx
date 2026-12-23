@@ -31,6 +31,7 @@ const areas = [
   { name: 'Stafford', href: '/aba-therapy-stafford-va' },
   { name: 'Dumfries', href: '/aba-therapy-dumfries-va' },
   { name: 'Garrisonville', href: '/aba-therapy-garrisonville-va' },
+  { name: 'Montclair', href: '/aba-therapy-montclair-va' },
   { name: 'Arlington', href: '/aba-therapy-arlington-va' },
   { name: 'Springfield', href: '/aba-therapy-springfield-va' },
   { name: 'Dale City', href: '/aba-therapy-dale-city-va' },

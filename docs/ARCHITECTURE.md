@@ -135,7 +135,7 @@ one bundle — there is no `React.lazy()` code splitting yet.
 | Service | Use | Notes |
 |---|---|---|
 | Calendly | "Book a Consultation" links | External link only; URL centralised in `src/config/site.js`. Slug is `/interview` — unconfirmed as the intended public consultation event. |
-| Google Analytics 4 | Page analytics | `gtag` snippet hardcoded in `index.html`, fires unconditionally, no consent banner. ID is a public analytics ID, not a secret. |
+| Google Analytics 4 | Page analytics | Switched off since 2026-12-25: the `gtag` snippet in `index.html` is commented out. ID is a public analytics ID, not a secret. |
 | Google Fonts | Inter + Poppins | Loaded from Google Fonts in `index.html`. |
 | Phone / email | Contact | `tel:5718660640`, `mchoudhary@modernstepsaba.com`, via `src/config/site.js`. |
 

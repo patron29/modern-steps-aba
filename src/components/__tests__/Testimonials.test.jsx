@@ -18,8 +18,7 @@ describe('Testimonials', () => {
 
   it('renders the first testimonial by default', () => {
     renderWithRouter(<Testimonials />);
-    expect(screen.getByText(/Heather and charlie/i)).toBeInTheDocument();
-    expect(screen.getByText('Samantha Lee')).toBeInTheDocument();
+    expect(screen.getByText('Jaspreet')).toBeInTheDocument();
   });
 
     it('renders star ratings with accessibility', () => {
@@ -36,7 +35,7 @@ describe('Testimonials', () => {
     renderWithRouter(<Testimonials />);
     const nextBtn = screen.getByLabelText('Next testimonial');
     await user.click(nextBtn);
-    expect(screen.getByText('Jaspreet')).toBeInTheDocument();
+    expect(screen.getByText('Blair Engleman')).toBeInTheDocument();
   });
 
   it('navigates to previous testimonial (wraps around)', async () => {
@@ -50,7 +49,7 @@ describe('Testimonials', () => {
   it('renders navigation dots for each testimonial', () => {
     renderWithRouter(<Testimonials />);
     const dots = screen.getAllByLabelText(/Go to testimonial/);
-    expect(dots).toHaveLength(4);
+    expect(dots).toHaveLength(3);
   });
 
   it('renders the disclaimer', () => {

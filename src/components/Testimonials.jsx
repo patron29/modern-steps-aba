@@ -3,14 +3,15 @@ import { useRef, useState } from 'react';
 import { FaStar, FaChevronLeft, FaChevronRight, FaQuoteLeft } from 'react-icons/fa';
 
 const testimonials = [
-  {
-    id: 1,
-    name: 'Samantha Lee',
-    role: 'Google Review',
-    content:
-      'Heather and charlie have been amazing to work with, we love the organic approach and the fact they also include his trauma into treatment plan.',
-    rating: 5,
-  },
+  // Switched off until the owner decides.
+  // {
+  //   id: 1,
+  //   name: 'Samantha Lee',
+  //   role: 'Google Review',
+  //   content:
+  //     'Heather and charlie have been amazing to work with, we love the organic approach and the fact they also include his trauma into treatment plan.',
+  //   rating: 5,
+  // },
   {
     id: 2,
     name: 'Jaspreet',

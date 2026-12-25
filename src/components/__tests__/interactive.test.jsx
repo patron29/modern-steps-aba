@@ -51,7 +51,7 @@ describe('Testimonials carousel', () => {
 
   it('jumps to a review from its dot', async () => {
     renderWithRouter(<Testimonials />);
-    await userEvent.setup().click(button('Go to testimonial 3'));
+    await userEvent.setup().click(button('Go to testimonial 2'));
     expect(author()).toBe('Blair Engleman');
     expect(screen.getByText(/appreciate all their help/)).toBeInTheDocument();
   });
@@ -60,7 +60,7 @@ describe('Testimonials carousel', () => {
     const user = userEvent.setup();
     renderWithRouter(<Testimonials />);
     const first = author();
-    await user.click(button('Go to testimonial 4'));
+    await user.click(button('Go to testimonial 3'));
     expect(author()).not.toBe(first);
     await user.click(button('Next testimonial'));
     expect(author()).toBe(first);

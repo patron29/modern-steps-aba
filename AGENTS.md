@@ -183,10 +183,12 @@ There is no server at runtime; Vercel serves the static output.
   the FAQ "Ask a Question" button links to `#contact`. Do **not** add a
   form — whether to add one, and with what backend, is an open decision
   for the site owner.
-- **GA4 fires with no consent.** The `gtag` snippet in `index.html` runs
-  unconditionally; there is no consent banner, and the Privacy Policy does
-  not name Google Analytics or Calendly as processors. Changing this is
-  the owner's decision, not a drive-by fix.
+- **GA4 is switched off.** The owner had the `gtag` snippet in `index.html`
+  commented out on 2026-12-25, with its paragraph in `PrivacyPolicy.jsx`.
+  Switch both on together, and only when the owner says so: the site has no
+  consent banner.
+- **One testimonial is switched off** in `Testimonials.jsx`, also by the
+  owner on 2026-12-25. Only the owner puts it back.
 - **"Rated 5.0 on Google" is unverified.** `Testimonials.jsx` asserts it
   and links to a generic Google Maps search, not the business listing.
   Do not repeat the claim in new copy, and do not "fix" the link by

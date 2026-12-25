@@ -42,6 +42,7 @@ no on-site form. Live at https://modernstepsaba.com/ (Vercel).
 | Production build | `npm run build` |
 | Preview the build | `npm run preview` |
 | Tests | `npm test` |
+| Tests with coverage limits (what CI runs) | `npm run test:coverage` |
 | Tests, watch mode | `npm run test:watch` |
 | Lint | `npm run lint` |
 | Phone layout (after a build) | `npx playwright install chromium`, then `npm run test:phone` |
@@ -61,7 +62,7 @@ JSON-LD, a visible homepage headline and menu, and a sitemap that lists exactly
 the prerendered pages. Any problem fails the build.
 
 CI (`.github/workflows/ci.yml`, on PRs and pushes to `main`) runs
-`npm ci` → `npm run lint` → `npm test` → `npm run build`, and a second
+`npm ci` → `npm run lint` → `npm run test:coverage` → `npm run build`, and a second
 job, `phone-layout`, loads every page in Chromium at 360px and 390px wide
 and fails if any page scrolls sideways (`e2e/phone-layout.e2e.js`). A change must
 pass all four before it is merged.
@@ -141,8 +142,10 @@ There is no server at runtime; Vercel serves the static output.
   page it is solid white. Do not "simplify" this — a transparent navbar on
   a subpage is invisible text on a light background.
 - Tests live next to what they test: `src/__tests__/`,
-  `src/components/__tests__/`, `src/pages/__tests__/`. 24 test files,
-  322 tests (Dec 2026). `src/__tests__/siteRoutes.test.jsx` renders every
+  `src/components/__tests__/`, `src/pages/__tests__/`,
+  `src/utils/__tests__/`. 35 test files,
+  570 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
+  leaves code untested fails CI. `src/__tests__/siteRoutes.test.jsx` renders every
   route and checks that every internal link leads to a real page or homepage
   section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,
   `robots.txt`, `llms.txt` and the structured data. New behaviour gets a test in the matching folder.

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -23,5 +24,20 @@ export default defineConfig(({ isSsrBuild }) => ({
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
     css: false,
+    // The prerender script imports the server bundle that `vite build --ssr`
+    // writes. Tests run before any build, so they use its source instead.
+    alias: [
+      {
+        find: /^.*\/dist-server\/entry-server\.js$/,
+        replacement: fileURLToPath(new URL('./src/entry-server.jsx', import.meta.url)),
+      },
+    ],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{js,jsx}', 'scripts/**/*.mjs'],
+      exclude: ['**/__tests__/**', 'src/test/**'],
+      reporter: ['text', 'text-summary'],
+      thresholds: { statements: 99, branches: 98, functions: 99, lines: 99 },
+    },
   },
 }))

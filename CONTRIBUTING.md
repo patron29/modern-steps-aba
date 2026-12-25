@@ -34,7 +34,7 @@ Run all three locally and make sure they pass:
 
 ```bash
 npm run lint
-npm test
+npm run test:coverage
 npm run build
 ```
 

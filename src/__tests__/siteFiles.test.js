@@ -56,6 +56,43 @@ describe('vercel.json', () => {
   });
 });
 
+describe('response header values', () => {
+  const config = JSON.parse(read('vercel.json'));
+  const headers = Object.fromEntries(
+    config.headers.find((h) => h.source === '/(.*)').headers.map((h) => [h.key, h.value])
+  );
+
+  it('refuses framing, content sniffing and device access', () => {
+    expect(headers['X-Frame-Options']).toBe('DENY');
+    expect(headers['X-Content-Type-Options']).toBe('nosniff');
+    for (const device of ['camera', 'microphone', 'geolocation']) {
+      expect(headers['Permissions-Policy']).toContain(`${device}=()`);
+    }
+  });
+
+  it('keeps full page addresses from leaking to other sites', () => {
+    expect(headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+  });
+
+  it('enforces HTTPS for at least a year, subdomains included', () => {
+    const age = Number(headers['Strict-Transport-Security'].match(/max-age=(\d+)/)[1]);
+    expect(age).toBeGreaterThanOrEqual(31536000);
+    expect(headers['Strict-Transport-Security']).toContain('includeSubDomains');
+  });
+
+  it('sets a content security policy for base, forms, frames and plugins', () => {
+    const policy = headers['Content-Security-Policy'].split(';').map((part) => part.trim());
+    expect(policy).toEqual(
+      expect.arrayContaining([
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "object-src 'none'",
+      ])
+    );
+  });
+});
+
 describe('robots.txt and llms.txt', () => {
   it('lets crawlers in and points them at the sitemap', () => {
     const robots = read('public/robots.txt');

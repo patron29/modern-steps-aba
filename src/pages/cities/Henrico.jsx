@@ -8,7 +8,7 @@ export default function Henrico() {
       heading="ABA Therapy in Henrico, VA"
       intro={[
         'Henrico County wraps around Richmond with communities as different as Glen Allen and Short Pump, Tuckahoe and Lakeside, Highland Springs and Sandston. Wherever you are in Henrico, our in-home ABA therapy comes to your door: a BCBA-designed plan, sessions in your child\'s natural environment, and caregiver training built into every program. We accept most Medicaid and commercial insurances and verify your benefits for free before you start.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Henrico', 'Glen Allen', 'Short Pump', 'Tuckahoe', 'Lakeside', 'Highland Springs', 'Sandston']}
       sections={[

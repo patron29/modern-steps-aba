@@ -89,8 +89,8 @@ export default function Footer() {
               />
             </a>
             <p className="text-white/70 mb-6 leading-relaxed">
-              Modern Steps ABA offers in-home ABA therapy, empowering individuals
-              with autism to grow and thrive.
+              Modern Steps ABA provides in-home ABA therapy for individuals
+              with autism.
             </p>
             {/* Social Links */}
             <div className="flex gap-4">

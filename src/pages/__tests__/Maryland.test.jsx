@@ -6,7 +6,7 @@ import { PHONE_DISPLAY, PHONE_HREF, EMAIL, EMAIL_HREF } from '../../config/site.
 describe('Maryland', () => {
   it('sets the pre-launch document title', () => {
     renderWithRouter(<Maryland />);
-    expect(document.title).toBe('ABA Therapy in Maryland — Coming Soon | Modern Steps ABA');
+    expect(document.title).toBe('ABA Therapy in Maryland, Coming Soon | Modern Steps ABA');
   });
 
   it('states clearly that services are not yet available in Maryland', () => {

@@ -7,7 +7,7 @@ export default function Woodbridge() {
       path="/aba-therapy-woodbridge-va"
       heading="ABA Therapy in Woodbridge, VA"
       intro={[
-        'Modern Steps ABA is based in Woodbridge, and Prince William County families are the heart of our practice. We provide in-home ABA therapy across Woodbridge and the surrounding communities - therapy comes to your home, so there is no drive on I-95 and no waiting room.',
+        'Modern Steps ABA is based in Woodbridge. We provide in-home ABA therapy across Woodbridge and the surrounding Prince William County communities. Therapy comes to your home, so there is no drive on I-95 and no waiting room.',
         'Every plan is designed and supervised by a Board Certified Behavior Analyst (BCBA), with one-on-one sessions delivered at home by a trained behavior technician. We primarily serve ages 2-16 and serve clients up to age 21 - and we are enrolling now with no waitlist.',
       ]}
       areas={[

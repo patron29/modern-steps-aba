@@ -11,8 +11,8 @@ merged.
 1. Read `AGENTS.md`, especially "How the build works" and
    "Known facts and open decisions". Several things that look like bugs
    (no contact form, GA4 with no consent, the Calendly `/interview`
-   slug, the "Rated 5.0 on Google" claim) are open owner decisions —
-   do not "fix" them in a drive-by PR.
+   slug, the "Rated 5.0 on Google" claim) are open owner decisions.
+   Do not "fix" them in a drive-by PR.
 2. Check the open issues / PRs so you do not duplicate work already in
    progress.
 
@@ -44,7 +44,7 @@ on every PR and push to `main`. A PR that fails CI will not be merged.
 Also verify, by hand, when your change touches any of these:
 
 - **A route was added or removed:** `src/App.jsx` and
-  `src/data/pageHead.js` must list exactly the same routes — the build
+  `src/data/pageHead.js` must list exactly the same routes. The build
   throws if they drift. Confirm the new page renders in `npm run build`
   output and appears in `dist/sitemap.xml`.
 - **A public business fact changed** (phone, email, hours, booking link,
@@ -53,7 +53,7 @@ Also verify, by hand, when your change touches any of these:
 - **SEO metadata changed:** edit `src/data/pageHead.js` only; the build and
   the browser both read it.
 - **A new page or section was added:** check it on a narrow (mobile)
-  viewport and with the navbar on a subpage — the navbar is solid white
+  viewport and with the navbar on a subpage. The navbar is solid white
   off the homepage (see the solid-state rule in `AGENTS.md`).
 
 ## What not to change

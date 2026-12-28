@@ -7,14 +7,14 @@ export default function Montclair() {
       path="/aba-therapy-montclair-va"
       heading="ABA Therapy in Montclair, VA"
       intro={[
-        'Montclair is one of Prince William County’s largest neighborhoods — a community of winding streets, townhomes, and single-family homes tucked between Woodbridge and Dumfries, just off Route 1 and I-95. Families here have the same need as everywhere else in the county: good ABA therapy for their child, close to home. Modern Steps ABA brings it to your door: our BCBAs and RBTs come to your home in Montclair, so your child learns in the place where everyday life actually happens.',
+        'Montclair is one of Prince William County’s largest neighborhoods, with winding streets, townhomes, and single-family homes between Woodbridge and Dumfries, just off Route 1 and I-95. Our BCBAs and RBTs come to your home in Montclair, so your child learns in the place where everyday life happens.',
         'We serve families throughout Montclair and the surrounding Prince William County communities, from the neighborhoods around Montclair Elementary and the country club to the homes along Route 1, Lake Ridge, and Dumfries. Sessions fit around school and work, including after-school hours, with the latest in-home session start typically 5pm.',
-        `Getting started is simple: call ${PHONE_DISPLAY} or book a free consultation. There is no waitlist, and we accept most Medicaid and commercial insurances. If you live in Montclair, or nearby in Woodbridge, Dumfries, or Lake Ridge, you can start now — not months from now.`,
+        `To get started, call ${PHONE_DISPLAY} or book a free consultation. There is no waitlist, and we accept most Medicaid and commercial insurances. If you live in Montclair, or nearby in Woodbridge, Dumfries, or Lake Ridge, you can start now.`,
       ]}
       sections={[
         {
           heading: 'In-Home ABA Therapy in Montclair',
-          body: 'In-home ABA works best when it fits into real life, and that is exactly what it does in Montclair. Your child’s BCBA builds a plan around the skills that matter most at home — communication, daily routines, play, and independence — and your RBT works on those skills with your child where they actually use them: at the kitchen table, in the backyard, and getting ready for school in the morning.',
+          body: 'Your child’s BCBA builds a plan around the skills that matter most at home: communication, daily routines, play, and independence. Your RBT works on those skills with your child where they actually use them: at the kitchen table, in the backyard, and getting ready for school in the morning.',
           bullets: [
             'BCBA-led care: a Board Certified Behavior Analyst designs and supervises your child’s plan',
             'Regular sessions with an RBT, supervised and adjusted by your BCBA',
@@ -24,7 +24,7 @@ export default function Montclair() {
         },
         {
           heading: 'How In-Home ABA Works for Montclair Families',
-          body: 'Every family starts with a conversation and an assessment. Your BCBA meets your child, talks with you about what a good day looks like, and writes a plan with clear, measurable goals. Then your RBT comes to your home on a regular schedule and works through that plan one small step at a time — through play, through routines, and through the moments that usually cause the most friction, like transitions, mealtimes, and bedtime.',
+          body: 'Every family starts with a conversation and an assessment. Your BCBA meets your child, talks with you about what a good day looks like, and writes a plan with clear, measurable goals. Then your RBT comes to your home on a regular schedule and works through that plan one small step at a time, through play, routines, and the moments that are usually hardest, like transitions, mealtimes, and bedtime.',
           bullets: [
             'A consultation to talk through your child’s needs and your questions',
             'Assessment by a BCBA, in your home, at a time that works for your family',
@@ -37,7 +37,7 @@ export default function Montclair() {
           heading: 'Getting Started in Montclair',
           body: `You do not need a referral to call us, and you do not need to wait. Because there is no waitlist, most Montclair families can move from the first call to assessment quickly. Call ${PHONE_DISPLAY} or book a free consultation online, and we will walk you through insurance, scheduling, and what to expect at the first visit.`,
           bullets: [
-            'No waitlist — start the process as soon as you are ready',
+            'No waitlist: start the process as soon as you are ready',
             'We accept most Medicaid and commercial insurances',
             'Sessions in your home, with no travel to a clinic and no waiting rooms',
             'After-school availability, with the latest in-home session start typically 5pm',
@@ -45,7 +45,7 @@ export default function Montclair() {
         },
         {
           heading: 'Why Families in Montclair Choose Modern Steps ABA',
-          body: 'Montclair families choose us because we come to them — and because we stay practical. We do not ask you to rearrange your life around therapy. We build therapy around your life: your home, your routines, your child’s interests, and the skills that will make the biggest difference for your family this year. That is what in-home ABA is for, and it is what we do across Prince William County every weekday.',
+          body: 'Montclair families choose us because we come to them and stay practical. We build therapy around your home, your routines, your child’s interests, and the skills that will make the biggest difference for your family this year. We do this across Prince William County every weekday.',
         },
       ]}
       areas={['Montclair', 'Woodbridge', 'Dumfries', 'Lake Ridge', 'Dale City', 'Triangle', 'Quantico', 'Occoquan']}
@@ -60,7 +60,7 @@ export default function Montclair() {
         },
         {
           q: 'What does an in-home ABA session look like?',
-          a: 'An RBT comes to your home and works with your child through play and everyday routines, following a plan written by your BCBA. Sessions focus on goals like communication, following directions, daily living skills, and play — and they end with a quick update for you on what your child practiced and how it went.',
+          a: 'An RBT comes to your home and works with your child through play and everyday routines, following a plan written by your BCBA. Sessions focus on goals like communication, following directions, daily living skills, and play. They end with a quick update for you on what your child practiced and how it went.',
         },
         {
           q: 'What time can sessions start in Montclair?',
@@ -68,7 +68,7 @@ export default function Montclair() {
         },
         {
           q: 'Do you accept insurance for ABA therapy in Montclair?',
-          a: `Yes — we accept most Medicaid and commercial insurances. Call ${PHONE_DISPLAY} and we can help you check your coverage and explain the next steps.`,
+          a: `Yes. We accept most Medicaid and commercial insurances. Call ${PHONE_DISPLAY} and we can help you check your coverage and explain the next steps.`,
         },
         {
           q: 'How do we get started with ABA therapy in Montclair?',

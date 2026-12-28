@@ -7,14 +7,14 @@ export default function DaleCity() {
       path="/aba-therapy-dale-city-va"
       heading="ABA Therapy in Dale City, VA"
       intro={[
-        'Dale City is one of Prince William County\'s largest communities, and it is right in our backyard. From Birchdale and Hillendale to Ashdale and Forestdale, our behavior technicians come to your home for ABA sessions built around your child\'s goals and your family\'s routines. As a Woodbridge-based provider, we know Dale City families, schools, and schedules, and we currently have no waitlist for new families here.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Dale City is one of Prince William County\'s largest communities, close to our Woodbridge base. From Birchdale and Hillendale to Ashdale and Forestdale, our behavior technicians come to your home for ABA sessions built around your child\'s goals and your family\'s routines. As a Woodbridge-based provider, we know Dale City families, schools, and schedules, and we currently have no waitlist for new families here.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Dale City', 'Birchdale', 'Hillendale', 'Ashdale', 'Forestdale']}
       sections={[
         {
           heading: 'In-Home ABA in Dale City',
-          body: 'Dale City is one of Prince William County\'s largest communities, and families here come to us for care that fits their lives. In-home ABA means your child learns communication, social, and daily living skills where they live, with a BCBA-designed plan and a trained behavior technician.',
+          body: 'Dale City families come to us for care that fits their lives. In-home ABA means your child learns communication, social, and daily living skills where they live, with a BCBA-designed plan and a trained behavior technician.',
           bullets: [
             'Communication skills - requesting, conversation, and understanding language',
             'Social skills - play, turn-taking, and building friendships',

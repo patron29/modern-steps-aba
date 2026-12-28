@@ -26,7 +26,7 @@ export default function EarlyIntervention() {
         },
         {
           heading: 'How It Works at Home',
-          body: 'After a free consultation and assessment, your child\'s BCBA builds a plan around your family\'s routines. Sessions are one-on-one and play-based, and caregivers learn the same strategies so learning continues all day, not just during sessions.',
+          body: 'After a free consultation and assessment, your child\'s BCBA builds a plan around your family\'s routines. Sessions are one-on-one and play-based, and caregivers learn the same strategies so learning continues all day.',
         },
       ]}
       faqs={[

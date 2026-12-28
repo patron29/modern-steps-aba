@@ -7,8 +7,8 @@ export default function Springfield() {
       path="/aba-therapy-springfield-va"
       heading="ABA Therapy in Springfield, VA"
       intro={[
-        'Springfield sits at the crossroads of Fairfax County life, and families here need therapy that fits real schedules. Modern Steps ABA provides in-home ABA therapy across Springfield, including West Springfield and the neighborhoods around Lake Accotink and Saratoga. Because sessions happen at home, your child learns skills in the routines that matter most, and you see every strategy firsthand. No commute to a center, no waitlist to get started.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Modern Steps ABA provides in-home ABA therapy across Springfield, including West Springfield and the neighborhoods around Lake Accotink and Saratoga. Because sessions happen at home, your child learns skills in the routines that matter most, and you see every strategy firsthand. There is no commute to a center and no waitlist.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Springfield', 'West Springfield', 'Lake Accotink', 'Saratoga']}
       sections={[

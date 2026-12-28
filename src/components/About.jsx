@@ -6,12 +6,12 @@ const values = [
   {
     icon: FaHeart,
     title: 'Compassionate Care',
-    description: 'Every individual is treated with dignity, respect, and genuine care.',
+    description: 'We treat every individual with dignity, respect, and care.',
   },
   {
     icon: FaUsers,
     title: 'Family-Centered',
-    description: 'We partner with families to create meaningful, lasting progress.',
+    description: 'We work with families toward progress that lasts.',
   },
   {
     icon: FaChartLine,
@@ -21,7 +21,7 @@ const values = [
   {
     icon: FaHandHoldingHeart,
     title: 'Individualized',
-    description: 'Treatment plans tailored to each person\'s unique needs and goals.',
+    description: 'Each treatment plan is written around one person\'s needs and goals.',
   },
 ];
 
@@ -84,21 +84,17 @@ export default function About() {
               About Modern Steps ABA
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-6">
-              Empowering Individuals with Autism to
-              <span className="text-primary"> Grow and Thrive</span>
+              Helping Individuals with Autism
+              <span className="text-primary"> Build Skills at Home</span>
             </h2>
             <p className="text-slate-600 text-lg mb-6">
-              At Modern Steps ABA, we are dedicated to providing high-quality, evidence-based
-              Applied Behavior Analysis (ABA) therapy services. Our team of experienced
-              Board Certified Behavior Analysts (BCBAs) and Registered Behavior Technicians (RBTs)
-              work collaboratively to create personalized treatment plans that address the unique
-              needs of each individual.
+              Modern Steps ABA provides evidence-based Applied Behavior Analysis (ABA) therapy.
+              Our experienced Board Certified Behavior Analysts (BCBAs) and Registered Behavior
+              Technicians (RBTs) work together on a treatment plan for each individual's needs.
             </p>
             <p className="text-slate-600 text-lg mb-8">
-              We believe in a family-centered approach, involving caregivers in every step
-              of the therapeutic process to ensure lasting progress. Our in-home services
-              allow us to work with clients in their natural environment, promoting
-              generalization of skills across settings.
+              We involve caregivers in every step of therapy so progress lasts. Working in the
+              home, a client's natural environment, helps skills carry over to other settings.
             </p>
 
             {/* Founder Story */}

@@ -7,8 +7,8 @@ export default function Chesterfield() {
       path="/aba-therapy-chesterfield-va"
       heading="ABA Therapy in Chesterfield, VA"
       intro={[
-        'Chesterfield County families, from Chester and Bon Air to Brandermill, Woodlake, and the Hull Street corridor, can start in-home ABA therapy with no waitlist. Our BCBAs design every treatment plan individually, and our technicians deliver sessions in your home, where skills transfer naturally into daily life. Caregiver training is part of every program, so progress continues between sessions, not just during them.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Chesterfield County families, from Chester and Bon Air to Brandermill, Woodlake, and the Hull Street corridor, can start in-home ABA therapy with no waitlist. Our BCBAs design every treatment plan individually, and our technicians deliver sessions in your home, where skills transfer naturally into daily life. Caregiver training is part of every program, so progress continues between sessions.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Chesterfield', 'Chester', 'Bon Air', 'Brandermill', 'Woodlake', 'Hull Street Corridor']}
       sections={[

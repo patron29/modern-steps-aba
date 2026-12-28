@@ -140,8 +140,8 @@ export const PAGE_HEAD = {
       `In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-maryland': {
-    title: 'ABA Therapy in Maryland — Coming Soon | Modern Steps ABA',
+    title: 'ABA Therapy in Maryland, Coming Soon | Modern Steps ABA',
     description:
-      `Modern Steps ABA does not yet provide ABA therapy in Maryland. Enrollment is in progress — join the Maryland interest list to be notified when enrollment opens. Call ${PHONE_DISPLAY} or email ${EMAIL}.`,
+      `Modern Steps ABA does not yet provide ABA therapy in Maryland. Enrollment is in progress. Join the Maryland interest list to be notified when enrollment opens. Call ${PHONE_DISPLAY} or email ${EMAIL}.`,
   },
 };

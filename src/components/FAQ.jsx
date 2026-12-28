@@ -66,8 +66,7 @@ export default function FAQ() {
               <span className="text-primary"> Questions</span>
             </h2>
             <p className="text-slate-600 text-lg mb-8">
-              Have questions? We have answers. If you don&apos;t see your question
-              here, feel free to reach out to us directly.
+              If you don&apos;t see your question here, reach out to us directly.
             </p>
             <a href="#contact" className="btn-primary">
               Ask a Question

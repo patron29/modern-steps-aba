@@ -68,8 +68,7 @@ export default function Testimonials() {
             What <span className="text-primary">Families</span> Say
           </h2>
           <p className="text-slate-600 text-lg">
-            Don&apos;t just take our word for it. Hear from the families
-            we&apos;ve had the privilege to serve.
+            Read what families we have served say about us.
           </p>
         </motion.div>
 

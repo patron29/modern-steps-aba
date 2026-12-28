@@ -25,7 +25,7 @@ export const GUIDES = [
         heading: "Step 3: The initial assessment",
         paragraphs: [
           "Next, a Board Certified Behavior Analyst (BCBA) meets your child and family. The BCBA observes your child, asks about your goals, routines, and concerns, and completes a functional behavior assessment (FBA) to understand what your child needs most.",
-          "This assessment becomes the foundation of the treatment plan. Nothing about it is generic: goals, recommended hours, and teaching strategies all come from what the BCBA learns about your child.",
+          "The treatment plan is built on this assessment. Its goals, recommended hours, and teaching strategies all come from what the BCBA learns about your child.",
         ],
       },
       {
@@ -110,7 +110,7 @@ export const GUIDES = [
       {
         term: "Reinforcement",
         definition:
-          "Something that follows a behavior and makes it more likely to happen again, like praise, a favorite activity, or a token. Reinforcement is the engine of ABA.",
+          "Something that follows a behavior and makes it more likely to happen again, like praise, a favorite activity, or a token. Reinforcement is central to ABA.",
       },
       {
         term: "Prompting",
@@ -120,7 +120,7 @@ export const GUIDES = [
       {
         term: "Generalization",
         definition:
-          "When a skill learned in therapy shows up in real life too: at home, at school, and with different people. Generalization is the real goal of every program.",
+          "When a skill learned in therapy shows up in real life too: at home, at school, and with different people. Generalization is the goal of every program.",
       },
       {
         term: "Data collection",
@@ -143,9 +143,9 @@ export const GUIDES = [
     slug: "in-home-vs-center-based-aba",
     title: "In-Home vs. Center-Based ABA: How to Choose",
     metaDescription:
-      "An honest comparison of in-home and center-based ABA therapy: how each works, who each one suits, and how to decide which setting fits your family.",
+      "A comparison of in-home and center-based ABA therapy: how each works, who each one suits, and how to decide which setting fits your family.",
     intro:
-      "Most ABA therapy is delivered either in your home or at a center. Neither is automatically better. The right choice depends on your child, your household, and what you want therapy to accomplish. Here is an honest look at both, from an in-home provider.",
+      "Most ABA therapy is delivered either in your home or at a center. Neither is automatically better. The right choice depends on your child, your household, and what you want therapy to accomplish. Here is how both work, written by an in-home provider.",
     sections: [
       {
         heading: "How in-home ABA works",
@@ -160,7 +160,7 @@ export const GUIDES = [
         ],
       },
       {
-        heading: "Where in-home ABA tends to shine",
+        heading: "What in-home ABA tends to do well",
         bullets: [
           "Skills are learned in real life, so they generalize to daily routines more naturally",
           "No travel: therapy fits around your family's schedule instead of a commute",
@@ -169,7 +169,7 @@ export const GUIDES = [
         ],
       },
       {
-        heading: "Where center-based ABA tends to shine",
+        heading: "What center-based ABA tends to do well",
         bullets: [
           "Built-in peer interaction and group social opportunities",
           "A structured setting away from home distractions",
@@ -178,7 +178,7 @@ export const GUIDES = [
         ],
       },
       {
-        heading: "The honest trade-offs",
+        heading: "Trade-offs between home and center",
         paragraphs: [
           "In-home therapy asks something of your household: a reasonably calm space to work in and caregivers who want to be involved. Center-based therapy asks for travel, rigid center hours, and, in many areas, a spot on a waitlist before you can start.",
           "Cost and coverage are usually similar, since both are billed through insurance the same way. The bigger differences are fit, schedule, and how quickly you can begin.",
@@ -196,7 +196,7 @@ export const GUIDES = [
       {
         heading: "Our take",
         paragraphs: [
-          "Modern Steps ABA provides in-home therapy across Virginia, because we believe children make their most useful progress where life happens. But fit matters more than loyalty: if a center is clearly the better match for your child, we will tell you that on our very first call.",
+          "Modern Steps ABA provides in-home therapy across Virginia, because we believe children make their most useful progress at home. If a center is clearly the better match for your child, we will tell you that on our first call.",
         ],
       },
     ],

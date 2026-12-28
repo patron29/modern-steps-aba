@@ -11,7 +11,7 @@ describe('About', () => {
 
   it('renders the heading', () => {
     renderWithRouter(<About />);
-    expect(screen.getByText(/Grow and Thrive/i)).toBeInTheDocument();
+    expect(screen.getByText(/Build Skills at Home/i)).toBeInTheDocument();
   });
 
   it('renders all four core values', () => {

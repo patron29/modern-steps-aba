@@ -22,7 +22,7 @@ const head = {
     title: 'In-Home ABA Therapy in Northern Virginia | Modern Steps ABA',
     description: 'NoVA.',
   },
-  '/aba-therapy-maryland': { title: 'ABA Therapy in Maryland — Coming Soon | Modern Steps ABA', description: 'MD.' },
+  '/aba-therapy-maryland': { title: 'ABA Therapy in Maryland, Coming Soon | Modern Steps ABA', description: 'MD.' },
 };
 
 function baseGraph() {

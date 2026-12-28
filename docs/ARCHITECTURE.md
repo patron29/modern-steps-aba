@@ -1,4 +1,4 @@
-# Architecture — Modern Steps ABA
+# Architecture: Modern Steps ABA
 
 ## Overview
 
@@ -128,13 +128,13 @@ paths render the client-side `NotFound` route; Vercel serves
 ### Known rendering limitation
 
 `App.jsx` statically imports all 26 routes, so the whole site ships in
-one bundle — there is no `React.lazy()` code splitting yet.
+one bundle. There is no `React.lazy()` code splitting yet.
 
 ## External services
 
 | Service | Use | Notes |
 |---|---|---|
-| Calendly | "Book a Consultation" links | External link only; URL centralised in `src/config/site.js`. Slug is `/interview` — unconfirmed as the intended public consultation event. |
+| Calendly | "Book a Consultation" links | External link only; URL centralised in `src/config/site.js`. Slug is `/interview`, unconfirmed as the intended public consultation event. |
 | Google Analytics 4 | Page analytics | Switched off since 2026-12-25: the `gtag` snippet in `index.html` is commented out. ID is a public analytics ID, not a secret. |
 | Google Fonts | Inter + Poppins | Loaded from Google Fonts in `index.html`. |
 | Phone / email | Contact | `tel:5718660640`, `mchoudhary@modernstepsaba.com`, via `src/config/site.js`. |
@@ -150,7 +150,7 @@ email, or Calendly.
 - **Config:** `vercel.json` sets security headers only
   (`X-Content-Type-Options`, `X-Frame-Options`, HSTS,
   `Referrer-Policy`, `Permissions-Policy`). There is deliberately no
-  catch-all rewrite — an old `{"source": "/(.*)", "destination": "/"}`
+  catch-all rewrite. An old `{"source": "/(.*)", "destination": "/"}`
   rewrite used to soft-404 every unknown path to the homepage.
 - **Flow:** pushes to `main` deploy; PRs get preview deployments.
 - **CI:** `.github/workflows/ci.yml` runs on PRs and pushes to `main`:

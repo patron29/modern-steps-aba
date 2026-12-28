@@ -25,7 +25,7 @@ export const FAQS = [
   {
     question: 'Do you accept insurance?',
     answer:
-      'Yes, we accept most major insurance plans that cover ABA therapy services. Our team will work with you to verify your benefits and handle the authorization process. We understand navigating insurance can be challenging, so we\'re here to help every step of the way.',
+      'Yes, we accept most major insurance plans that cover ABA therapy services. Our team will work with you to verify your benefits and handle the authorization process. Insurance can be challenging, and we help you at every step.',
   },
   {
     question: 'What are the benefits of in-home ABA therapy?',
@@ -35,6 +35,6 @@ export const FAQS = [
   {
     question: 'How do I get started?',
     answer:
-      'Getting started is easy! Simply call us at (571) 866-0640 or reach out through our website to schedule a free consultation. During this call, we\'ll discuss your needs, explain our services, and answer any questions. From there, we\'ll schedule a comprehensive assessment and develop a personalized treatment plan.',
+      'Call us at (571) 866-0640 or reach out through our website to schedule a free consultation. During this call, we\'ll discuss your needs, explain our services, and answer any questions. From there, we\'ll schedule a comprehensive assessment and develop a personalized treatment plan.',
   },
 ];

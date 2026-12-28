@@ -38,7 +38,7 @@ export default function NorthernVirginia() {
         },
         {
           heading: 'Not Sure Whether In-Home ABA Is Right for Your Child?',
-          body: 'Not sure whether in-home ABA is right for your child? Read our parent guides or call us for a free consultation. We will verify your insurance benefits for free and tell you honestly if we are the right fit.',
+          body: 'Read our parent guides or call us for a free consultation. We will verify your insurance benefits for free and tell you if we are the right fit.',
         },
       ]}
       faqs={[

@@ -8,7 +8,7 @@ const faqs = [
   {
     question: 'Is Modern Steps ABA currently providing ABA therapy in Maryland?',
     answer:
-      'No — not yet. Services are not yet available in Maryland. Enrollment is in progress, and we are working toward serving families in Maryland. Join the Maryland interest list below and we will notify you as soon as enrollment opens.',
+      'No, not yet. Services are not yet available in Maryland. Enrollment is in progress, and we are working toward serving families in Maryland. Join the Maryland interest list below and we will notify you as soon as enrollment opens.',
   },
   {
     question: 'When will enrollment open in Maryland?',
@@ -18,12 +18,12 @@ const faqs = [
   {
     question: 'What ages will you serve in Maryland?',
     answer:
-      'We plan to serve primarily ages 2–16, serving clients up to 21 — the same age range we serve in Virginia.',
+      'We plan to serve primarily ages 2–16, serving clients up to 21, the same age range we serve in Virginia.',
   },
   {
     question: 'Will ABA therapy in Maryland be in-home?',
     answer:
-      'Yes — when we launch in Maryland, we plan to offer in-home ABA therapy, delivered in your home, as we do in Virginia.',
+      'Yes. When we launch in Maryland, we plan to offer in-home ABA therapy, delivered in your home, as we do in Virginia.',
   },
   {
     question: 'How do I join the Maryland interest list?',
@@ -53,7 +53,7 @@ export default function Maryland() {
         <p className="text-xl font-semibold text-gray-800 mb-4">Enrollment in Progress</p>
         <p className="text-lg text-slate-600 mb-6 leading-relaxed">
           Modern Steps ABA does not yet provide ABA therapy services in Maryland. We&apos;re
-          working toward serving families in Maryland — enrollment is in progress, and
+          working toward serving families in Maryland. Enrollment is in progress, and
           we&apos;re building our Maryland interest list now so families can be first to
           know when enrollment opens.
         </p>
@@ -70,25 +70,25 @@ export default function Maryland() {
           <h2 className="text-2xl font-bold mb-4 text-gray-800">What Families Can Expect When We Launch</h2>
           <p className="text-slate-600 mb-4 leading-relaxed">
             When we launch in Maryland, families can expect the same care model we provide
-            in Virginia — in-home ABA therapy, led by a Board Certified Behavior Analyst
+            in Virginia: in-home ABA therapy, led by a Board Certified Behavior Analyst
             (BCBA), for children primarily ages 2–16, serving clients up to 21, with
             sessions Mon-Fri 8am-6pm.
           </p>
           <ul className="list-disc list-inside space-y-2 text-slate-600">
             <li>
-              <strong className="text-gray-800">In-home ABA therapy</strong> — therapy
+              <strong className="text-gray-800">In-home ABA therapy</strong>: therapy
               delivered in your home, where skills are used every day.
             </li>
             <li>
-              <strong className="text-gray-800">Ages 2–16, serving up to 21</strong> — early
+              <strong className="text-gray-800">Ages 2–16, serving up to 21</strong>: early
               intervention through teen and young-adult support.
             </li>
             <li>
-              <strong className="text-gray-800">BCBA-led care</strong> — individualized plans
+              <strong className="text-gray-800">BCBA-led care</strong>: individualized plans
               designed and supervised by a Board Certified Behavior Analyst.
             </li>
             <li>
-              <strong className="text-gray-800">Mon-Fri 8am-6pm</strong> — weekday sessions
+              <strong className="text-gray-800">Mon-Fri 8am-6pm</strong>: weekday sessions
               that fit family life.
             </li>
           </ul>
@@ -98,7 +98,7 @@ export default function Maryland() {
           <h2 className="text-2xl font-bold mb-4 text-gray-800">Where in Maryland?</h2>
           <p className="text-slate-600 leading-relaxed">
             We have not announced specific Maryland service areas yet. When you join the
-            interest list, tell us where you are located — it helps us plan where to
+            interest list, tell us where you are located. It helps us plan where to
             launch first.
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function Maryland() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={PHONE_HREF} className="bg-white text-primary font-semibold py-3 px-6 rounded-full hover:bg-gray-100 transition inline-flex items-center justify-center gap-2">
-              <FaPhone /> Join the Maryland interest list — Call {PHONE_DISPLAY}
+              <FaPhone /> Join the Maryland interest list: call {PHONE_DISPLAY}
             </a>
             <a href={EMAIL_HREF} className="border-2 border-white text-white font-semibold py-3 px-6 rounded-full hover:bg-white hover:text-primary transition inline-flex items-center justify-center gap-2">
               <FaEnvelope /> Email {EMAIL}

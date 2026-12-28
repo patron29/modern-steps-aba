@@ -62,9 +62,9 @@ export default function Hero() {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8"
           >
-            Modern Steps ABA offers in-home ABA therapy, empowering individuals
-            with autism to grow and thrive. Our expert team provides compassionate,
-            evidence-based care in the comfort of your home. Now enrolling with no waitlist.
+            Modern Steps ABA provides in-home ABA therapy for individuals with autism.
+            Our team brings compassionate, evidence-based care to your home. Now
+            enrolling with no waitlist.
           </motion.p>
 
           <motion.div

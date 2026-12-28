@@ -12,7 +12,7 @@ const services = [
     description: [
       'Natural Environment Teaching (NET) is a practical approach used in special education and applied behavior analysis (ABA) to teach children with developmental delays or disabilities essential skills within their natural environment.',
       'This training method focuses on creating a supportive and meaningful learning environment that closely resembles the child\'s everyday surroundings, such as home, school, or community.',
-      'It aims to enhance generalization and effectively promote functional skills acquisition in various situations.',
+      'The aim is for children to learn functional skills and use them in different situations.',
     ],
   },
   {
@@ -62,7 +62,7 @@ export default function Services() {
             Our Services - Right at Home
           </h2>
           <p className="text-gray-700 text-base">
-            From the first session to real progress – personalized ABA therapy, delivered where it matters most.
+            Personalized ABA therapy, delivered in your home.
           </p>
         </motion.div>
 

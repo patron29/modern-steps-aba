@@ -35,11 +35,11 @@ CI (`.github/workflows/ci.yml`) runs `npm ci` → lint → test → build on eve
 
 ## Structure
 
-- `src/pages/` — page components (home, services ×5, cities ×14, resources, guides, privacy, terms)
-- `src/components/` — shared UI (Navbar, Hero, Contact, Process, FAQ, ServiceLayout, CityLayout, ErrorBoundary, …)
-- `src/config/site.js` — single source of truth for phone, email, Calendly link, socials, hours
-- `src/data/` — FAQs and guides content
-- `scripts/prerender.mjs` — prerendering, sitemap, per-route meta/canonical handling
+- `src/pages/`: page components (home, services ×5, cities ×14, resources, guides, privacy, terms)
+- `src/components/`: shared UI (Navbar, Hero, Contact, Process, FAQ, ServiceLayout, CityLayout, ErrorBoundary, …)
+- `src/config/site.js`: single source of truth for phone, email, Calendly link, socials, hours
+- `src/data/`: FAQs and guides content
+- `scripts/prerender.mjs`: prerendering, sitemap, per-route meta/canonical handling
 
 ## Booking
 

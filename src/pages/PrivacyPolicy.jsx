@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
               <p className="text-gray-600">
                 When you book a consultation through our website, scheduling is handled by Calendly, and
                 the information you enter on the booking page is processed by Calendly under its own privacy
-                policy. Please do not include detailed health information in the booking form — a brief note
+                policy. Please do not include detailed health information in the booking form. A brief note
                 about what you are looking for is enough.
               </p>
             </section>

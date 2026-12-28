@@ -1,11 +1,11 @@
-# Setup — Modern Steps ABA
+# Setup: Modern Steps ABA
 
 How to get the site running locally. For the architecture and the
 working rules, see `docs/ARCHITECTURE.md` and `AGENTS.md`.
 
 ## Prerequisites
 
-- **Node.js 20** (CI pins Node 20; use the same version locally — a
+- **Node.js 20** (CI pins Node 20; use the same version locally. A
   version manager such as nvm or fnm makes this easy:
   `nvm install 20 && nvm use 20`).
 - **npm** (ships with Node). The repo uses npm with a committed
@@ -13,7 +13,7 @@ working rules, see `docs/ARCHITECTURE.md` and `AGENTS.md`.
 - **Git.**
 
 No accounts, API keys, or services are needed to run the site locally.
-There are no environment variables and no `.env` file to create — the
+There are no environment variables and no `.env` file to create. The
 site has no backend, no database, and no API keys.
 
 ## Install
@@ -35,7 +35,7 @@ npm run dev
 
 Vite starts a dev server (default http://localhost:5173). Edit a file
 under `src/` and the page hot-reloads. Note the dev server renders
-client-side only — the prerendered HTML is a build-time product, so
+client-side only. The prerendered HTML is a build-time product, so
 view-source in dev will show an empty `#root`.
 
 ## Build and preview (the production output)
@@ -45,7 +45,7 @@ npm run build     # vite build + SSR build + node scripts/prerender.mjs
 npm run preview   # serve the built dist/ output locally
 ```
 
-`npm run build` writes the prerendered site to `dist/` — one folder per
+`npm run build` writes the prerendered site to `dist/`: one folder per
 route, each with its own `index.html`, plus a generated
 `dist/sitemap.xml`. The intermediate SSR bundle goes to `dist-server/`.
 Both folders are gitignored build output; never edit files inside them.
@@ -56,7 +56,7 @@ Run the same three checks CI runs. All three must pass:
 
 ```bash
 npm run lint   # eslint .
-npm test       # vitest run — 18 test files, 126 tests
+npm test       # vitest run: 18 test files, 126 tests
 npm run build  # full production build, all 26 routes prerendered
 ```
 
@@ -81,11 +81,11 @@ route and `Generated dist/sitemap.xml`, your setup is good.
 
 ## Accounts you do *not* need (but the project uses)
 
-- **Vercel** — hosting and deploys. Only needed if you are deploying.
-- **Calendly** — the external booking link target. Only needed to
+- **Vercel**: hosting and deploys. Only needed if you are deploying.
+- **Calendly**: the external booking link target. Only needed to
   change the booking event.
-- **Domain registrar / DNS** — for `modernstepsaba.com`. Only needed
+- **Domain registrar / DNS**: for `modernstepsaba.com`. Only needed
   for domain changes.
 
-Do not create accounts, keys, or credentials for local development —
-none are required.
+Do not create accounts, keys, or credentials for local development.
+None are required.

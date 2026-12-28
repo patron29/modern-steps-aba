@@ -7,14 +7,14 @@ export default function Arlington() {
       path="/aba-therapy-arlington-va"
       heading="ABA Therapy in Arlington, VA"
       intro={[
-        'Arlington families juggle some of the busiest schedules in Virginia, between commutes into DC and full school calendars. Our in-home ABA therapy comes to you, in neighborhoods from Ballston and Clarendon to Shirlington, Pentagon City, and Aurora Highlands, so therapy fits around your family\'s day instead of competing with it. Sessions run throughout the day with the latest start typically 5pm, and caregiver training is built in, so the strategies your child learns carry into homework time, meals, and bedtime routines.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Arlington families juggle some of the busiest schedules in Virginia, between commutes into DC and full school calendars. Our in-home ABA therapy comes to you, in neighborhoods from Ballston and Clarendon to Shirlington, Pentagon City, and Aurora Highlands, so therapy fits around your family\'s day. Sessions run throughout the day with the latest start typically 5pm, and caregiver training is built in, so the strategies your child learns carry into homework time, meals, and bedtime routines.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Arlington', 'Ballston', 'Clarendon', 'Shirlington', 'Pentagon City', 'Aurora Highlands']}
       sections={[
         {
           heading: 'In-Home ABA in Arlington',
-          body: 'Arlington is one of Virginia\'s most dynamic communities, and families here come to us for care that fits their lives. In-home ABA means your child learns communication, social, and daily living skills where they live, with a BCBA-designed plan and a trained behavior technician.',
+          body: 'Arlington families come to us for care that fits their lives. In-home ABA means your child learns communication, social, and daily living skills where they live, with a BCBA-designed plan and a trained behavior technician.',
           bullets: [
             'Communication skills - requesting, conversation, and understanding language',
             'Social skills - play, turn-taking, and building friendships',

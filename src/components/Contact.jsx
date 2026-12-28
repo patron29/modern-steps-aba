@@ -97,7 +97,7 @@ export default function Contact() {
           >
             <h3 className="text-xl font-bold mb-2">Ready to Get Started?</h3>
             <p className="text-white/80 mb-6">
-              Schedule your free consultation today and take the first step toward progress.
+              Schedule your free consultation today.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a

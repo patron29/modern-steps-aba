@@ -16,21 +16,21 @@ const steps = [
     icon: FaClipboardCheck,
     title: 'Comprehensive Assessment',
     description:
-      'Our BCBAs conduct a thorough evaluation to understand strengths, challenges, and create a baseline for progress.',
+      'Our BCBAs conduct a thorough evaluation to understand strengths and challenges and set a baseline for progress.',
   },
   {
     number: '03',
     icon: FaFileAlt,
     title: 'Personalized Treatment Plan',
     description:
-      'We develop a customized therapy plan with specific, measurable goals tailored to the individual\'s unique needs.',
+      'We write a therapy plan with specific, measurable goals for the individual\'s needs.',
   },
   {
     number: '04',
     icon: FaPlay,
     title: 'Begin Therapy',
     description:
-      'Therapy sessions begin with ongoing monitoring, regular updates, and adjustments to maximize progress.',
+      'Therapy sessions begin. We monitor progress, give you regular updates, and adjust the plan as needed.',
   },
 ];
 
@@ -280,7 +280,7 @@ export default function Process() {
           className="text-center mt-16"
         >
           <p className="text-slate-600 mb-4">
-            Ready to begin your journey?
+            Ready to get started?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">

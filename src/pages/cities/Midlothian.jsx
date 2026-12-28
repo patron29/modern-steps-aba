@@ -8,7 +8,7 @@ export default function Midlothian() {
       heading="ABA Therapy in Midlothian, VA"
       intro={[
         'Midlothian families, from the Village of Midlothian and Salisbury to Walton Park and Queensmill, choose in-home ABA because it meets children where they are most comfortable: at home. Modern Steps ABA serves Midlothian with BCBA-led programs, trained behavior technicians, and no waitlist. Sessions run throughout the day, with the latest start typically 5pm, so therapy can fit around school and family life.',
-        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, so progress is tracked against real goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
+        'Your child\'s plan is designed by a Board Certified Behavior Analyst and delivered in your home by a trained behavior technician, with progress tracked against the plan\'s goals. We primarily serve ages 2-16, serving up to 21, and we accept most Medicaid and commercial insurances. We verify your benefits for free before you start.',
       ]}
       areas={['Midlothian', 'Village of Midlothian', 'Salisbury', 'Walton Park', 'Queensmill']}
       sections={[

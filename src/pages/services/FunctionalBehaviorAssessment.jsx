@@ -30,7 +30,7 @@ export default function FunctionalBehaviorAssessment() {
         },
         {
           heading: 'Why It Matters',
-          body: 'Guessing at behavior leads to strategies that work by luck or not at all. An FBA replaces guessing with evidence, which is why assessments anchor ABA therapy - and why insurers require them. The result is a plan built around your child, not a template.',
+          body: 'Guessing at behavior leads to strategies that work by luck or not at all. An FBA uses evidence, which is why ABA therapy starts with an assessment and why insurers require one. The result is a plan built around your child.',
         },
       ]}
       faqs={[

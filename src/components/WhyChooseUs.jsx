@@ -22,7 +22,7 @@ const features = [
     icon: FaClipboardList,
     title: 'Personalized Plans',
     description:
-      'Every treatment plan is custom-designed based on thorough assessments and individual goals.',
+      'Every treatment plan is based on a thorough assessment and individual goals.',
   },
   {
     icon: FaClock,
@@ -34,19 +34,19 @@ const features = [
     icon: FaMapMarkerAlt,
     title: 'In-Home Convenience',
     description:
-      'Receive therapy in the comfort of your home, where skills are learned in the natural environment.',
+      'Therapy happens in your home, so skills are learned in the natural environment.',
   },
   {
     icon: FaHandsHelping,
     title: 'Family Involvement',
     description:
-      'We believe in partnership. Parents and caregivers are integral to the therapy process.',
+      'Parents and caregivers are a core part of the therapy process.',
   },
   {
     icon: FaChartLine,
     title: 'Data-Driven Results',
     description:
-      'We track progress meticulously, using data to continuously refine and improve treatment outcomes.',
+      'We track progress closely and keep using the data to improve treatment outcomes.',
   },
 ];
 
@@ -71,8 +71,7 @@ export default function WhyChooseUs() {
             The <span className="text-primary">Modern Steps</span> Difference
           </h2>
           <p className="text-slate-600 text-lg">
-            We go above and beyond to provide exceptional ABA therapy services
-            that make a real difference in the lives of our clients and their families.
+            BCBA-led ABA therapy at home, with caregivers involved and progress tracked with data.
           </p>
         </motion.div>
 

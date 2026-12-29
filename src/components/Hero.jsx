@@ -33,13 +33,13 @@ export default function Hero() {
         </div>
         <div className="step-photo">
           <img
-            src="/images/hero-home-1180.webp"
-            srcSet="/images/hero-home-640.webp 640w, /images/hero-home-1180.webp 1180w"
+            src="/images/hero-rings-1180.webp"
+            srcSet="/images/hero-rings-640.webp 640w, /images/hero-rings-1180.webp 1180w"
             sizes="(min-width: 1280px) 568px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
-            alt="A child and an adult building with wooden blocks on a living room rug"
+            alt="An adult helping a young child stack colored rings on the floor"
             fetchPriority="high"
             width="1180"
-            height="1120"
+            height="1080"
             className="aspect-[5/4] w-full object-cover lg:aspect-[59/54]"
           />
         </div>

@@ -47,7 +47,7 @@ Repo: `patron29/modern-steps-aba` (public), default branch `main`.
 │   ├── config/site.js          Single source of truth: phone, email, Calendly, socials
 │   ├── data/                   faqs.js, guides.js
 │   ├── utils/scrollToSection.js
-│   ├── components/             17 shared components incl. Navbar, Hero, Contact,
+│   ├── components/             Shared components incl. Navbar, Hero, Contact,
 │   │                           Process, FAQ, ServiceLayout, CityLayout, ErrorBoundary
 │   ├── pages/                  Home, PrivacyPolicy, TermsOfService, ResourcesHub,
 │   │                           GuidePage, services/ (5), cities/ (14)
@@ -136,7 +136,7 @@ one bundle. There is no `React.lazy()` code splitting yet.
 |---|---|---|
 | Calendly | "Book a Consultation" links | External link only; URL centralised in `src/config/site.js`. Slug is `/interview`, unconfirmed as the intended public consultation event. |
 | Google Analytics 4 | Page analytics | Switched off since 2026-12-25: the `gtag` snippet in `index.html` is commented out. ID is a public analytics ID, not a secret. |
-| Google Fonts | Inter + Poppins | Loaded from Google Fonts in `index.html`. |
+| Google Fonts | Figtree + Gabarito | Loaded from Google Fonts in `index.html`. |
 | Phone / email | Contact | `tel:5718660640`, `mchoudhary@modernstepsaba.com`, via `src/config/site.js`. |
 
 There is no backend, no form service, no CMS, no database, and no

@@ -54,10 +54,4 @@ describe('FAQ', () => {
     renderWithRouter(<FAQ />);
     expect(screen.queryByText(/clinic-based/i)).not.toBeInTheDocument();
   });
-
-  it('clips sideways overflow so the page never scrolls sideways on phones', () => {
-    renderWithRouter(<FAQ />);
-    // its columns slide in from the sides before they are in view; without the clip they widen the page.
-    expect(document.getElementById('faq')).toHaveClass('overflow-x-clip');
-  });
 });

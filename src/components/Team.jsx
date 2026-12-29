@@ -1,5 +1,3 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { FACEBOOK_URL, INSTAGRAM_URL } from '../config/site.js';
 
@@ -23,100 +21,60 @@ const teamMembers = [
 ];
 
 export default function Team() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section id="team" className="section-padding bg-primary" ref={ref}>
-      <div className="container-custom mx-auto">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <span className="text-secondary font-semibold text-sm uppercase tracking-wider">
-            Meet Our Team
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4 text-cream">
-            Your <span className="text-secondary">Leadership Team</span>
-          </h2>
-          <p className="text-cream/80 text-lg">
-            Our team has a wealth of knowledge in the ABA field to provide the
-            highest quality of care for your family
-          </p>
-        </motion.div>
+    <section id="team" className="section-padding">
+      <div className="container-custom">
+        <h2>Your Leadership Team</h2>
+        <p className="lead mt-4 max-w-2xl text-muted">
+          Our team has a wealth of knowledge in the ABA field to provide the
+          highest quality of care for your family
+        </p>
 
-        {/* Team Members Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {teamMembers.map((member, index) => (
-            <motion.div
-              key={member.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + index * 0.2 }}
-              className="bg-white/20 rounded-2xl p-6 text-center"
-            >
-              {/* Photo */}
-              <div className="w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-secondary/30">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  width="192"
-                  height="192"
-                />
+        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {teamMembers.map((member) => (
+            <article key={member.name} className="grid gap-6 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8">
+              <img
+                src={member.image}
+                alt={member.name}
+                className="aspect-square w-full max-w-60 object-cover"
+                loading="lazy"
+                width="400"
+                height="400"
+              />
+              <div>
+                <h3 className="text-2xl leading-tight">{member.name}</h3>
+                <p className="mt-1 font-semibold text-primary">{member.title}</p>
+                <p className="mt-4">{member.bio}</p>
+                {member.socials && (
+                  <div className="mt-4 -ml-3 flex">
+                    <a
+                      href={member.socials.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.name} Facebook`}
+                      className="flex size-11 items-center justify-center rounded-full text-primary hover:bg-mint"
+                    >
+                      <FaFacebookF size={18} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={member.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.name} Instagram`}
+                      className="flex size-11 items-center justify-center rounded-full text-primary hover:bg-mint"
+                    >
+                      <FaInstagram size={20} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </div>
-
-              {/* Name & Title */}
-              <h3 className="text-xl font-bold text-cream mb-1">{member.name}</h3>
-              <p className="text-white font-medium mb-4">{member.title}</p>
-
-              {/* Bio */}
-              <p className="text-cream text-sm leading-relaxed mb-6 text-justify">
-                {member.bio}
-              </p>
-
-              {/* Social Links */}
-              {member.socials && (
-                <div className="flex justify-center gap-3">
-                  <a
-                    href={member.socials.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${member.name} Facebook`}
-                    className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors text-cream hover:text-primary"
-                  >
-                    <FaFacebookF size={14} aria-hidden="true" />
-                  </a>
-                  <a
-                    href={member.socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${member.name} Instagram`}
-                    className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors text-cream hover:text-primary"
-                  >
-                    <FaInstagram size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              )}
-            </motion.div>
+            </article>
           ))}
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-center mt-12"
-        >
-          <a href="#contact" className="btn-secondary">
-            Contact Us
-          </a>
-        </motion.div>
+        <a href="#contact" className="btn-outline mt-12 text-primary">
+          Contact Us
+        </a>
       </div>
     </section>
   );

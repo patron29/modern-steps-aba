@@ -124,8 +124,8 @@ There is no server at runtime; Vercel serves the static output.
 
 - ES modules, JSX, Tailwind 4 utility classes. Brand colors come from the
   `@theme` tokens in `src/index.css` (`primary`, `primary-dark`,
-  `primary-light`, `secondary`, `secondary-dark`, `accent`, `cream`,
-  `tan`); use the tokens, do not hardcode hex values in components.
+  `secondary`, `secondary-light`, `mint`, `cream`, `tan`, `line`, `ink`,
+  `muted`, `star`); use the tokens, do not hardcode hex values in components.
 - City and service pages are data-driven: page components pass props into
   `CityLayout` / `ServiceLayout`. The layouts default missing array props
   to `[]` (`intro`, `sections`, `areas`), so a missing prop renders an
@@ -134,17 +134,21 @@ There is no server at runtime; Vercel serves the static output.
   `src/data/pageHead.js`. The prerender step and the `usePageHead(path)`
   hook both read it; do not set `document.title` in a page.
 - First paint: the hero, navbar and contact button must be visible in the
-  prerendered HTML (`initial={false}`). Sections that fade in on scroll are
-  shown by a rule in `src/index.css` until React adds `hydrated` to `<html>`.
+  prerendered HTML, and so must everything else: no section waits for a
+  scroll or for JavaScript. There is no animation library.
+- Shared page parts: `PageHeader`, `TextSections`, `CtaBand` and `BookLink`
+  in `src/components/`. Use them for a new page instead of copying markup.
+- `SegmentedControl.jsx` and the accordion in `FAQ.jsx` are adapted from
+  Hairline UI (MIT). Keep the license comments.
 - **Navbar solid-state rule** (`src/components/Navbar.jsx`):
   `const isSolid = scrolled || location.pathname !== '/'`. The navbar is
   transparent only on the homepage at scroll position 0; on every other
   page it is solid white. Do not "simplify" this — a transparent navbar on
-  a subpage is invisible text on a light background.
+  a subpage lets the text scrolling under it show through.
 - Tests live next to what they test: `src/__tests__/`,
   `src/components/__tests__/`, `src/pages/__tests__/`,
   `src/utils/__tests__/`. 35 test files,
-  570 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
+  557 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
   leaves code untested fails CI. `src/__tests__/siteRoutes.test.jsx` renders every
   route and checks that every internal link leads to a real page or homepage
   section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,
@@ -200,10 +204,9 @@ There is no server at runtime; Vercel serves the static output.
   `site.js` — but only once the owner confirms the correct event.
 - **No code splitting (yet).** `App.jsx` statically imports all 26 routes
   into one bundle. `React.lazy()` is a known improvement, not a bug fix.
-- **Accessibility gaps, known:** no skip link; the hero scroll indicator
-  bounces infinitely and the mobile contact button has a pinging dot.
-  `MotionConfig reducedMotion="user"` is set in `App.jsx` and
-  `:focus-visible` styles exist in `src/index.css`.
+- **Accessibility:** the skip link is in `App.jsx`; `:focus-visible` and
+  reduced motion are handled in `src/index.css`. The place names on the
+  Virginia map show on mouse hover only.
 - **README** was the stock Vite template; it is being rewritten separately.
 
 ## Rules for working here

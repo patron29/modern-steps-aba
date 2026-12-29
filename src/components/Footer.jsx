@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebookF, FaInstagram } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL, EMAIL_HREF, FACEBOOK_URL, INSTAGRAM_URL } from '../config/site.js';
 import { scrollToSection } from '../utils/scrollToSection.js';
 
@@ -67,150 +67,106 @@ export default function Footer() {
     }
   };
 
+  const linkClass = 'inline-block py-1.5 underline-offset-4 hover:underline';
+
   return (
-    <footer className="bg-primary text-white">
-      {/* Main Footer */}
-      <div className="container-custom mx-auto section-padding pb-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <a
-              href="/#home"
-              onClick={(e) => handleSectionClick(e, 'home')}
-              className="inline-block mb-6"
-            >
-              <img
-                src="/images/logo-192.png"
-                alt="Modern Steps ABA"
-                width="96"
-                height="96"
-                loading="lazy"
-                className="h-24 w-auto brightness-0 invert"
-              />
-            </a>
-            <p className="text-white/70 mb-6 leading-relaxed">
-              Modern Steps ABA provides in-home ABA therapy for individuals
-              with autism.
-            </p>
-            {/* Social Links */}
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"
-                >
-                  <social.icon size={24} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
+    // The extra room at the bottom on phones is for the contact bar.
+    <footer className="bg-primary pb-24 text-base leading-normal text-white md:pb-0">
+      <div className="container-custom grid gap-x-10 gap-y-12 py-14 md:grid-cols-2 md:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,5fr)]">
+        <div>
+          <a
+            href="/#home"
+            onClick={(e) => handleSectionClick(e, 'home')}
+            className="inline-block"
+          >
+            <img
+              src="/images/logo-192.png"
+              alt="Modern Steps ABA"
+              width="192"
+              height="192"
+              loading="lazy"
+              className="h-18 w-40 object-cover brightness-0 invert"
+            />
+          </a>
+          <p className="mt-5 max-w-64">
+            Modern Steps ABA provides in-home ABA therapy for individuals
+            with autism.
+          </p>
+          <div className="mt-3 -ml-3 flex">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex size-12 items-center justify-center rounded-full hover:bg-primary-dark"
+              >
+                <social.icon size={22} aria-hidden="true" />
+              </a>
+            ))}
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-bold text-lg mb-6">Quick Links</h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={`/#${link.href}`}
-                    onClick={(e) => handleSectionClick(e, link.href)}
-                    className="text-white/70 hover:text-secondary transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <h4 className="font-bold text-lg mb-6 mt-8">Parent Resources</h4>
-            <ul className="space-y-3">
-              {resources.map((resource) => (
-                <li key={resource.name}>
-                  <Link to={resource.href} className="text-white/70 hover:text-secondary transition-colors">
-                    {resource.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="font-bold text-lg mb-6">Our Services</h4>
-            <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service.name}>
-                  <Link to={service.href} className="text-white/70 hover:text-secondary transition-colors">
-                    {service.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Areas We Serve */}
-          <div>
-            <h4 className="font-bold text-lg mb-6">Areas We Serve</h4>
-            <ul className="space-y-3">
-              {areas.map((area) => (
-                <li key={area.name}>
-                  <Link to={area.href} className="text-white/70 hover:text-secondary transition-colors">
-                    {area.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="font-bold text-lg mb-6">Contact Us</h4>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href={PHONE_HREF}
-                  className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors"
-                >
-                  <FaPhone className="text-secondary shrink-0" aria-hidden="true" />
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={EMAIL_HREF}
-                  className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors"
-                >
-                  <FaEnvelope className="text-secondary shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 break-words">{EMAIL}</span>
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-white/70">
-                <FaMapMarkerAlt className="text-secondary mt-1" aria-hidden="true" />
-                <span>Serving families across Virginia</span>
-              </li>
-            </ul>
-          </div>
+          <h4 className="mt-8 mb-2 text-xl">Contact Us</h4>
+          <a href={PHONE_HREF} className={linkClass}>{PHONE_DISPLAY}</a>
+          <br />
+          <a href={EMAIL_HREF} className={`${linkClass} [overflow-wrap:anywhere]`}>{EMAIL}</a>
+          <p className="py-1.5">Serving families across Virginia</p>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/20">
-          <div className="container-custom mx-auto px-4 md:px-8 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-white/60 text-sm text-center md:text-left">
-                &copy; {currentYear} Modern Steps ABA. All rights reserved.
-              </p>
-              <div className="flex gap-6 text-sm">
-                <Link to="/privacy-policy" className="text-white/60 hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link to="/terms-of-service" className="text-white/60 hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-              </div>
-            </div>
+        <div>
+          <h4 className="mb-2 text-xl">Quick Links</h4>
+          <ul>
+            {quickLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={`/#${link.href}`}
+                  onClick={(e) => handleSectionClick(e, link.href)}
+                  className={linkClass}
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-2 text-xl">Our Services</h4>
+          <ul>
+            {services.map((service) => (
+              <li key={service.name}>
+                <Link to={service.href} className={linkClass}>{service.name}</Link>
+              </li>
+            ))}
+          </ul>
+          <h4 className="mt-8 mb-2 text-xl">Parent Resources</h4>
+          <ul>
+            {resources.map((resource) => (
+              <li key={resource.name}>
+                <Link to={resource.href} className={linkClass}>{resource.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-2 text-xl">Areas We Serve</h4>
+          <ul className="columns-2 gap-6">
+            {areas.map((area) => (
+              <li key={area.name} className="break-inside-avoid">
+                <Link to={area.href} className={linkClass}>{area.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="container-custom">
+        <div className="flex flex-col gap-2 border-t border-white/25 py-6 md:flex-row md:items-center md:justify-between">
+          <p>&copy; {currentYear} Modern Steps ABA. All rights reserved.</p>
+          <div className="flex gap-6">
+            <Link to="/privacy-policy" className={linkClass}>Privacy Policy</Link>
+            <Link to="/terms-of-service" className={linkClass}>Terms of Service</Link>
           </div>
         </div>
       </div>

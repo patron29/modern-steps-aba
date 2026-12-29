@@ -1,100 +1,188 @@
+/* Hallmark · shape: Feature Stack · genre: editorial · theme: brand · redesign: full
+ * paper: cream #f8f4ea · accent: green #0d4f3d · display: Gabarito · body: Figtree · hero: Stage · nav: edge-aligned · footer: index · signature: the staircase, cut into the photos and built by the four steps
+ * axes: warm/rounded-sans/green · contrast: pass · fold: pass · v2.0.0 */
 @import "tailwindcss";
 
 @theme {
-  /* Modern Steps ABA Brand Colors */
+  /* Modern Steps ABA brand colors */
   --color-primary: #0d4f3d;
   --color-primary-dark: #093d2e;
-  --color-primary-light: #4b916d;
   --color-secondary: #97c693;
-  --color-secondary-dark: #7ab576;
-  --color-accent: #63918E;
-  --color-cream: #F5F5DC;
-  --color-tan: #ECDBC9;
-  --color-brown: #5E311D;
-  --color-sage: #9CADA4;
-  --color-mauve: #a08080;
-  --font-family-sans: 'Inter', system-ui, sans-serif;
-  --font-family-heading: 'Poppins', system-ui, sans-serif;
+  --color-secondary-light: #c5dfc1;
+  --color-mint: #e4efe0;
+  --color-cream: #f8f4ea;
+  --color-tan: #ecdbc9;
+  --color-line: #d9cebd;
+  --color-ink: #22332b;
+  --color-muted: #48584f;
+  --color-star: #a86a12;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-heading: 'Gabarito', 'Figtree', system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply font-sans text-slate-700 bg-white antialiased;
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family-heading);
-    @apply text-slate-800 font-bold;
-  }
-}
-
-@layer utilities {
-  .font-heading {
-    font-family: var(--font-family-heading);
+  /* Headings take the color of the section they are in. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    overflow-wrap: break-word;
+    @apply min-w-0 font-semibold text-balance;
   }
 
-  .bg-cream {
-    background-color: var(--color-cream);
+  h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
   }
 
-  .bg-tan {
-    background-color: var(--color-tan);
+  h2 {
+    font-size: clamp(2rem, 3.8vw, 3.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
-  .text-brown {
-    color: var(--color-brown);
+  h3 {
+    @apply text-xl leading-snug;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
-  }
-
-  .btn-secondary {
-    @apply bg-secondary hover:bg-secondary-dark text-primary font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
-  }
-
+  .btn-primary,
+  .btn-light,
   .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-3 px-8 rounded-full transition-all duration-300;
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 py-3 text-center text-[1.0625rem] font-semibold leading-tight transition-colors duration-150;
   }
 
-  .section-padding {
-    @apply py-16 md:py-24 px-4 md:px-8;
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark active:bg-ink;
+  }
+
+  .btn-light {
+    @apply bg-white text-primary hover:bg-mint active:bg-secondary-light;
+  }
+
+  /* Takes the text color, so it works on light and dark. */
+  .btn-outline {
+    @apply border-2 border-current hover:underline hover:underline-offset-4;
+  }
+
+  .link {
+    @apply font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:decoration-primary;
   }
 
   .container-custom {
-    @apply max-w-7xl mx-auto;
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10;
   }
 
-  .gradient-primary {
-    background: linear-gradient(135deg, #0d4f3d 0%, #4b916d 100%);
+  .section-padding {
+    @apply py-16 md:py-24;
   }
 
-  .gradient-secondary {
-    background: linear-gradient(135deg, #97c693 0%, #63918E 100%);
+  .lead {
+    @apply text-lg leading-relaxed md:text-xl md:leading-relaxed;
   }
 
-  .gradient-hero {
-    background: linear-gradient(135deg, #0d4f3d 0%, #4b916d 50%, #63918E 100%);
+  .bullets {
+    @apply list-disc space-y-2 pl-5 marker:text-primary;
+  }
+
+  /* A text page: heading on the left, its text on the right. */
+  .row {
+    @apply grid gap-4 border-t border-line py-10 first:border-t-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12 md:py-12;
+  }
+
+  .row > h2 {
+    @apply text-[1.625rem] leading-tight md:text-[1.875rem];
+  }
+
+  /* The privacy policy and the terms: plain text, set to be read. */
+  .legal {
+    @apply max-w-3xl;
+  }
+
+  .legal section {
+    @apply space-y-4 py-6;
+  }
+
+  .legal h2 {
+    @apply text-[1.625rem] leading-tight md:text-[1.875rem];
+  }
+
+  .legal ul {
+    @apply list-disc space-y-2 pl-5 marker:text-primary;
+  }
+
+  /* The photo's lower right corner climbs like stairs; the green behind
+     shows through as the steps. */
+  .step-photo {
+    @apply bg-secondary;
+  }
+
+  .step-photo > img {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 70%, 90% 70%, 90% 80%, 80% 80%, 80% 90%, 70% 90%, 70% 100%, 0 100%
+    );
+  }
+
+  /* An answer opens to its real height, and stays in the page when closed. */
+  .answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 300ms var(--ease-settle), visibility 300ms;
+  }
+
+  .answer[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* With JavaScript off, nothing stays closed. */
+@media (scripting: none) {
+  .answer {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .journey[hidden] {
+    display: grid !important;
+  }
+
+  .needs-js {
+    display: none !important;
   }
 }
 
 :focus-visible {
-  outline: 2px solid #5a7a6e;
-  outline-offset: 2px;
-}
-
-/* Sections that fade in on scroll are prerendered at opacity 0. Until React
-   takes over (slow phone, failed script, JavaScript off) show them as they
-   are; App adds the "hydrated" class. */
-html:not(.hydrated) #root [style^="opacity:0;"],
-html:not(.hydrated) #root [style="opacity:0"] {
-  opacity: 1 !important;
-  transform: none !important;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }

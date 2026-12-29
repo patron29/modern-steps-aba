@@ -154,117 +154,56 @@ export default function VirginiaMap() {
   const [hoveredLocation, setHoveredLocation] = useState(null);
 
   return (
-    <div className="w-full">
-      <div className="relative bg-gradient-to-br from-green-50/60 via-white to-emerald-50/40 rounded-2xl border border-green-100/60 p-4 sm:p-6">
-        <svg
-          viewBox="5 28 565 260"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-auto"
-          role="img"
-          aria-label="Map of Virginia showing service coverage across all counties and independent cities"
-        >
-          <defs>
-            <filter id="stateShadow" x="-4%" y="-4%" width="108%" height="108%">
-              <feDropShadow dx="1" dy="2" stdDeviation="3" floodColor="#0d4f3d" floodOpacity="0.1" />
-            </filter>
-            <filter id="pinGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <radialGradient id="stateFill" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stopColor="#e8f5e9" />
-              <stop offset="100%" stopColor="#dcedc8" />
-            </radialGradient>
-          </defs>
+    <figure className="w-full">
+      <svg
+        viewBox="5 28 565 260"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-auto w-full"
+        role="img"
+        aria-label="Map of Virginia showing service coverage across all counties and independent cities"
+      >
+        <path d={VIRGINIA_OUTLINE} className="fill-secondary-light" />
 
-          {/* Virginia state outline */}
-          <path
-            d={VIRGINIA_OUTLINE}
-            fill="url(#stateFill)"
-            stroke="#0d4f3d"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-            filter="url(#stateShadow)"
-            opacity="0.9"
-          />
-
-          {/* Location pins */}
-          {allLocations.map((loc) => {
-            const isHovered = hoveredLocation === loc.name;
-            return (
-              <g
-                key={loc.name}
-                onMouseEnter={() => setHoveredLocation(loc.name)}
-                onMouseLeave={() => setHoveredLocation(null)}
-                style={{ cursor: 'pointer' }}
-              >
-                <circle
-                  cx={loc.x}
-                  cy={loc.y}
-                  r={isHovered ? 5 : 3}
-                  fill="#0d4f3d"
-                  opacity={isHovered ? 1 : 0.7}
-                  stroke={isHovered ? '#ffffff' : 'none'}
-                  strokeWidth={isHovered ? 1.5 : 0}
-                  filter={isHovered ? 'url(#pinGlow)' : 'none'}
-                  style={{
-                    transition: 'r 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease',
-                  }}
+        {allLocations.map((loc) => (
+          <g
+            key={loc.name}
+            onMouseEnter={() => setHoveredLocation(loc.name)}
+            onMouseLeave={() => setHoveredLocation(null)}
+            style={{ cursor: 'pointer' }}
+          >
+            <circle cx={loc.x} cy={loc.y} r={hoveredLocation === loc.name ? 5 : 2.75} className="fill-primary" />
+            <circle cx={loc.x} cy={loc.y} r={8} fill="transparent" />
+            {hoveredLocation === loc.name && (
+              <g>
+                <rect
+                  x={loc.x - (loc.name.length * 3.2 + 8)}
+                  y={loc.y - 24}
+                  width={loc.name.length * 6.4 + 16}
+                  height={17}
+                  rx="4"
+                  className="fill-primary-dark"
                 />
-                <circle
-                  cx={loc.x}
-                  cy={loc.y}
-                  r={8}
-                  fill="transparent"
-                />
-                {isHovered && (
-                  <g>
-                    <rect
-                      x={loc.x - (loc.name.length * 3.2 + 8)}
-                      y={loc.y - 22}
-                      width={loc.name.length * 6.4 + 16}
-                      height={16}
-                      rx="4"
-                      fill="#0d4f3d"
-                      opacity="0.95"
-                    />
-                    <text
-                      x={loc.x}
-                      y={loc.y - 11}
-                      textAnchor="middle"
-                      fill="white"
-                      fontSize="8"
-                      fontFamily="Inter, system-ui, sans-serif"
-                      fontWeight="500"
-                    >
-                      {loc.name}
-                    </text>
-                  </g>
-                )}
+                <text
+                  x={loc.x}
+                  y={loc.y - 12}
+                  textAnchor="middle"
+                  className="fill-white font-sans font-medium"
+                  fontSize="10"
+                >
+                  {loc.name}
+                </text>
               </g>
-            );
-          })}
-        </svg>
+            )}
+          </g>
+        ))}
+      </svg>
 
-        {/* Legend */}
-        <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
-          <p className="text-primary font-semibold text-sm sm:text-base font-heading">
-            Serving families across all of Virginia
-          </p>
-          <div className="flex items-center gap-4 text-xs text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <span
-                className="inline-block w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: '#0d4f3d', opacity: 0.7 }}
-              />
-              Counties &amp; Cities ({allLocations.length})
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <figcaption className="mt-4 flex flex-col gap-x-6 sm:flex-row sm:justify-between">
+        <p className="font-semibold">Serving families across all of Virginia</p>
+        <p className="text-muted">
+          Counties &amp; Cities ({allLocations.length})
+        </p>
+      </figcaption>
+    </figure>
   );
 }

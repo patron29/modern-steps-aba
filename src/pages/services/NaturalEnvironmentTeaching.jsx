@@ -5,6 +5,7 @@ export default function NaturalEnvironmentTeaching() {
     <ServiceLayout
       path="/services/natural-environment-teaching"
       heading="Natural Environment Teaching (NET)"
+      photo={{ src: '/images/service-1.jpg', alt: 'Adult and child planting in a garden bed together', width: 600, height: 700 }}
       intro={[
         'Natural Environment Teaching (NET) teaches skills inside the activities your child already does every day - play, routines, and family life - instead of only at a table with flashcards. Because learning happens in real situations, skills generalize: your child uses them where they actually matter.',
         'NET is one of the core teaching approaches our BCBAs build into Modern Steps ABA treatment plans.',

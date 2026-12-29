@@ -33,10 +33,10 @@ export default function Hero() {
         </div>
         <div className="step-photo">
           <img
-            src="/images/hero-rings-1180.webp"
-            srcSet="/images/hero-rings-640.webp 640w, /images/hero-rings-1180.webp 1180w"
+            src="/images/hero-train-1180.webp"
+            srcSet="/images/hero-train-640.webp 640w, /images/hero-train-1180.webp 1180w"
             sizes="(min-width: 1280px) 568px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
-            alt="An adult helping a young child stack colored rings on the floor"
+            alt="An adult and a young girl playing with a wooden toy train on the floor"
             fetchPriority="high"
             width="1180"
             height="1080"

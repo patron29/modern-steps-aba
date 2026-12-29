@@ -14,10 +14,10 @@ const serviceLinks = [
 ];
 
 const photo = {
-  src: '/images/hero-rings-1180.webp',
-  alt: 'An adult helping a young child stack colored rings on the floor',
+  src: '/images/hero-train-wide.webp',
+  alt: 'An adult and a young girl playing with a wooden toy train on the floor',
   width: 1180,
-  height: 1080,
+  height: 885,
 };
 
 export default function CityLayout({ path, heading, intro = [], areas = [], sections = [], faqs, nearby }) {

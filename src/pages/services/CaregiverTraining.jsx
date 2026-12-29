@@ -5,6 +5,7 @@ export default function CaregiverTraining() {
     <ServiceLayout
       path="/services/caregiver-training"
       heading="Caregiver Training & Support"
+      photo={{ src: '/images/about-2.jpg', alt: 'Parent and two children looking at a tablet on a couch', width: 600, height: 500 }}
       intro={[
         'Therapy works best when the strategies used in sessions are the same ones used at breakfast, bedtime, and everywhere in between. That is why caregiver training is a core part of every Modern Steps ABA plan.',
         'Our training balances your concerns as a caregiver with your child\'s abilities, and follows the Behavioral Skills Training (BST) model: instruction, modeling, practice, and feedback.',

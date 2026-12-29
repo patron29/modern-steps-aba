@@ -9,7 +9,6 @@ import tailwindcss from '@tailwindcss/vite'
 function vendorChunks(id) {
   if (!id.includes('node_modules')) return undefined
   if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'react'
-  if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion'
   return 'vendor'
 }
 

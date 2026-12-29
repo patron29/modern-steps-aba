@@ -47,13 +47,22 @@ describe('browser entry', () => {
     root.innerHTML = renderRoute('/');
     const h1 = root.querySelector('h1');
     await start();
-    await waitFor(() => expect(document.documentElement).toHaveClass('hydrated'));
-    expect(root.querySelector('h1')).toBe(h1);
-    expect(console.error).not.toHaveBeenCalled();
 
     const toggle = within(root).getByRole('button', { name: 'Toggle menu' });
     await userEvent.setup().click(toggle);
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(toggle).toHaveAttribute('aria-expanded', 'true'));
+    expect(root.querySelector('h1')).toBe(h1);
+    expect(console.error).not.toHaveBeenCalled();
+  });
+});
+
+describe('skip link', () => {
+  it('is the first tab stop and leads to the page content', async () => {
+    renderWithRouter(<AppRoutes />);
+    await userEvent.setup().tab();
+    const link = screen.getByRole('link', { name: 'Skip to content' });
+    expect(link).toHaveFocus();
+    expect(document.querySelector(link.getAttribute('href')).tagName).toBe('MAIN');
   });
 });
 

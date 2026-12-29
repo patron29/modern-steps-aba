@@ -5,6 +5,7 @@ export default function EarlyIntervention() {
     <ServiceLayout
       path="/services/early-intervention-aba"
       heading="Early Intervention ABA Therapy"
+      photo={{ src: '/images/about-1.jpg', alt: 'Child drawing with markers at a wooden table', width: 600, height: 400 }}
       intro={[
         'The early years are when children build the foundations for communication, learning, and independence. Early intervention ABA uses play-based, evidence-based teaching to build those skills as early as possible - right in your home.',
         'Modern Steps ABA provides early intervention for young children, primarily starting at age 2, with individualized plans designed and supervised by a BCBA.',

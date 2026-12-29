@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithRouter } from '../../test/helpers';
 import FAQ from '../FAQ';
-import Testimonials from '../Testimonials';
+import Process from '../Process';
 import VirginiaMap from '../VirginiaMap';
 import { FAQS } from '../../data/faqs.js';
 
@@ -21,8 +21,9 @@ describe('FAQ accordion', () => {
     renderWithRouter(<FAQ />);
     await userEvent.setup().click(question(1));
     expect(question(0)).toHaveAttribute('aria-expanded', 'false');
-    await waitFor(() => expect(panel(0)).toBeNull());
-    expect(panel(1)).toBeInTheDocument();
+    // A closed answer stays in the page; the .answer style hides it.
+    expect(panel(0)).toHaveAttribute('data-open', 'false');
+    expect(panel(1)).toHaveAttribute('data-open', 'true');
   });
 
   it('closes the open answer when it is pressed again', async () => {
@@ -45,37 +46,54 @@ describe('FAQ accordion', () => {
   });
 });
 
-describe('Testimonials carousel', () => {
-  const button = (name) => screen.getByRole('button', { name, hidden: true });
-  const author = () => screen.getByRole('heading', { level: 4, hidden: true }).textContent;
+describe('Insurance and language picker', () => {
+  const shown = () => [...document.querySelectorAll('#process figure')].filter((figure) => !figure.hidden);
+  const option = (name) => screen.getByRole('radio', { name });
 
-  it('jumps to a review from its dot', async () => {
-    renderWithRouter(<Testimonials />);
-    await userEvent.setup().click(button('Go to testimonial 2'));
-    expect(author()).toBe('Blair Engleman');
-    expect(screen.getByText(/appreciate all their help/)).toBeInTheDocument();
+  it('shows one set of steps at a time, Medicaid in English first', () => {
+    renderWithRouter(<Process />);
+    expect(document.querySelectorAll('#process figure')).toHaveLength(4);
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0].querySelector('img')).toHaveAttribute('src', '/images/process-medicaid.webp');
+    expect(option('Medicaid')).toBeChecked();
+    expect(option('English')).toBeChecked();
   });
 
-  it('wraps from the last review to the first', async () => {
+  it.each([
+    ['Medicaid', 'Español', 'medicaid-spanish'],
+    ['Commercial Insurance', 'English', 'commercial'],
+    ['Commercial Insurance', 'Español', 'commercial-spanish'],
+  ])('shows the steps for %s in %s', async (plan, language, slug) => {
     const user = userEvent.setup();
-    renderWithRouter(<Testimonials />);
-    const first = author();
-    await user.click(button('Go to testimonial 3'));
-    expect(author()).not.toBe(first);
-    await user.click(button('Next testimonial'));
-    expect(author()).toBe(first);
+    renderWithRouter(<Process />);
+    await user.click(option(plan));
+    await user.click(option(language));
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0].querySelector('img')).toHaveAttribute('src', `/images/process-${slug}.webp`);
   });
 
-  it('goes back and forth from the keyboard', async () => {
+  it('works from the keyboard, with one tab stop per group', async () => {
     const user = userEvent.setup();
-    renderWithRouter(<Testimonials />);
-    const first = author();
-    button('Next testimonial').focus();
-    await user.keyboard('{Enter}');
-    expect(author()).not.toBe(first);
-    button('Previous testimonial').focus();
-    await user.keyboard(' ');
-    expect(author()).toBe(first);
+    renderWithRouter(<Process />);
+    await user.tab();
+    expect(option('Medicaid')).toHaveFocus();
+    for (const [key, name] of [
+      ['ArrowRight', 'Commercial Insurance'],
+      ['ArrowRight', 'Medicaid'],
+      ['ArrowLeft', 'Commercial Insurance'],
+      ['ArrowUp', 'Medicaid'],
+      ['ArrowDown', 'Commercial Insurance'],
+      ['ArrowDown', 'Medicaid'],
+      ['End', 'Commercial Insurance'],
+      ['Home', 'Medicaid'],
+      ['a', 'Medicaid'],
+    ]) {
+      await user.keyboard(`{${key}}`);
+      expect(option(name)).toHaveFocus();
+      expect(option(name)).toBeChecked();
+    }
+    await user.tab();
+    expect(option('English')).toHaveFocus();
   });
 });
 

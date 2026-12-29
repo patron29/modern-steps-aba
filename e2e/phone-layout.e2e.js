@@ -2,9 +2,8 @@ import { test, expect } from '@playwright/test';
 import { PAGE_HEAD } from '../src/data/pageHead.js';
 
 // Every page, at phone width, must fit the screen: no sideways scrolling and
-// no white strip down the right edge. Sections animate in as they scroll into
-// view, and some start shifted sideways, so the page is scrolled top to bottom
-// and measured at each step, not only at load.
+// no white strip down the right edge. Images load as they scroll into view, so
+// the page is scrolled top to bottom and measured at each step, not only at load.
 
 async function overflow(page) {
   return page.evaluate(() => {
@@ -81,4 +80,24 @@ test('the phone menu opens and fits the screen', async ({ page }) => {
   await page.getByRole('button', { name: 'Toggle menu' }).click();
   await expect(page.locator('#mobile-menu')).toBeVisible();
   expect(await overflow(page)).toBeNull();
+});
+
+test('the insurance and language picker swaps the steps and fits the screen', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const shown = page.locator('#process figure:visible');
+  await expect(shown).toHaveCount(1);
+  await page.getByRole('radio', { name: 'Commercial Insurance' }).click();
+  await page.getByRole('radio', { name: 'Español' }).click();
+  await expect(shown).toHaveCount(1);
+  await expect(shown.locator('img')).toHaveAttribute('src', '/images/process-commercial-spanish.webp');
+  expect(await overflow(page)).toBeNull();
+});
+
+test('a closed answer is hidden and an opened one is shown', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const answer = page.locator('#faq-panel-1');
+  await expect(answer).toBeHidden();
+  await page.locator('#faq-question-1').click();
+  await expect(answer).toBeVisible();
+  await expect(page.locator('#faq-panel-0')).toBeHidden();
 });

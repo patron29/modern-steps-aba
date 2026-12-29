@@ -5,6 +5,7 @@ export default function FunctionalBehaviorAssessment() {
     <ServiceLayout
       path="/services/functional-behavior-assessment"
       heading="Functional Behavior Assessment (FBA)"
+      photo={{ src: '/images/service-2.jpg', alt: 'Adult reading a book aloud to a group of children', width: 600, height: 700 }}
       intro={[
         'A Functional Behavior Assessment (FBA) is the process of understanding why a child engages in challenging behavior. Every behavior serves a purpose - an FBA identifies that purpose, so the response addresses the cause instead of just the symptom.',
         'At Modern Steps ABA, an FBA conducted by a BCBA is the foundation of every treatment plan we write.',

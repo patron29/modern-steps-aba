@@ -1,134 +1,96 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { FaHeart, FaUsers, FaChartLine, FaHandHoldingHeart } from 'react-icons/fa';
-
 const values = [
   {
-    icon: FaHeart,
     title: 'Compassionate Care',
     description: 'We treat every individual with dignity, respect, and care.',
   },
   {
-    icon: FaUsers,
     title: 'Family-Centered',
     description: 'We work with families toward progress that lasts.',
   },
   {
-    icon: FaChartLine,
     title: 'Evidence-Based',
     description: 'Our methods are grounded in proven scientific research and data.',
   },
   {
-    icon: FaHandHoldingHeart,
     title: 'Individualized',
     description: 'Each treatment plan is written around one person\'s needs and goals.',
   },
 ];
 
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section id="about" className="section-padding overflow-x-clip" ref={ref}>
-      <div className="container-custom mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Image Grid */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="grid grid-cols-2 gap-4"
-          >
-            <div className="space-y-4">
-              <img
-                src="/images/about-1.jpg"
-                alt="Child playing and learning"
-                className="rounded-2xl shadow-lg w-full h-48 object-cover"
-                loading="lazy"
-                width="600"
-                height="400"
-              />
-              <img
-                src="/images/about-2.jpg"
-                alt="Parent and child learning together"
-                className="rounded-2xl shadow-lg w-full h-64 object-cover"
-                loading="lazy"
-                width="600"
-                height="500"
-              />
-            </div>
-            <div className="space-y-4 pt-8">
-              <img
-                src="/images/about-3.jpg"
-                alt="Child drawing and creating art"
-                className="rounded-2xl shadow-lg w-full h-64 object-cover"
-                loading="lazy"
-                width="600"
-                height="500"
-              />
-              <div className="bg-gradient-to-br from-primary to-accent rounded-2xl p-6 text-white">
-                <div className="text-4xl font-bold mb-2">10+</div>
-                <div className="text-white/80">Years of Combined Experience</div>
-              </div>
-            </div>
-          </motion.div>
+    <section id="about" className="container-custom pb-16 md:pb-24">
+      <div className="grid gap-10 border-t border-line pt-14 md:pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+        <div className="self-start lg:sticky lg:top-28">
+          <h2>Helping Individuals with Autism Build Skills at Home</h2>
+          <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4">
+            <img
+              src="/images/about-3.jpg"
+              alt="Parent carrying one child on their shoulders and holding another"
+              className="col-span-2 aspect-[3/2] w-full object-cover object-[50%_20%]"
+              loading="lazy"
+              width="600"
+              height="500"
+            />
+            <img
+              src="/images/about-1.jpg"
+              alt="Child drawing and creating art"
+              className="aspect-square w-full object-cover"
+              loading="lazy"
+              width="600"
+              height="400"
+            />
+            <img
+              src="/images/about-2.jpg"
+              alt="Parent and child learning together"
+              className="aspect-square w-full object-cover"
+              loading="lazy"
+              width="600"
+              height="500"
+            />
+          </div>
+        </div>
 
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-              About Modern Steps ABA
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-6">
-              Helping Individuals with Autism
-              <span className="text-primary"> Build Skills at Home</span>
-            </h2>
-            <p className="text-slate-600 text-lg mb-6">
+        <div>
+          <div className="lead space-y-5">
+            <p>
               Modern Steps ABA provides evidence-based Applied Behavior Analysis (ABA) therapy.
               Our experienced Board Certified Behavior Analysts (BCBAs) and Registered Behavior
-              Technicians (RBTs) work together on a treatment plan for each individual's needs.
+              Technicians (RBTs) work together on a treatment plan for each individual&apos;s needs.
             </p>
-            <p className="text-slate-600 text-lg mb-8">
+            <p>
               We involve caregivers in every step of therapy so progress lasts. Working in the
-              home, a client's natural environment, helps skills carry over to other settings.
+              home, a client&apos;s natural environment, helps skills carry over to other settings.
             </p>
+          </div>
 
-            {/* Founder Story */}
-            <p className="text-slate-600 text-lg mb-6">
-              Jasmeet has spent over 12 years in ABA — starting as a behavior technician, then as a supervisor, and now as a Board Certified Behavior Analyst. In 2024, she turned that experience into Modern Steps ABA: the company she'd always wanted to build, one that holds itself to ethical, high-quality ABA and takes real care of the people providing it.
+          <div className="mt-10 grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10">
+            <p className="sm:w-32">
+              <span className="block font-heading text-6xl font-semibold leading-none text-primary">10+</span>
+              <span className="mt-2 block text-base leading-snug text-muted">Years of Combined Experience</span>
             </p>
-            <p className="text-slate-600 text-lg mb-6">
-              Mohmeet's background is in sports medicine, public health, and business, which showed him firsthand how the right care changes a family's daily life. Together, they started Modern Steps to bring in-home ABA therapy to families across Virginia.
-            </p>
-            <p className="text-slate-600 text-lg mb-8">
-              That's still what the company runs on: the daily impact on children's lives. Every plan, every session, every hire comes back to that.
-            </p>
-
-            {/* Values Grid */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              {values.map((value, index) => (
-                <motion.div
-                  key={value.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                  className="flex items-start gap-3"
-                >
-                  <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
-                    <value.icon className="text-white text-sm" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm mb-1">{value.title}</h3>
-                    <p className="text-slate-600 text-xs">{value.description}</p>
-                  </div>
-                </motion.div>
-              ))}
+            {/* Founder story */}
+            <div className="space-y-5 text-muted">
+              <p>
+                Jasmeet has spent over 12 years in ABA, starting as a behavior technician, then as a supervisor, and now as a Board Certified Behavior Analyst. In 2024, she turned that experience into Modern Steps ABA: the company she&apos;d always wanted to build, one that holds itself to ethical, high-quality ABA and takes real care of the people providing it.
+              </p>
+              <p>
+                Mohmeet&apos;s background is in sports medicine, public health, and business, which showed him firsthand how the right care changes a family&apos;s daily life. Together, they started Modern Steps to bring in-home ABA therapy to families across Virginia.
+              </p>
+              <p>
+                That&apos;s still what the company runs on: the daily impact on children&apos;s lives. Every plan, every session, every hire comes back to that.
+              </p>
             </div>
-          </motion.div>
+          </div>
+
+          <div className="mt-12 grid gap-x-10 gap-y-7 border-t border-line pt-8 sm:grid-cols-2">
+            {values.map((value) => (
+              <div key={value.title}>
+                <h3>{value.title}</h3>
+                <p className="mt-1 text-muted">{value.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

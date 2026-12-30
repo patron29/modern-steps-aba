@@ -1,5 +1,4 @@
 const facts = [
-  'Board Certified Behavior Analysts',
   'Insurance Accepted',
   'In-Home Services',
   'Primarily Ages 2-16',

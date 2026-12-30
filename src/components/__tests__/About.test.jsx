@@ -14,6 +14,12 @@ describe('About', () => {
     expect(screen.getByText(/Build Skills at Home/i)).toBeInTheDocument();
   });
 
+  it('gives at least the years its own founder story states', () => {
+    renderWithRouter(<About />);
+    expect(screen.getByText('12+')).toBeInTheDocument();
+    expect(screen.getByText(/over 12 years in ABA/)).toBeInTheDocument();
+  });
+
   it('leaves the selling points to TrustBar', () => {
     renderWithRouter(<About />);
     expect(screen.queryByText('Compassionate Care')).not.toBeInTheDocument();

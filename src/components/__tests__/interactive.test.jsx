@@ -139,13 +139,17 @@ describe('VirginiaMap', () => {
     expect(names()).toEqual([]);
   });
 
-  it('gives every place its own label', () => {
+  it('gives every place its own label, in front of every dot', () => {
     renderWithRouter(<VirginiaMap />);
     const labels = pins().map((pin) => {
       fireEvent.mouseEnter(pin);
-      const label = pin.querySelector('text').textContent;
+      const label = document.querySelector('svg text');
+      // SVG paints in document order: the label's group has to come last.
+      expect(label.parentElement).toBe(document.querySelector('svg').lastElementChild);
+      expect(label.parentElement).toHaveAttribute('pointer-events', 'none');
+      const name = label.textContent;
       fireEvent.mouseLeave(pin);
-      return label;
+      return name;
     });
     expect(new Set(labels).size).toBe(133);
   });

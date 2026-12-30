@@ -40,7 +40,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="section-padding bg-tan">
+    <section id="services" className="section-padding bg-mint">
       <div className="container-custom">
         <h2>Our Services - Right at Home</h2>
         <p className="lead mt-4">Personalized ABA therapy, delivered in your home.</p>

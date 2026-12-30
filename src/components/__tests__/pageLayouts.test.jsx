@@ -101,3 +101,29 @@ describe('layout extras', () => {
     );
   });
 });
+
+describe('the look of the pages', () => {
+  const cityPaths = Object.keys(PAGE_HEAD).filter((path) => /^\/aba-therapy-.*(-va|virginia)$/.test(path));
+  const photoOf = (path) => {
+    const { container, unmount } = render(<CityLayout path={path} heading="Town" />, { wrapper: MemoryRouter });
+    const src = container.querySelector('header img').getAttribute('src');
+    unmount();
+    return src;
+  };
+
+  it('opens the city pages with several photos, none of them the homepage train', () => {
+    const used = cityPaths.map(photoOf);
+    expect(cityPaths.length).toBeGreaterThan(10);
+    expect(new Set(used).size).toBe(3);
+    used.forEach((src) => expect(src).not.toContain('train'));
+  });
+
+  it('uses no cream or tan', () => {
+    const sources = import.meta.glob('/src/**/*.{jsx,css}', { query: '?raw', import: 'default', eager: true });
+    const offenders = Object.entries(sources)
+      .filter(([file, text]) => !file.includes('__tests__') && /(bg|text|border|color)-(cream|tan)\b/.test(text))
+      .map(([file]) => file);
+    expect(Object.keys(sources).length).toBeGreaterThan(20);
+    expect(offenders).toEqual([]);
+  });
+});

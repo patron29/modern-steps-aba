@@ -27,10 +27,10 @@ describe('Process', () => {
 
   it('renders step numbers', () => {
     renderWithRouter(<Process />);
-    expect(screen.getByText('01')).toBeInTheDocument();
-    expect(screen.getByText('02')).toBeInTheDocument();
-    expect(screen.getByText('03')).toBeInTheDocument();
-    expect(screen.getByText('04')).toBeInTheDocument();
+    expect(screen.getByText('1', { selector: 'span.text-4xl' })).toBeInTheDocument();
+    expect(screen.getByText('2', { selector: 'span.text-4xl' })).toBeInTheDocument();
+    expect(screen.getByText('3', { selector: 'span.text-4xl' })).toBeInTheDocument();
+    expect(screen.getByText('4', { selector: 'span.text-4xl' })).toBeInTheDocument();
   });
 
   it('renders Calendly CTA link', () => {

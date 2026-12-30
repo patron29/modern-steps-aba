@@ -1,5 +1,5 @@
 /* Hallmark · shape: Feature Stack · genre: editorial · theme: brand · redesign: full
- * paper: cream #f8f4ea · accent: green #0d4f3d · display: Gabarito · body: Figtree · hero: Stage · nav: edge-aligned · footer: index · signature: the staircase, cut into the photos and built by the four steps
+ * paper: white and mint #e4efe0 · accent: green #0d4f3d · display: Gabarito · body: Figtree · hero: Stage · nav: edge-aligned · footer: index · signature: the staircase, cut into the photos and built by the four steps
  * axes: warm/rounded-sans/green · contrast: pass · fold: pass · v2.0.0 */
 @import "tailwindcss";
 
@@ -10,9 +10,7 @@
   --color-secondary: #97c693;
   --color-secondary-light: #c5dfc1;
   --color-mint: #e4efe0;
-  --color-cream: #f8f4ea;
-  --color-tan: #ecdbc9;
-  --color-line: #d9cebd;
+  --color-line: #c9d8c5;
   --color-ink: #22332b;
   --color-muted: #48584f;
   --color-star: #a86a12;

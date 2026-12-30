@@ -8,7 +8,7 @@ const facts = [
 
 export default function Hero() {
   return (
-    <section id="home" className="bg-cream pt-18 lg:pt-20">
+    <section id="home" className="bg-mint pt-18 lg:pt-20">
       <div className="container-custom grid items-center gap-10 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h1>

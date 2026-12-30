@@ -13,12 +13,28 @@ const serviceLinks = [
   { name: 'Caregiver Training & Support', href: '/services/caregiver-training' },
 ];
 
-const photo = {
-  src: '/images/hero-train-wide.webp',
-  alt: 'An adult and a young girl playing with a wooden toy train on the floor',
-  width: 1180,
-  height: 885,
-};
+// The city pages take turns with these, so neighbouring towns do not all open
+// with one picture. The toy train photo belongs to the homepage.
+const photos = [
+  {
+    src: '/images/about-3.jpg',
+    alt: 'Parent carrying one child on their shoulders and holding another',
+    width: 600,
+    height: 500,
+  },
+  {
+    src: '/images/about-2.jpg',
+    alt: 'Parent and child learning together',
+    width: 600,
+    height: 500,
+  },
+  {
+    src: '/images/service-1.jpg',
+    alt: 'An adult and a child planting together in a garden box',
+    width: 600,
+    height: 700,
+  },
+];
 
 export default function CityLayout({ path, heading, intro = [], areas = [], sections = [], faqs, nearby }) {
   usePageHead(path);
@@ -28,7 +44,7 @@ export default function CityLayout({ path, heading, intro = [], areas = [], sect
 
   return (
     <div className="pt-18 lg:pt-20">
-      <PageHeader heading={heading} photo={photo}>
+      <PageHeader heading={heading} photo={photos[path.length % photos.length]}>
         {intro.map((p, i) => (
           <p key={i}>{p}</p>
         ))}

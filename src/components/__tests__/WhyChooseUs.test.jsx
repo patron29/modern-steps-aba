@@ -17,14 +17,9 @@ describe('WhyChooseUs', () => {
     expect(heading.textContent).toContain('Difference');
   });
 
-  it('renders all six features', () => {
+  it('leaves the selling points to TrustBar', () => {
     renderWithRouter(<WhyChooseUs />);
-    expect(screen.getByText('Experienced BCBAs')).toBeInTheDocument();
-    expect(screen.getByText('Personalized Plans')).toBeInTheDocument();
-    expect(screen.getByText('Flexible Scheduling')).toBeInTheDocument();
-    expect(screen.getByText('In-Home Convenience')).toBeInTheDocument();
-    expect(screen.getByText('Family Involvement')).toBeInTheDocument();
-    expect(screen.getByText('Data-Driven Results')).toBeInTheDocument();
+    expect(screen.queryAllByRole('heading', { level: 3 })).toEqual([]);
   });
 
   it('does not offer clinic-based as a service option', () => {

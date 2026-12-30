@@ -1,22 +1,3 @@
-const values = [
-  {
-    title: 'Compassionate Care',
-    description: 'We treat every individual with dignity, respect, and care.',
-  },
-  {
-    title: 'Family-Centered',
-    description: 'We work with families toward progress that lasts.',
-  },
-  {
-    title: 'Evidence-Based',
-    description: 'Our methods are grounded in proven scientific research and data.',
-  },
-  {
-    title: 'Individualized',
-    description: 'Each treatment plan is written around one person\'s needs and goals.',
-  },
-];
-
 export default function About() {
   return (
     <section id="about" className="container-custom pb-16 md:pb-24">
@@ -81,15 +62,6 @@ export default function About() {
                 That&apos;s still what the company runs on: the daily impact on children&apos;s lives. Every plan, every session, every hire comes back to that.
               </p>
             </div>
-          </div>
-
-          <div className="mt-12 grid gap-x-10 gap-y-7 border-t border-line pt-8 sm:grid-cols-2">
-            {values.map((value) => (
-              <div key={value.title}>
-                <h3>{value.title}</h3>
-                <p className="mt-1 text-muted">{value.description}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

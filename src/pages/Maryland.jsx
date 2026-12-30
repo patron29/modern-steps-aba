@@ -118,7 +118,7 @@ export default function Maryland() {
         </section>
       </div>
 
-      <section className="bg-tan py-14 md:py-20">
+      <section className="bg-mint py-14 md:py-20">
         <div className="container-custom">
           <h2>Join the Maryland Interest List</h2>
           <p className="lead mt-4 max-w-2xl">

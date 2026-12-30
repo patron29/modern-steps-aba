@@ -47,7 +47,7 @@ export default function About() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10">
             <p className="sm:w-32">
-              <span className="block font-heading text-6xl font-semibold leading-none text-primary">10+</span>
+              <span className="block font-heading text-6xl font-semibold leading-none text-primary">12+</span>
               <span className="mt-2 block text-base leading-snug text-muted">Years of Combined Experience</span>
             </p>
             {/* Founder story */}

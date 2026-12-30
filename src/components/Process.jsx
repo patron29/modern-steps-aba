@@ -3,39 +3,27 @@ import { EMAIL_HREF } from '../config/site.js';
 import BookLink from './BookLink';
 import SegmentedControl from './SegmentedControl';
 
-const steps = [
+const firstStep = {
+  title: 'Free Consultation',
+  description:
+    'Call us or book a free consultation through our scheduling link. We\'ll discuss your needs, answer questions, and explain our services.',
+};
+const nextSteps = [
   {
-    number: '1',
-    title: 'Free Consultation',
-    description:
-      'Call us or book a free consultation through our scheduling link. We\'ll discuss your needs, answer questions, and explain our services.',
-  },
-  {
-    number: '2',
     title: 'Comprehensive Assessment',
     description:
       'Our BCBAs conduct a thorough evaluation to understand strengths and challenges and set a baseline for progress.',
   },
   {
-    number: '3',
     title: 'Personalized Treatment Plan',
     description:
       'We write a therapy plan with specific, measurable goals for the individual\'s needs.',
   },
   {
-    number: '4',
     title: 'Begin Therapy',
     description:
       'Therapy sessions begin. We monitor progress, give you regular updates, and adjust the plan as needed.',
   },
-];
-
-// Each step stands higher than the one before it.
-const stairs = [
-  'bg-mint lg:min-h-64',
-  'bg-secondary-light lg:min-h-76',
-  'bg-secondary lg:min-h-88',
-  'bg-primary text-white lg:min-h-100',
 ];
 
 const plans = [
@@ -181,15 +169,18 @@ export default function Process() {
           as quickly as possible.
         </p>
 
-        <ol className="mt-10 grid items-end sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <li
-              key={step.number}
-              className={`p-6 sm:h-full lg:h-auto lg:p-7 ${stairs[index]}`}
-            >
-              <span className="block font-heading text-4xl font-semibold leading-none">{step.number}</span>
-              <h3 className="mt-5 mb-2">{step.title}</h3>
-              <p className="text-base leading-relaxed">{step.description}</p>
+        {/* The call comes first and is what a parent does here, so it leads. The
+            rest follows as text, in order and without numbers. */}
+        <ol className="mt-10 grid gap-x-16 lg:mt-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-rows-[auto_auto_auto] xl:gap-x-24">
+          <li className="mb-10 flex flex-col items-start justify-center bg-primary p-7 text-white sm:p-10 lg:row-span-3 lg:mb-0 lg:p-14">
+            <h3 className="mb-5 text-4xl leading-none md:text-5xl">{firstStep.title}</h3>
+            <p className="text-lg leading-relaxed md:text-xl">{firstStep.description}</p>
+            <BookLink className="btn-light mt-8" />
+          </li>
+          {nextSteps.map((step) => (
+            <li key={step.title} className="mb-8 last:mb-0 lg:mb-10">
+              <h3 className="mb-1.5 text-2xl text-primary">{step.title}</h3>
+              <p className="text-lg">{step.description}</p>
             </li>
           ))}
         </ol>

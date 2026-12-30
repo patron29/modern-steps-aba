@@ -148,7 +148,7 @@ There is no server at runtime; Vercel serves the static output.
 - Tests live next to what they test: `src/__tests__/`,
   `src/components/__tests__/`, `src/pages/__tests__/`,
   `src/utils/__tests__/`. 35 test files,
-  560 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
+  559 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
   leaves code untested fails CI. `src/__tests__/siteRoutes.test.jsx` renders every
   route and checks that every internal link leads to a real page or homepage
   section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,
@@ -182,7 +182,7 @@ There is no server at runtime; Vercel serves the static output.
 
 - **No contact form, by design (for now).** There are zero `<form>`
   elements in the codebase. The site's conversion path is call, email, or
-  the Calendly "Book a Consultation" link. `Process.jsx` step 1 says
+  the Calendly "Book a Consultation" link. The first step in `Process.jsx` says
   "Call us or book a free consultation through our scheduling link", and
   the FAQ "Ask a Question" button links to `#contact`. Do **not** add a
   form — whether to add one, and with what backend, is an open decision

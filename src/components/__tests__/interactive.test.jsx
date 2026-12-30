@@ -76,6 +76,8 @@ describe('Insurance and language picker', () => {
     const user = userEvent.setup();
     renderWithRouter(<Process />);
     await user.tab();
+    expect(screen.getAllByRole('link', { name: 'Book a Consultation' })[0]).toHaveFocus();
+    await user.tab();
     expect(option('Medicaid')).toHaveFocus();
     for (const [key, name] of [
       ['ArrowRight', 'Commercial Insurance'],

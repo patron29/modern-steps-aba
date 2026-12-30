@@ -84,8 +84,8 @@ export default function Maryland() {
                 intervention through teen and young-adult support.
               </li>
               <li>
-                <strong>BCBA-led care</strong>: individualized plans
-                designed and supervised by a Board Certified Behavior Analyst.
+                <strong>BCBA-owned</strong>: our founder, Jasmeet Kooner,
+                is a Board Certified Behavior Analyst.
               </li>
               <li>
                 <strong>Mon-Fri 8am-6pm</strong>: weekday sessions

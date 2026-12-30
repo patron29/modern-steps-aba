@@ -7,7 +7,7 @@ export default function Richmond() {
       path="/aba-therapy-richmond-va"
       heading="ABA Therapy in Richmond, VA"
       intro={[
-        'Richmond is one of Modern Steps ABA\'s main service hubs. We provide in-home ABA therapy across the Richmond metro - including Chesterfield County and Henrico County - bringing BCBA-led care directly to your home.',
+        'Richmond is one of Modern Steps ABA\'s main service hubs. We are a BCBA-owned provider of in-home ABA therapy across the Richmond metro, including Chesterfield County and Henrico County.',
         'In-home sessions fit around your family\'s life instead of adding another trip across town. We primarily serve ages 2-16 and serve clients up to age 21, and we are enrolling Richmond-area families now with no waitlist.',
       ]}
       areas={[

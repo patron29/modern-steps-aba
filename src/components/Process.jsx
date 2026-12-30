@@ -35,8 +35,8 @@ const languages = [
   { value: 'es', label: 'Español' },
 ];
 
-// The steps for each plan. The same steps as pictures are in
-// public/images/process-*.webp, which no page shows.
+// The steps in the process pictures as text, for screen readers and search
+// engines. It is not visible on the page. Keep in sync with the pictures.
 const sharedStart = [
   ['Intake phone call', 'we learn what you\'d like to address and gather background information (10 minutes)'],
   ['Send your documents', 'diagnostic reports and insurance cards'],
@@ -58,6 +58,7 @@ const journeys = [
     plan: 'medicaid',
     language: 'en',
     label: 'Medicaid',
+    alt: 'Medicaid process: your journey to starting ABA therapy',
     steps: [...sharedStart, ...sharedEnd],
   },
   {
@@ -65,6 +66,7 @@ const journeys = [
     plan: 'commercial',
     language: 'en',
     label: 'Commercial Insurance',
+    alt: 'Commercial Insurance process: your journey to starting ABA therapy',
     steps: [
       ...sharedStart,
       ['Pre-authorization submitted', 'for the assessment (72 hours)'],
@@ -94,6 +96,7 @@ const spanishJourneys = [
     plan: 'medicaid',
     language: 'es',
     label: 'Medicaid (Español)',
+    alt: 'Proceso de Medicaid: tu camino para comenzar la terapia ABA',
     steps: [...sharedStartEs, ...sharedEndEs],
   },
   {
@@ -101,6 +104,7 @@ const spanishJourneys = [
     plan: 'commercial',
     language: 'es',
     label: 'Seguro comercial (Español)',
+    alt: 'Proceso de seguro comercial: tu camino para comenzar la terapia ABA',
     steps: [
       ...sharedStartEs,
       ['Preautorización enviada', 'para la evaluación (72 horas)'],
@@ -110,27 +114,34 @@ const spanishJourneys = [
 ];
 
 function Journey({ journey, hidden }) {
+  const spanish = journey.language === 'es';
+  const file = `/images/process-${journey.slug}`;
   return (
-    <div
+    <figure
       hidden={hidden}
-      lang={journey.language === 'es' ? 'es' : undefined}
-      className="journey max-w-3xl"
+      lang={spanish ? 'es' : undefined}
+      className="journey relative max-w-xl"
     >
-      <h3 className="text-2xl">{journey.label}</h3>
-      <ol className="mt-4">
-        {journey.steps.map(([title, detail], index) => (
-          <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-line py-3">
-            <span className="font-heading font-semibold text-primary" aria-hidden="true">
-              {index + 1}
-            </span>
-            <span>
-              <span className="font-semibold">{title}</span>
-              {detail ? `: ${detail}` : null}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
+      <img
+        src={`${file}.webp`}
+        srcSet={spanish ? `${file}.webp 1152w` : `${file}-576.webp 576w, ${file}.webp 1152w`}
+        sizes="(min-width: 640px) 576px, calc(100vw - 2.5rem)"
+        width="1152"
+        height="2048"
+        alt={journey.alt}
+        className="h-auto w-full"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption className="sr-only">
+        <h3>{journey.label}</h3>
+        <ol>
+          {journey.steps.map(([title, detail]) => (
+            <li key={title}>{detail ? `${title}: ${detail}` : title}</li>
+          ))}
+        </ol>
+      </figcaption>
+    </figure>
   );
 }
 

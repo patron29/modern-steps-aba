@@ -1,7 +1,7 @@
 const items = [
   {
-    title: 'BCBA-Led Care',
-    text: 'Every plan is designed and supervised by a Board Certified Behavior Analyst.',
+    title: 'BCBA-Owned',
+    text: 'Our founder, Jasmeet Kooner, is a Board Certified Behavior Analyst.',
   },
   {
     title: 'Free Insurance Verification',

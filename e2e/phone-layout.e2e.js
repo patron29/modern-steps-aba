@@ -84,12 +84,15 @@ test('the phone menu opens and fits the screen', async ({ page }) => {
 
 test('the insurance and language picker swaps the steps and fits the screen', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  const shown = page.locator('#process figure:visible');
+  const shown = page.locator('#process .journey:visible');
   await expect(shown).toHaveCount(1);
   await page.getByRole('radio', { name: 'Commercial Insurance' }).click();
   await page.getByRole('radio', { name: 'Español' }).click();
   await expect(shown).toHaveCount(1);
-  await expect(shown.locator('img')).toHaveAttribute('src', '/images/process-commercial-spanish.webp');
+  await expect(shown.locator('h3')).toHaveText('Seguro comercial (Español)');
+  expect(await overflow(page)).toBeNull();
+  // The narrowest phones still in use.
+  await page.setViewportSize({ width: 320, height: 640 });
   expect(await overflow(page)).toBeNull();
 });
 

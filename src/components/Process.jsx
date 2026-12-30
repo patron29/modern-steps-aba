@@ -35,8 +35,8 @@ const languages = [
   { value: 'es', label: 'Español' },
 ];
 
-// Text of the two process infographics, so screen readers and search
-// engines get the same steps the pictures show. Keep in sync with the images.
+// The steps for each plan. The same steps as pictures are in
+// public/images/process-*.webp, which no page shows.
 const sharedStart = [
   ['Intake phone call', 'we learn what you\'d like to address and gather background information (10 minutes)'],
   ['Send your documents', 'diagnostic reports and insurance cards'],
@@ -73,8 +73,6 @@ const journeys = [
   },
 ];
 
-// Text of the two Spanish process infographics, so screen readers and search
-// engines get the same steps the pictures show. Keep in sync with the images.
 const sharedStartEs = [
   ['Llamada telefónica inicial', 'conocemos lo que deseas abordar y recopilamos información de antecedentes (10 minutos)'],
   ['Envía tus documentos', 'informes de diagnóstico y tarjetas del seguro'],
@@ -96,15 +94,13 @@ const spanishJourneys = [
     plan: 'medicaid',
     language: 'es',
     label: 'Medicaid (Español)',
-    alt: 'Proceso de Medicaid: tu camino para comenzar la terapia ABA',
     steps: [...sharedStartEs, ...sharedEndEs],
   },
   {
     slug: 'commercial-spanish',
     plan: 'commercial',
     language: 'es',
-    label: 'Commercial Insurance (Español)',
-    alt: 'Proceso de seguro comercial: tu camino para comenzar la terapia ABA',
+    label: 'Seguro comercial (Español)',
     steps: [
       ...sharedStartEs,
       ['Preautorización enviada', 'para la evaluación (72 horas)'],
@@ -114,45 +110,27 @@ const spanishJourneys = [
 ];
 
 function Journey({ journey, hidden }) {
-  const spanish = journey.language === 'es';
-  const file = `/images/process-${journey.slug}`;
   return (
-    <figure
+    <div
       hidden={hidden}
-      lang={spanish ? 'es' : undefined}
-      className="journey grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20"
+      lang={journey.language === 'es' ? 'es' : undefined}
+      className="journey max-w-3xl"
     >
-      <figcaption>
-        <h3 className="text-2xl">{journey.label}</h3>
-        <ol className="mt-4">
-          {journey.steps.map(([title, detail], index) => (
-            <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-line py-3">
-              <span className="font-heading font-semibold text-primary" aria-hidden="true">
-                {index + 1}
-              </span>
-              <span>
-                <span className="font-semibold">{title}</span>
-                {detail ? `: ${detail}` : null}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </figcaption>
-      <img
-        src={`${file}.webp`}
-        srcSet={spanish ? `${file}.webp 1152w` : `${file}-576.webp 576w, ${file}.webp 1152w`}
-        sizes="(min-width: 640px) 400px, calc(100vw - 2.5rem)"
-        width="1152"
-        height="2048"
-        alt={
-          journey.alt ??
-          `${journey.label} process: your journey to starting ABA therapy, in ${journey.steps.length} steps`
-        }
-        className="h-auto w-full max-w-100"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
+      <h3 className="text-2xl">{journey.label}</h3>
+      <ol className="mt-4">
+        {journey.steps.map(([title, detail], index) => (
+          <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-line py-3">
+            <span className="font-heading font-semibold text-primary" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>
+              <span className="font-semibold">{title}</span>
+              {detail ? `: ${detail}` : null}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

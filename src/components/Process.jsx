@@ -150,7 +150,8 @@ export default function Process() {
   const [language, setLanguage] = useState('en');
 
   return (
-    <section id="process" className="section-padding">
+    // The team section below is white too, so its top space is enough on wide screens.
+    <section id="process" className="section-padding md:pb-0">
       <div className="container-custom">
         <h2>Getting Started is Easy</h2>
         <p className="lead mt-4 max-w-2xl text-muted">

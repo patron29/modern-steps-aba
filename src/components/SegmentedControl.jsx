@@ -38,7 +38,7 @@ export default function SegmentedControl({ options, value, onValueChange, label 
             aria-checked={checked}
             tabIndex={checked ? 0 : -1}
             onClick={() => onValueChange(option.value)}
-            className={`min-h-11 cursor-pointer rounded-full px-4 font-semibold whitespace-nowrap transition-colors duration-150 sm:px-5 ${
+            className={`min-h-11 cursor-pointer rounded-full px-4 font-semibold whitespace-nowrap transition-colors duration-150 max-[359px]:px-2.5 max-[359px]:text-sm sm:px-5 ${
               checked ? 'bg-primary text-white' : 'text-muted hover:text-primary'
             }`}
           >

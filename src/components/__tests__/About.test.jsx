@@ -14,12 +14,10 @@ describe('About', () => {
     expect(screen.getByText(/Build Skills at Home/i)).toBeInTheDocument();
   });
 
-  it('renders all four core values', () => {
+  it('leaves the selling points to TrustBar', () => {
     renderWithRouter(<About />);
-    expect(screen.getByText('Compassionate Care')).toBeInTheDocument();
-    expect(screen.getByText('Family-Centered')).toBeInTheDocument();
-    expect(screen.getByText('Evidence-Based')).toBeInTheDocument();
-    expect(screen.getByText('Individualized')).toBeInTheDocument();
+    expect(screen.queryByText('Compassionate Care')).not.toBeInTheDocument();
+    expect(screen.queryByText('Individualized')).not.toBeInTheDocument();
   });
 
   it('renders all about images with alt text', () => {

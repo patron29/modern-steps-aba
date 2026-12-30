@@ -3,7 +3,7 @@ import BookLink from './BookLink';
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-tan">
+    <section id="contact" className="bg-mint">
       <div className="container-custom grid gap-10 py-16 md:py-20 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2>Get a Free Consultation</h2>

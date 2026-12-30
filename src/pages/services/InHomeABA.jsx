@@ -6,7 +6,7 @@ export default function InHomeABA() {
     <ServiceLayout
       path="/services/in-home-aba-therapy"
       heading="In-Home ABA Therapy in Virginia"
-      photo={{ src: '/images/hero-train-wide.webp', alt: 'An adult and a young girl playing with a wooden toy train on the floor', width: 1180, height: 885 }}
+      photo={{ src: '/images/about-2.jpg', alt: 'Parent and child learning together', width: 600, height: 500 }}
       intro={[
         'Modern Steps ABA brings evidence-based ABA therapy to your home, where your child learns and uses new skills every day. A Board Certified Behavior Analyst (BCBA) designs an individualized plan for your child, and a trained behavior technician delivers one-on-one sessions in your home.',
         'We primarily serve ages 2-16 and serve clients up to age 21, with families across Virginia. There is no waitlist - reach out and we can get started.',

@@ -124,7 +124,7 @@ There is no server at runtime; Vercel serves the static output.
 
 - ES modules, JSX, Tailwind 4 utility classes. Brand colors come from the
   `@theme` tokens in `src/index.css` (`primary`, `primary-dark`,
-  `secondary`, `secondary-light`, `mint`, `cream`, `tan`, `line`, `ink`,
+  `secondary`, `secondary-light`, `mint`, `line`, `ink`,
   `muted`, `star`); use the tokens, do not hardcode hex values in components.
 - City and service pages are data-driven: page components pass props into
   `CityLayout` / `ServiceLayout`. The layouts default missing array props
@@ -148,7 +148,7 @@ There is no server at runtime; Vercel serves the static output.
 - Tests live next to what they test: `src/__tests__/`,
   `src/components/__tests__/`, `src/pages/__tests__/`,
   `src/utils/__tests__/`. 35 test files,
-  557 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
+  559 tests (Dec 2026). Coverage limits are in `vite.config.js`: a change that
   leaves code untested fails CI. `src/__tests__/siteRoutes.test.jsx` renders every
   route and checks that every internal link leads to a real page or homepage
   section; `src/__tests__/siteFiles.test.js` covers titles, `vercel.json`,

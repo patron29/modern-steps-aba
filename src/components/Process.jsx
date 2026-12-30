@@ -5,25 +5,25 @@ import SegmentedControl from './SegmentedControl';
 
 const steps = [
   {
-    number: '01',
+    number: '1',
     title: 'Free Consultation',
     description:
       'Call us or book a free consultation through our scheduling link. We\'ll discuss your needs, answer questions, and explain our services.',
   },
   {
-    number: '02',
+    number: '2',
     title: 'Comprehensive Assessment',
     description:
       'Our BCBAs conduct a thorough evaluation to understand strengths and challenges and set a baseline for progress.',
   },
   {
-    number: '03',
+    number: '3',
     title: 'Personalized Treatment Plan',
     description:
       'We write a therapy plan with specific, measurable goals for the individual\'s needs.',
   },
   {
-    number: '04',
+    number: '4',
     title: 'Begin Therapy',
     description:
       'Therapy sessions begin. We monitor progress, give you regular updates, and adjust the plan as needed.',
@@ -173,7 +173,7 @@ export default function Process() {
   const [language, setLanguage] = useState('en');
 
   return (
-    <section id="process" className="section-padding bg-cream">
+    <section id="process" className="section-padding">
       <div className="container-custom">
         <h2>Getting Started is Easy</h2>
         <p className="lead mt-4 max-w-2xl text-muted">

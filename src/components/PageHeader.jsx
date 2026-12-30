@@ -2,7 +2,7 @@
 // beside them where the page has one.
 export default function PageHeader({ heading, photo, children }) {
   return (
-    <header className="bg-cream">
+    <header className="bg-mint">
       <div
         className={`container-custom py-10 md:py-16 ${
           photo ? 'grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16' : ''

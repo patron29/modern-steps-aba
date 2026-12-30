@@ -74,7 +74,7 @@ export default function Testimonials() {
           {testimonials.map((review) => (
             <figure key={review.id} className="group first:lg:row-span-2">
               <Stars count={review.rating} label={`${review.rating} out of 5 stars`} />
-              <blockquote className="mt-3 text-xl leading-snug group-first:font-heading group-first:text-2xl md:group-first:text-[2.125rem]">
+              <blockquote className="mt-3 -indent-[0.45em] text-xl leading-snug group-first:font-heading group-first:text-2xl md:group-first:text-[2.125rem]">
                 &ldquo;{review.content}&rdquo;
               </blockquote>
               <figcaption className="mt-4">

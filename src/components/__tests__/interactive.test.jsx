@@ -54,22 +54,22 @@ describe('Insurance and language picker', () => {
     renderWithRouter(<Process />);
     expect(document.querySelectorAll('#process .journey')).toHaveLength(4);
     expect(shown()).toHaveLength(1);
-    expect(shown()[0].querySelector('h3')).toHaveTextContent(/^Medicaid$/);
+    expect(shown()[0].querySelector('img')).toHaveAttribute('src', '/images/process-medicaid.webp');
     expect(option('Medicaid')).toBeChecked();
     expect(option('English')).toBeChecked();
   });
 
   it.each([
-    ['Medicaid', 'Español', 'Medicaid (Español)'],
-    ['Commercial Insurance', 'English', 'Commercial Insurance'],
-    ['Commercial Insurance', 'Español', 'Seguro comercial (Español)'],
-  ])('shows the steps for %s in %s', async (plan, language, heading) => {
+    ['Medicaid', 'Español', 'medicaid-spanish'],
+    ['Commercial Insurance', 'English', 'commercial'],
+    ['Commercial Insurance', 'Español', 'commercial-spanish'],
+  ])('shows the steps for %s in %s', async (plan, language, slug) => {
     const user = userEvent.setup();
     renderWithRouter(<Process />);
     await user.click(option(plan));
     await user.click(option(language));
     expect(shown()).toHaveLength(1);
-    expect(shown()[0].querySelector('h3').textContent).toBe(heading);
+    expect(shown()[0].querySelector('img')).toHaveAttribute('src', `/images/process-${slug}.webp`);
   });
 
   it('works from the keyboard, with one tab stop per group', async () => {

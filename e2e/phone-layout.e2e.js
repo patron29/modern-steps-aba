@@ -89,7 +89,7 @@ test('the insurance and language picker swaps the steps and fits the screen', as
   await page.getByRole('radio', { name: 'Commercial Insurance' }).click();
   await page.getByRole('radio', { name: 'Español' }).click();
   await expect(shown).toHaveCount(1);
-  await expect(shown.locator('h3')).toHaveText('Seguro comercial (Español)');
+  await expect(shown.locator('img')).toHaveAttribute('src', '/images/process-commercial-spanish.webp');
   expect(await overflow(page)).toBeNull();
   // The narrowest phones still in use.
   await page.setViewportSize({ width: 320, height: 640 });

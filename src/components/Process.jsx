@@ -120,7 +120,7 @@ function Journey({ journey, hidden }) {
     <figure
       hidden={hidden}
       lang={spanish ? 'es' : undefined}
-      className="journey relative max-w-xl"
+      className="journey relative mx-auto max-w-xl"
     >
       <img
         src={`${file}.webp`}
@@ -175,7 +175,7 @@ export default function Process() {
         </ol>
 
         <div className="mt-14 md:mt-20">
-          <div className="needs-js mb-8 flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
+          <div className="needs-js mb-8 flex flex-col items-start gap-3 sm:flex-row sm:justify-center sm:gap-5">
             <SegmentedControl label="Insurance" options={plans} value={plan} onValueChange={setPlan} />
             <SegmentedControl label="Language" options={languages} value={language} onValueChange={setLanguage} />
           </div>

@@ -32,7 +32,7 @@ export const PAGE_HEAD = {
   '/services/in-home-aba-therapy': {
     title: 'In-Home ABA Therapy | Modern Steps ABA',
     description:
-      `In-home ABA therapy across Virginia from Modern Steps ABA. BCBA-led, evidence-based care at home, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy across Virginia from Modern Steps ABA, a BCBA-owned provider. Evidence-based care at home, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/services/early-intervention-aba': {
     title: 'Early Intervention ABA Therapy | Modern Steps ABA',
@@ -47,7 +47,7 @@ export const PAGE_HEAD = {
   '/services/natural-environment-teaching': {
     title: 'Natural Environment Teaching (NET) | Modern Steps ABA',
     description:
-      `Natural Environment Teaching (NET) builds skills through play and daily routines at home. BCBA-led ABA from Modern Steps ABA across Virginia. Call ${PHONE_DISPLAY}.`,
+      `Natural Environment Teaching (NET) builds skills through play and daily routines at home. From Modern Steps ABA, a BCBA-owned provider across Virginia. Call ${PHONE_DISPLAY}.`,
   },
   '/services/caregiver-training': {
     title: 'Caregiver Training for ABA Therapy | Modern Steps ABA',
@@ -57,87 +57,87 @@ export const PAGE_HEAD = {
   '/aba-therapy-woodbridge-va': {
     title: 'ABA Therapy in Woodbridge, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Woodbridge, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Woodbridge, VA and Prince William County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-richmond-va': {
     title: 'ABA Therapy in Richmond, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Richmond, VA, including Chesterfield and Henrico Counties. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Richmond, VA, including Chesterfield and Henrico Counties. BCBA-owned provider, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-manassas-va': {
     title: 'ABA Therapy in Manassas, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Manassas, VA and western Prince William County. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Manassas, VA and western Prince William County. BCBA-owned provider, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-alexandria-va': {
     title: 'ABA Therapy in Alexandria, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Alexandria, VA and nearby Fairfax County communities. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Alexandria, VA and nearby Fairfax County communities. BCBA-owned provider, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-fairfax-va': {
     title: 'ABA Therapy in Fairfax, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Fairfax, VA and Fairfax County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Fairfax, VA and Fairfax County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-fredericksburg-va': {
     title: 'ABA Therapy in Fredericksburg, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Fredericksburg, VA and Spotsylvania County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Fredericksburg, VA and Spotsylvania County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-stafford-va': {
     title: 'ABA Therapy in Stafford, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Stafford, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Stafford, VA and Stafford County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-dumfries-va': {
     title: 'ABA Therapy in Dumfries, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Dumfries, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Dumfries, VA and Prince William County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-garrisonville-va': {
     title: 'ABA Therapy in Garrisonville, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Garrisonville, VA and Stafford County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Garrisonville, VA and Stafford County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-montclair-va': {
     title: 'ABA Therapy in Montclair, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Montclair, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Montclair, VA and Prince William County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-arlington-va': {
     title: 'ABA Therapy in Arlington, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Arlington, VA and Arlington County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Arlington, VA and Arlington County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-springfield-va': {
     title: 'ABA Therapy in Springfield, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Springfield, VA and Fairfax County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Springfield, VA and Fairfax County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-dale-city-va': {
     title: 'ABA Therapy in Dale City, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Dale City, VA and Prince William County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Dale City, VA and Prince William County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-chesterfield-va': {
     title: 'ABA Therapy in Chesterfield, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Chesterfield, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Chesterfield, VA and Chesterfield County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-midlothian-va': {
     title: 'ABA Therapy in Midlothian, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Midlothian, VA and Chesterfield County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Midlothian, VA and Chesterfield County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-henrico-va': {
     title: 'ABA Therapy in Henrico, VA | Modern Steps ABA',
     description:
-      `In-home ABA therapy in Henrico, VA and Henrico County from Modern Steps ABA. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy in Henrico, VA and Henrico County from Modern Steps ABA. BCBA-owned, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-northern-virginia': {
     title: 'In-Home ABA Therapy in Northern Virginia | Modern Steps ABA',
     description:
-      `In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-led, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
+      `In-home ABA therapy across Northern Virginia, from Arlington and Alexandria to Woodbridge, Stafford, and Fredericksburg. BCBA-owned provider, no waitlist, primarily ages 2-16, serving up to 21. Call ${PHONE_DISPLAY}.`,
   },
   '/aba-therapy-maryland': {
     title: 'ABA Therapy in Maryland, Coming Soon | Modern Steps ABA',

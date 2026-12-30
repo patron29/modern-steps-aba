@@ -16,7 +16,7 @@ export default function Garrisonville() {
           heading: 'In-Home ABA Therapy in Garrisonville',
           body: 'Garrisonville is spread out, so in-home ABA suits it well. Instead of loading the car, sitting in traffic on Route 17 or I-95, and trying to fit a clinic visit into an already full afternoon, your child\'s therapy happens at home: in the living room, at the kitchen table, in the yard. Your BCBA builds the plan around the skills that matter most for your family: communication, daily routines, play, and independence.',
           bullets: [
-            'BCBA-led care: a Board Certified Behavior Analyst designs and supervises your child\'s plan',
+            'BCBA-owned: our founder, Jasmeet Kooner, is a Board Certified Behavior Analyst',
             'Therapy at home: sessions take place in your house, with no commute and no waiting room',
             'Skills that transfer: we practice routines in the rooms and moments where your child needs them',
             'Parent coaching included: you learn the same strategies your team uses, so progress keeps going between sessions',

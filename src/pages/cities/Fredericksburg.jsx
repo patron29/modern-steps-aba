@@ -7,7 +7,7 @@ export default function Fredericksburg() {
       path="/aba-therapy-fredericksburg-va"
       heading="ABA Therapy in Fredericksburg, VA"
       intro={[
-        'Modern Steps ABA provides in-home ABA therapy in Fredericksburg and Spotsylvania County. Families along the I-95 corridor between Richmond and Northern Virginia can get BCBA-led therapy at home - without a long drive to a clinic.',
+        'Modern Steps ABA is BCBA-owned and provides in-home ABA therapy in Fredericksburg and Spotsylvania County. Families along the I-95 corridor between Richmond and Northern Virginia can get therapy at home - without a long drive to a clinic.',
         'Every plan is designed and supervised by a Board Certified Behavior Analyst (BCBA), with one-on-one sessions delivered in your home. We primarily serve ages 2-16 and serve clients up to age 21, enrolling now with no waitlist.',
       ]}
       areas={[

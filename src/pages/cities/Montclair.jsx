@@ -16,7 +16,7 @@ export default function Montclair() {
           heading: 'In-Home ABA Therapy in Montclair',
           body: 'Your child’s BCBA builds a plan around the skills that matter most at home: communication, daily routines, play, and independence. Your RBT works on those skills with your child where they actually use them: at the kitchen table, in the backyard, and getting ready for school in the morning.',
           bullets: [
-            'BCBA-led care: a Board Certified Behavior Analyst designs and supervises your child’s plan',
+            'BCBA-owned: our founder, Jasmeet Kooner, is a Board Certified Behavior Analyst',
             'Regular sessions with an RBT, supervised and adjusted by your BCBA',
             'Skills that transfer: we practice routines in the rooms and moments where your child needs them',
             'Parent coaching included: you learn the same strategies your team uses, so progress keeps going between sessions',

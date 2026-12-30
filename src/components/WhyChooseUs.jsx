@@ -8,7 +8,7 @@ export default function WhyChooseUs() {
         <div>
           <h2>The Modern Steps Difference</h2>
           <p className="lead mt-4 max-w-2xl">
-            BCBA-led ABA therapy at home, with caregivers involved and progress tracked with data.
+            A BCBA-owned provider of ABA therapy at home, with caregivers involved and progress tracked with data.
           </p>
         </div>
         <div>

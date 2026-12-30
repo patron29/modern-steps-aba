@@ -167,35 +167,38 @@ export default function VirginiaMap() {
         {allLocations.map((loc) => (
           <g
             key={loc.name}
-            onMouseEnter={() => setHoveredLocation(loc.name)}
+            onMouseEnter={() => setHoveredLocation(loc)}
             onMouseLeave={() => setHoveredLocation(null)}
             style={{ cursor: 'pointer' }}
           >
-            <circle cx={loc.x} cy={loc.y} r={hoveredLocation === loc.name ? 5 : 2.75} className="fill-primary" />
+            <circle cx={loc.x} cy={loc.y} r={hoveredLocation === loc ? 5 : 2.75} className="fill-primary" />
             <circle cx={loc.x} cy={loc.y} r={8} fill="transparent" />
-            {hoveredLocation === loc.name && (
-              <g>
-                <rect
-                  x={loc.x - (loc.name.length * 3.2 + 8)}
-                  y={loc.y - 24}
-                  width={loc.name.length * 6.4 + 16}
-                  height={17}
-                  rx="4"
-                  className="fill-primary-dark"
-                />
-                <text
-                  x={loc.x}
-                  y={loc.y - 12}
-                  textAnchor="middle"
-                  className="fill-white font-sans font-medium"
-                  fontSize="10"
-                >
-                  {loc.name}
-                </text>
-              </g>
-            )}
           </g>
         ))}
+
+        {/* Drawn after every dot, so no dot covers it. The pointer passes
+            through it to the dots underneath. */}
+        {hoveredLocation && (
+          <g pointerEvents="none">
+            <rect
+              x={hoveredLocation.x - (hoveredLocation.name.length * 3.2 + 8)}
+              y={hoveredLocation.y - 24}
+              width={hoveredLocation.name.length * 6.4 + 16}
+              height={17}
+              rx="4"
+              className="fill-primary-dark"
+            />
+            <text
+              x={hoveredLocation.x}
+              y={hoveredLocation.y - 12}
+              textAnchor="middle"
+              className="fill-white font-sans font-medium"
+              fontSize="10"
+            >
+              {hoveredLocation.name}
+            </text>
+          </g>
+        )}
       </svg>
 
       <figcaption className="mt-4 flex flex-col gap-x-6 sm:flex-row sm:justify-between">

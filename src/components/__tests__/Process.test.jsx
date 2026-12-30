@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 import { screen } from '@testing-library/react';
 import { renderWithRouter } from '../../test/helpers';
+import { CALENDLY_URL } from '../../config/site.js';
 import Process from '../Process';
 
 describe('Process', () => {
@@ -17,27 +18,32 @@ describe('Process', () => {
     expect(screen.getByText(/Getting Started is/i)).toBeInTheDocument();
   });
 
-  it('renders all four steps', () => {
+  it('tells the four steps in order, with headings and no numbers', () => {
     renderWithRouter(<Process />);
-    expect(screen.getByText('Free Consultation')).toBeInTheDocument();
-    expect(screen.getByText('Comprehensive Assessment')).toBeInTheDocument();
-    expect(screen.getByText('Personalized Treatment Plan')).toBeInTheDocument();
-    expect(screen.getByText('Begin Therapy')).toBeInTheDocument();
+    const list = document.querySelector('#process ol');
+    const steps = [...list.children];
+    expect(steps.map((step) => step.querySelector('h3').textContent)).toEqual([
+      'Free Consultation',
+      'Comprehensive Assessment',
+      'Personalized Treatment Plan',
+      'Begin Therapy',
+    ]);
+    for (const step of steps) {
+      expect(step.querySelector('p').textContent.length).toBeGreaterThan(40);
+    }
+    expect(list.textContent).not.toMatch(/\d/);
   });
 
-  it('renders step numbers', () => {
+  it('offers the booking link in the first step and again at the end', () => {
     renderWithRouter(<Process />);
-    expect(screen.getByText('1', { selector: 'span.text-4xl' })).toBeInTheDocument();
-    expect(screen.getByText('2', { selector: 'span.text-4xl' })).toBeInTheDocument();
-    expect(screen.getByText('3', { selector: 'span.text-4xl' })).toBeInTheDocument();
-    expect(screen.getByText('4', { selector: 'span.text-4xl' })).toBeInTheDocument();
-  });
-
-  it('renders Calendly CTA link', () => {
-    renderWithRouter(<Process />);
-    const cta = screen.getByText('Book a Consultation');
-    expect(cta.closest('a')).toHaveAttribute('target', '_blank');
-    expect(cta.closest('a')).toHaveAttribute('rel', 'noopener noreferrer');
+    const links = screen.getAllByRole('link', { name: 'Book a Consultation' });
+    expect(links).toHaveLength(2);
+    expect(document.querySelector('#process ol > li')).toContainElement(links[0]);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', CALENDLY_URL);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
   });
 
   it('shows the Medicaid and commercial insurance infographics with alt text', () => {
